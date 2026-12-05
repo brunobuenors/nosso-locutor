@@ -1,0 +1,20 @@
+{
+  "A-calma-documentario": {
+    "nota": 0.92,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Às 8h45 da noite, ele ligou do celular. Disse que precisava que alguém o ensinasse a usar o GPS e que a bateria estava acabando. Foi a última vez que alguém ouviu a voz dele."
+  },
+  "B-dramatica": {
+    "nota": 0.92,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Às 8h45 da noite, ele ligou do celular, disse que precisava que alguém o ensinasse a usar o GPS e que a bateria estava acabando. Foi a última vez que alguém ouviu a voz dele."
+  },
+  "C-natural": {
+    "nota": 0.92,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Às 8h45 da noite, ele ligou do celular. Disse que precisava que alguém o ensinasse a usar o GPS e que a bateria estava acabando. Foi a última vez que alguém ouviu a voz dele."
+  }
+}
