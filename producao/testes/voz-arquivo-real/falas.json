@@ -1,0 +1,29 @@
+{
+  "saida": "audio/testes/voz-arquivo-real",
+  "pronuncia": {
+    "GPS": "gê pê ésse"
+  },
+  "falas": [
+    {
+      "id": "A-calma-documentario",
+      "texto": "Às oito e quarenta e cinco da noite, ele ligou do celular. Disse que precisava que alguém o ensinasse a usar o GPS. E que a bateria estava acabando. Foi a última vez que alguém ouviu a voz dele.",
+      "exaggeration": 0.3,
+      "cfg": 0.3,
+      "temperature": 0.5
+    },
+    {
+      "id": "B-dramatica",
+      "texto": "Às oito e quarenta e cinco da noite, ele ligou do celular. Disse que precisava que alguém o ensinasse a usar o GPS. E que a bateria estava acabando. Foi a última vez que alguém ouviu a voz dele.",
+      "exaggeration": 0.75,
+      "cfg": 0.4,
+      "temperature": 0.7
+    },
+    {
+      "id": "C-natural",
+      "texto": "Às oito e quarenta e cinco da noite, ele ligou do celular. Disse que precisava que alguém o ensinasse a usar o GPS. E que a bateria estava acabando. Foi a última vez que alguém ouviu a voz dele.",
+      "exaggeration": 0.45,
+      "cfg": 0.25,
+      "temperature": 0.8
+    }
+  ]
+}
