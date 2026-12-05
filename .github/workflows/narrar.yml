@@ -1,0 +1,54 @@
+name: Narrar falas
+
+on:
+  workflow_dispatch:
+    inputs:
+      lote:
+        description: "Arquivo de falas (ex.: producao/ep02/falas.json)"
+        required: true
+      somente:
+        description: "Só estas falas, separadas por vírgula (vazio = todas que faltam)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: narrar-${{ inputs.lote }}
+  cancel-in-progress: false
+
+jobs:
+  narrar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Cache dos modelos
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-mtl-v1
+      - name: Instalar o locutor
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts requests
+      - name: Abrir as vozes (criptografadas)
+        env:
+          LOCUTOR_KEY: ${{ secrets.LOCUTOR_KEY }}
+        run: |
+          if [ -z "$LOCUTOR_KEY" ]; then echo "::error::Falta o segredo LOCUTOR_KEY (Settings > Secrets and variables > Actions)"; exit 1; fi
+          for f in vozes/*.wav.enc; do openssl enc -d -aes-256-cbc -pbkdf2 -in "$f" -out "${f%.enc}" -pass env:LOCUTOR_KEY; done
+      - name: Narrar
+        env:
+          SOMENTE: ${{ inputs.somente }}
+        run: |
+          git config user.name "nosso-locutor-bot"
+          git config user.email "nosso-locutor-bot@users.noreply.github.com"
+          python scripts/narrar.py "${{ inputs.lote }}"

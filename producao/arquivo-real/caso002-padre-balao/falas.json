@@ -1,0 +1,59 @@
+{
+  "saida": "audio/arquivo-real/caso002-padre-balao",
+  "exaggeration": 0.5,
+  "cfg": 0.5,
+  "falas": [
+    {
+      "id": "c01",
+      "texto": "Em dois mil e oito, um padre brasileiro se amarrou a mil balões de festa. E ninguém imaginava como essa viagem ia terminar."
+    },
+    {
+      "id": "c02",
+      "texto": "Ele se chamava Adelir Antônio de Carli. Tinha quarenta e um anos e cuidava de uma paróquia em Paranaguá, no Paraná. O sonho dele era construir um ponto de apoio para os caminhoneiros que passavam pelo porto."
+    },
+    {
+      "id": "c03",
+      "texto": "Para chamar atenção e arrecadar dinheiro, ele planejou algo ousado: voar cerca de vinte horas, sentado numa cadeira presa a balões de gás hélio, até Dourados, no Mato Grosso do Sul. E ainda bater um recorde mundial."
+    },
+    {
+      "id": "c04",
+      "texto": "Ele já tinha feito um teste. Em janeiro daquele ano, voou umas quatro horas, do Paraná até a Argentina."
+    },
+    {
+      "id": "c05",
+      "texto": "No dia vinte de abril, o céu estava fechado e a previsão era de chuva. Mesmo assim, depois de celebrar uma missa, à uma da tarde, ele decolou."
+    },
+    {
+      "id": "c06",
+      "texto": "Ele levava paraquedas, capacete, roupa térmica, GPS, celular, telefone via satélite e comida para vários dias."
+    },
+    {
+      "id": "c07",
+      "texto": "Mas o vento mudou. Em vez de seguir para o interior, os balões foram empurrados para o mar. E subiram até quase seis mil metros de altura, quase o dobro do que ele esperava."
+    },
+    {
+      "id": "c08",
+      "texto": "Às oito e quarenta e cinco da noite, ele ligou do celular. Estava a dezenas de quilômetros da costa de Santa Catarina. Disse que precisava que alguém o ensinasse a usar o GPS, porque só assim conseguiria passar a localização. E que a bateria estava acabando."
+    },
+    {
+      "id": "c09",
+      "texto": "Foi a última vez que alguém ouviu a voz dele."
+    },
+    {
+      "id": "c10",
+      "texto": "A Marinha, a Força Aérea e os bombeiros fizeram buscas no mar por dias. Só encontraram pedaços de balões."
+    },
+    {
+      "id": "c11",
+      "texto": "Mais de dois meses depois, em quatro de julho, um barco de apoio a plataformas de petróleo encontrou um corpo no mar, no litoral do Rio de Janeiro. O exame de DNA confirmou que era o padre Adelir."
+    },
+    {
+      "id": "c12",
+      "texto": "Hoje, a rua da paróquia dele em Paranaguá leva o seu nome. O voo terminou em tragédia, mas o que ele queria era ajudar quem vive na estrada."
+    },
+    {
+      "id": "c13",
+      "texto": "E nos siga para mais histórias."
+    }
+  ]
+}
