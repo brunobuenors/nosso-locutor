@@ -33,12 +33,12 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: chatterbox-mtl-v1
+          key: chatterbox-mtl-whisper-v1
       - name: Instalar o locutor
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q chatterbox-tts requests
+          pip install -q chatterbox-tts requests faster-whisper
       - name: Abrir as vozes (criptografadas)
         env:
           LOCUTOR_KEY: ${{ secrets.LOCUTOR_KEY }}
@@ -52,3 +52,16 @@ jobs:
           git config user.name "nosso-locutor-bot"
           git config user.email "nosso-locutor-bot@users.noreply.github.com"
           python scripts/narrar.py "${{ inputs.lote }}"
+      - name: Conferir (ouvir e comparar com o texto)
+        env:
+          SOMENTE: ${{ inputs.somente }}
+        run: python scripts/conferir.py "${{ inputs.lote }}"
+      - name: Refazer as falas com problema (até 2 tentativas)
+        run: |
+          for t in 1 2; do
+            R=$(cat ruins.txt); [ -z "$R" ] && break
+            echo "Tentativa $t: refazendo $R"
+            SOMENTE="$R" python scripts/narrar.py "${{ inputs.lote }}"
+            SOMENTE="$R" python scripts/conferir.py "${{ inputs.lote }}"
+          done
+          [ -n "$(cat ruins.txt)" ] && echo "::warning::Ainda com problema: $(cat ruins.txt)" || true
