@@ -45,13 +45,11 @@
     },
     {
       "id": "c11",
-      "texto": "Mais de dois meses depois, em quatro de julho, um barco de apoio a plataformas de petróleo encontrou um corpo no mar, no litoral do Rio de Janeiro.",
-      "refazer": true
+      "texto": "Mais de dois meses depois, em quatro de julho, um barco de apoio a plataformas de petróleo encontrou um corpo no mar, no litoral do Rio de Janeiro."
     },
     {
       "id": "c11b",
-      "texto": "O exame de DNA confirmou: era o padre Adelir.",
-      "refazer": true
+      "texto": "O exame de DNA confirmou: era o padre Adelir."
     },
     {
       "id": "c12",
@@ -59,8 +57,7 @@
     },
     {
       "id": "c13",
-      "texto": "E nos siga para mais histórias.",
-      "refazer": true
+      "texto": "E nos siga para mais histórias."
     }
   ],
   "pronuncia": {
