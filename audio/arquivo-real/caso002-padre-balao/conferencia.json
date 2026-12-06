@@ -66,10 +66,10 @@
     "ouvido": "Mais de dois meses depois, em 4 de julho, um barco de apoio à plataforma de petróleo encontrou um corpo no mar, no litoral do Rio de Janeiro."
   },
   "c11b": {
-    "nota": 0.8,
+    "nota": 0.86,
     "fim_ok": true,
-    "ok": false,
-    "ouvido": "O exame de Enia confirmou. Era o padre Adelir."
+    "ok": true,
+    "ouvido": "O exame de N.A. confirmou, era o Padre Adelir."
   },
   "c12": {
     "nota": 1.0,
