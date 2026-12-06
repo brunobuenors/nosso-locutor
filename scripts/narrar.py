@@ -41,10 +41,10 @@ for fala in cfg["falas"]:
                          temperature=fala.get("temperature", cfg.get("temperature", 0.6)))
     # corta o ruído do fim: acha o último trecho com voz e faz um fade curto
     a = wav[0]; env = a.abs().unfold(0, 480, 240).mean(1)
-    voz = (env > env.max() * 0.08).nonzero()
+    voz = (env > env.max() * 0.03).nonzero()  # limiar baixo: não come o fim das palavras
     if len(voz):
-        fim = min(a.shape[0], int(voz[-1]) * 240 + 480 + int(0.15 * model.sr))
-        a = a[:fim].clone(); n = min(int(0.12 * model.sr), a.shape[0])
+        fim = min(a.shape[0], int(voz[-1]) * 240 + 480 + int(0.35 * model.sr))
+        a = a[:fim].clone(); n = min(int(0.20 * model.sr), a.shape[0])
         a[-n:] *= torch.linspace(1, 0, n)
         wav = a.unsqueeze(0)
     torchaudio.save(str(destino), wav, model.sr)
