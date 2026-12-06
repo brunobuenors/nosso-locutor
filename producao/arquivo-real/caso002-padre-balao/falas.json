@@ -1,7 +1,7 @@
 {
   "saida": "audio/arquivo-real/caso002-padre-balao",
-  "exaggeration": 0.5,
-  "cfg": 0.5,
+  "exaggeration": 0.3,
+  "cfg": 0.3,
   "falas": [
     {
       "id": "c01",
@@ -61,6 +61,8 @@
     }
   ],
   "pronuncia": {
-    "DNA": "dê ene á"
-  }
+    "DNA": "dê ene á",
+    "GPS": "gê pê ésse"
+  },
+  "temperature": 0.5
 }
