@@ -2,18 +2,18 @@
   "saida": "video/ltx/frutalandia-ep02",
   "cenas": [
     {
-      "nome": "cena1-cafe-cida-s42",
-      "prompt": "Stylized cinematic 3D animation, Pixar-like, warm golden-hour morning light, vertical 9:16. Characters have recognizable fruit heads and humanoid bodies. Characters and objects never pass through each other. Any visible text is in Brazilian Portuguese. Animate the first frame exactly as it is, keeping the character, her clothes and the café in place. Cida, the cheerful orange-headed café owner in a mustard apron, uncrosses her arms, smiles warmly and turns to the counter beside her, picks up a tall glass of fresh orange juice and happily holds it out toward the camera as if serving a customer. Warm lamps glow, plants sway softly. Slow gentle camera push-in. She does not speak; no new characters appear; nobody passes through anything. AUDIO: soft morning café ambience, light cup clinks, quiet distant chatter, no music, no speech.",
+      "nome": "cena1-cafe-cida-v2-s11",
+      "prompt": "Stylized cinematic 3D animation, Pixar-like, warm golden-hour morning light, vertical 9:16. Every character has a fruit head and a humanoid body; there are no human characters. One single continuous shot with no cuts, the camera stays in front of her. Animate the first frame exactly as it is: same character, same mustard apron and checkered cloth, same café storefront. Cida, the cheerful orange-headed café owner, uncrosses her arms, smiles widely, waves hello toward the camera with one hand and then places both hands on her hips, proud of her café. Her leaf sways a little, the hanging lamps glow, plants move softly in the breeze. Very slow gentle camera push-in. She stays in place; no other characters enter the frame; she does not speak. AUDIO: soft morning café ambience, light cup clinks, quiet birds, no music, no speech.",
       "imagem": "producao/ltx/frutalandia-ep02/cida-porta-cafe.jpg",
-      "segundos": 6,
-      "seed": 42
+      "segundos": 5,
+      "seed": 11
     },
     {
-      "nome": "cena1-cafe-cida-s7",
-      "prompt": "Stylized cinematic 3D animation, Pixar-like, warm golden-hour morning light, vertical 9:16. Characters have recognizable fruit heads and humanoid bodies. Characters and objects never pass through each other. Any visible text is in Brazilian Portuguese. Animate the first frame exactly as it is, keeping the character, her clothes and the café in place. Cida, the cheerful orange-headed café owner in a mustard apron, uncrosses her arms, smiles warmly and turns to the counter beside her, picks up a tall glass of fresh orange juice and happily holds it out toward the camera as if serving a customer. Warm lamps glow, plants sway softly. Slow gentle camera push-in. She does not speak; no new characters appear; nobody passes through anything. AUDIO: soft morning café ambience, light cup clinks, quiet distant chatter, no music, no speech.",
+      "nome": "cena1-cafe-cida-v2-s23",
+      "prompt": "Stylized cinematic 3D animation, Pixar-like, warm golden-hour morning light, vertical 9:16. Every character has a fruit head and a humanoid body; there are no human characters. One single continuous shot with no cuts, the camera stays in front of her. Animate the first frame exactly as it is: same character, same mustard apron and checkered cloth, same café storefront. Cida, the cheerful orange-headed café owner, uncrosses her arms, smiles widely, waves hello toward the camera with one hand and then places both hands on her hips, proud of her café. Her leaf sways a little, the hanging lamps glow, plants move softly in the breeze. Very slow gentle camera push-in. She stays in place; no other characters enter the frame; she does not speak. AUDIO: soft morning café ambience, light cup clinks, quiet birds, no music, no speech.",
       "imagem": "producao/ltx/frutalandia-ep02/cida-porta-cafe.jpg",
-      "segundos": 6,
-      "seed": 7
+      "segundos": 5,
+      "seed": 23
     }
   ]
 }
