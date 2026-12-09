@@ -1,0 +1,19 @@
+{
+  "saida": "video/ltx/frutalandia-ep02",
+  "cenas": [
+    {
+      "nome": "cena1-cafe-cida-s42",
+      "prompt": "Stylized cinematic 3D animation, Pixar-like, warm golden-hour morning light, vertical 9:16. Characters have recognizable fruit heads and humanoid bodies. Characters and objects never pass through each other. Any visible text is in Brazilian Portuguese. Animate the first frame exactly as it is, keeping the character, her clothes and the café in place. Cida, the cheerful orange-headed café owner in a mustard apron, uncrosses her arms, smiles warmly and turns to the counter beside her, picks up a tall glass of fresh orange juice and happily holds it out toward the camera as if serving a customer. Warm lamps glow, plants sway softly. Slow gentle camera push-in. She does not speak; no new characters appear; nobody passes through anything. AUDIO: soft morning café ambience, light cup clinks, quiet distant chatter, no music, no speech.",
+      "imagem": "producao/ltx/frutalandia-ep02/cida-porta-cafe.jpg",
+      "segundos": 6,
+      "seed": 42
+    },
+    {
+      "nome": "cena1-cafe-cida-s7",
+      "prompt": "Stylized cinematic 3D animation, Pixar-like, warm golden-hour morning light, vertical 9:16. Characters have recognizable fruit heads and humanoid bodies. Characters and objects never pass through each other. Any visible text is in Brazilian Portuguese. Animate the first frame exactly as it is, keeping the character, her clothes and the café in place. Cida, the cheerful orange-headed café owner in a mustard apron, uncrosses her arms, smiles warmly and turns to the counter beside her, picks up a tall glass of fresh orange juice and happily holds it out toward the camera as if serving a customer. Warm lamps glow, plants sway softly. Slow gentle camera push-in. She does not speak; no new characters appear; nobody passes through anything. AUDIO: soft morning café ambience, light cup clinks, quiet distant chatter, no music, no speech.",
+      "imagem": "producao/ltx/frutalandia-ep02/cida-porta-cafe.jpg",
+      "segundos": 6,
+      "seed": 7
+    }
+  ]
+}
