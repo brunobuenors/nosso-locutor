@@ -1,0 +1,11 @@
+{
+  "saida": "video/ltx/teste",
+  "cenas": [
+    {
+      "nome": "cena01-jonas-tempestade",
+      "prompt": "3D animated cartoon style, vertical shot. An old wooden sailing boat is tossed by huge dark waves during a night storm, lightning flashes in the clouds. A bearded man in a simple brown robe holds the mast with both hands and looks up at the sky, worried. The camera slowly pushes in toward him. Soft rumbling thunder and gentle wind, calm low ocean sound.",
+      "segundos": 5,
+      "seed": 42
+    }
+  ]
+}
