@@ -1,0 +1,20 @@
+{
+  "saida": "audio/arquivo-real/caso004-louvre",
+  "exaggeration": 0.3,
+  "cfg": 0.3,
+  "falas": [
+    {"id": "c01", "texto": "Paris, outubro de dois mil e vinte e cinco. Em plena luz do dia, com o museu aberto e cheio de turistas, quatro homens roubaram as joias da coroa francesa do museu mais famoso do mundo. E levaram só sete minutos."},
+    {"id": "c02", "texto": "Era domingo, dezenove de outubro. O Luvre tinha acabado de abrir as portas, às nove da manhã. Na rua ao lado do rio Sena, um caminhão com uma escada elevatória parou encostado no prédio."},
+    {"id": "c03", "texto": "Os homens estavam vestidos como operários. Ninguém estranhou. Parecia só mais uma obra num prédio antigo de Paris."},
+    {"id": "c04", "texto": "Às nove e meia, a plataforma subiu até o primeiro andar. Atrás daquela janela ficava a Galeria de Apolo, onde estão as joias que pertenceram a reis, rainhas e imperatrizes da França."},
+    {"id": "c05", "texto": "Com cortadores de disco, eles abriram a janela e entraram. Lá dentro, foram direto em duas vitrines de segurança."},
+    {"id": "c06", "texto": "Em poucos minutos, quebraram o vidro e pegaram as peças. Um colar de esmeraldas e diamantes que Napoleão deu de presente à imperatriz Maria Luísa, uma tiara de pérolas da imperatriz Eugênia, e outras joias da realeza."},
+    {"id": "c07", "texto": "Depois, desceram pela mesma plataforma e fugiram em motos pelas ruas de Paris. Do começo ao fim, cerca de sete minutos."},
+    {"id": "c08", "texto": "Mas, na pressa, eles deixaram cair uma das peças. A coroa da imperatriz Eugênia, com mais de mil diamantes. Ela foi encontrada amassada, perto do museu."},
+    {"id": "c09", "texto": "As oito joias que sumiram foram avaliadas em oitenta e oito milhões de euros, mais de quinhentos milhões de reais. Mas o valor histórico, segundo a França, é incalculável."},
+    {"id": "c10", "texto": "A polícia recolheu mais de cento e cinquenta vestígios, entre de ene a e impressões digitais. Seis dias depois, os primeiros suspeitos foram presos. Um deles tentava embarcar num voo para a Argélia."},
+    {"id": "c11", "texto": "Nos meses seguintes, cinco pessoas foram acusadas de participar do roubo, incluindo os quatro homens que entraram na galeria."},
+    {"id": "c12", "texto": "Mas as joias nunca apareceram. Um ano depois, as oito peças continuavam desaparecidas. A suspeita é que tenham sido desmontadas, e as pedras, vendidas separadas. Onde estão as joias da coroa francesa?"},
+    {"id": "c13", "texto": "E nos siga para mais histórias."}
+  ]
+}
