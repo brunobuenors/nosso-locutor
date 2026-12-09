@@ -54,10 +54,10 @@
     "ouvido": "As oito joias que sumiram foram avaliadas em 88 milhões de euros, mais de 500 milhões de reais. Mas o valor histórico, segundo a França, é incalculável."
   },
   "c10": {
-    "nota": 0.89,
-    "fim_ok": false,
-    "ok": false,
-    "ouvido": "A polícia recolheu mais de 150 vestígios, entre DNA e impressões digitais. Seis dias depois, os primeiros suspeitos foram presos, um deles tentava embarcar num voo para Argelha."
+    "nota": 0.91,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "A polícia reculeu mais de 150 vestígios, entre DNA e impressões digitais. Seis dias depois, os primeiros suspeitos foram presos, um deles tentava embarcar num voo para a argélia."
   },
   "c11": {
     "nota": 1.0,
