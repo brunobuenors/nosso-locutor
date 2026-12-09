@@ -1,0 +1,80 @@
+{
+  "c01": {
+    "nota": 0.88,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Paris, outubro de 2025. Em plena luz do dia, com o museu aberto e cheio de turistas, quatro homens roubaram as joias da coroa francesa do museu mais famoso do mundo e levaram só 7 minutos."
+  },
+  "c02": {
+    "nota": 0.88,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Era domingo, 19 de outubro. O Louvre tinha acabado de abrir as portas às 9 da manhã, na rua ao lado do rio Senna, um caminhão com uma escada elevatória parou encostado no prédio."
+  },
+  "c03": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Os homens estavam vestidos como operários. Ninguém estranhou. Parecia só mais uma obra num prédio antigo de Paris."
+  },
+  "c04": {
+    "nota": 0.94,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Às 9h30, a plataforma subiu até o primeiro andar. Atrás daquela janela ficava a Galeria de Apolo, onde estão as joias que pertenceram a reis, rainhas e imperatrizes da França."
+  },
+  "c05": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Com cortadores de disco, eles abriram a janela e entraram. Lá dentro, foram direto em duas vitrines de segurança."
+  },
+  "c06": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Em poucos minutos, quebraram o vidro e pegaram as peças. Um colar de esmeraldas e diamantes que Napoleão deu de presente a Imperatriz Maria Luisa, uma tiara de pérolas da Imperatriz Eugênia e outras joias da realeza."
+  },
+  "c07": {
+    "nota": 0.95,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Depois, desceram pela mesma plataforma e fugiram em motos pelas ruas de Paris, do começo ao fim, cerca de 7 minutos."
+  },
+  "c08": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Mas, na pressa, eles deixaram cair uma das peças. A coroa da Imperatriz Eugênia, com mais de mil diamantes, ela foi encontrada amassada perto do museu."
+  },
+  "c09": {
+    "nota": 0.89,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "As oito joias que sumiram foram avaliadas em 88 milhões de euros, mais de 500 milhões de reais. Mas o valor histórico, segundo a França, é incalculável."
+  },
+  "c10": {
+    "nota": 0.89,
+    "fim_ok": false,
+    "ok": false,
+    "ouvido": "A polícia recolheu mais de 150 vestígios, entre DNA e impressões digitais. Seis dias depois, os primeiros suspeitos foram presos, um deles tentava embarcar num voo para Argelha."
+  },
+  "c11": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Nos meses seguintes, cinco pessoas foram acusadas de participar do roubo, incluindo os quatro homens que entraram na galeria."
+  },
+  "c12": {
+    "nota": 0.98,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Mas as joias nunca apareceram. Um ano depois, as oito peças continuavam desaparecidas, a suspeita que tenham sido desmontadas e as pedras vendidas separadas, onde estão as joias da coroa francesa."
+  },
+  "c13": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "e nos siga para mais histórias."
+  }
+}
