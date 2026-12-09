@@ -1,17 +1,17 @@
 {
   "cenas": [
     {
-      "nome": "cena1-cafe-cida-s42",
-      "segundos_gpu": 42.2,
-      "segundos_cobrados": 97.4,
-      "usd": 0.1228
+      "nome": "cena1-cafe-cida-v2-s11",
+      "segundos_gpu": 38.8,
+      "segundos_cobrados": 133.2,
+      "usd": 0.168
     },
     {
-      "nome": "cena1-cafe-cida-s7",
-      "segundos_gpu": 40.8,
-      "segundos_cobrados": 44.5,
-      "usd": 0.0561
+      "nome": "cena1-cafe-cida-v2-s23",
+      "segundos_gpu": 33.3,
+      "segundos_cobrados": 36.4,
+      "usd": 0.0459
     }
   ],
-  "gasto_mes_usd": 0.46
+  "gasto_mes_usd": 0.75
 }
