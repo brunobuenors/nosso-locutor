@@ -1,0 +1,11 @@
+{
+  "cenas": [
+    {
+      "nome": "cena01-jonas-tempestade",
+      "segundos_gpu": 34.6,
+      "segundos_cobrados": 102.2,
+      "usd": 0.1289
+    }
+  ],
+  "gasto_mes_usd": 0.2
+}
