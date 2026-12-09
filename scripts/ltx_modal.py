@@ -31,6 +31,7 @@ PRECO_GPU_HORA = 4.54          # US$/h da H200 no Modal (conferir no painel de u
 LIMITE_MES_USD = float(os.environ.get("LTX_LIMITE_USD", "25"))  # margem abaixo dos US$ 30 grátis
 LARGURA, ALTURA, FPS = 576, 1024, 24
 MAX_SEGUNDOS = 10
+VOLUME_PADRAO = 0.45   # ~7 dB mais baixo que o som original do LTX; "volume" na cena muda (0 = mudo)
 
 app = modal.App("ltx-estudio")
 modelos = modal.Volume.from_name("ltx-modelos", create_if_missing=True)
@@ -133,7 +134,15 @@ class LTX:
         encode_video(frames, fps=FPS, output_path=saida,
                      audio=audio[0].float().cpu(),
                      audio_sample_rate=self.pipe.vocoder.config.output_sampling_rate)
-        print(f"{cena['nome']}: {num_frames} quadros em {gpu_s:.0f}s")
+        # som do LTX mais baixo e sem agudos (mar/água não pode incomodar no ouvido)
+        import subprocess
+        vol = float(cena.get("volume", VOLUME_PADRAO))
+        final = "/tmp/cena_final.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", saida, "-c:v", "copy",
+                        "-af", f"volume={vol},lowpass=f=7000", "-c:a", "aac", "-b:a", "160k", final],
+                       check=True)
+        saida = final
+        print(f"{cena['nome']}: {num_frames} quadros em {gpu_s:.0f}s (volume {vol})")
         return {"mp4": Path(saida).read_bytes(), "segundos_gpu": gpu_s,
                 "container_s": time.time() - self.inicio}
 
