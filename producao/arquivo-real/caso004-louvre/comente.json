@@ -1,0 +1,10 @@
+{
+  "saida": "audio/arquivo-real/caso004-louvre/comente",
+  "referencia": "audio/arquivo-real/caso004-louvre/externa/narracao.mp3",
+  "exaggeration": 0.3,
+  "cfg": 0.3,
+  "falas": [
+    {"id": "comente1", "texto": "Comente aqui."},
+    {"id": "comente2", "texto": "Comente aqui!"}
+  ]
+}
