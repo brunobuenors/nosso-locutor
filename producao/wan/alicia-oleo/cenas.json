@@ -1,0 +1,8 @@
+{
+  "saida": "video/wan/alicia-oleo",
+  "cenas": [
+    {"nome": "cena3-aplicando-wan", "imagem": "producao/wan/alicia-oleo/cena3-ref.jpg",
+     "segundos": 5, "seed": 33, "passos": 30, "qualidade": "720p",
+     "prompt": "Photorealistic smartphone video. The woman slowly smooths hair oil through the lengths and ends of her long dark hair with both hands, hands gliding down the outside of the hair, hair strands moving naturally and catching the warm lamp light, eyes half closed, calm small smile, gentle breathing, slow subtle camera push-in, realistic skin texture, smooth natural motion."}
+  ]
+}
