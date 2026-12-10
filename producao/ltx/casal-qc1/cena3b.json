@@ -1,0 +1,14 @@
+{
+ "saida": "video/ltx/casal-qc1",
+ "cenas": [
+  {
+   "nome": "cena3b",
+   "imagem": "producao/ltx/casal-qc1/cena3.jpg",
+   "segundos": 5,
+   "volume": 1.0,
+   "seed": 23,
+   "prompt": "Stylized 3D Pixar-like animation, same living room at night. The sweaty, tired passion-fruit-headed husband holds out a paper bag with a big hamburger. The strawberry-headed wife on the sofa, arms crossed, shakes her head and says in Brazilian Portuguese with a young adult female voice, annoyed: \"Hambúrguer? Também não.\" Her lips move in sync with the words. The husband sighs. Quiet room ambience, no music. The husband keeps facing the camera. Absolutely no text, no subtitles, no letters on screen.",
+   "negativo": "text, subtitles, letters, words, captions, watermark, logo, blurry, distorted face, extra limbs"
+  }
+ ]
+}
