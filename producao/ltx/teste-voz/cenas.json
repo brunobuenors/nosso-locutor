@@ -1,0 +1,8 @@
+{
+  "saida": "video/ltx/teste-voz",
+  "cenas": [
+    {"nome": "teste-voz", "segundos": 7, "seed": 7, "voz": "alicia",
+     "prompt": "Photorealistic vertical video, a young Brazilian woman with long dark hair sits in a cozy bedroom at night with warm lamp light, medium close-up, static camera, soft natural skin, cinematic.",
+     "fala": "Oi, gente! Meu cabelo antes de dormir é sempre um caos, mas eu tenho um segredinho."}
+  ]
+}
