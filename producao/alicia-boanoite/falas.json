@@ -11,12 +11,11 @@
   "falas": [
     {
       "id": "n1",
-      "texto": "Psiu... já é tarde. Meu cabelo antes de dormir fica assim.",
-      "refazer": true
+      "texto": "Psiu... já é tarde. Meu cabelo antes de dormir fica assim."
     },
     {
       "id": "n2",
-      "texto": "Duas gotinhas do Óleo Extraordinário Elseve...",
+      "texto": "Duas gotinhas desse óleo aqui...",
       "refazer": true
     },
     {
@@ -25,8 +24,7 @@
     },
     {
       "id": "n4",
-      "texto": "É esse kit aqui, com dois.",
-      "refazer": true
+      "texto": "É esse kit aqui, com dois."
     },
     {
       "id": "n5",
