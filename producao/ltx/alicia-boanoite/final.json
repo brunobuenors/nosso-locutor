@@ -1,0 +1,23 @@
+{
+ "saida": "video/ltx/alicia-boanoite-final",
+ "cenas": [
+  {
+   "nome": "c5-aponta",
+   "imagem": "producao/ltx/alicia-boanoite/cena5-selfie-base.jpg",
+   "segundos": 3,
+   "seed": 511,
+   "volume": 0,
+   "prompt": "Photorealistic smartphone selfie video. The red-haired woman keeps holding the phone with her outstretched arm, the framing stays exactly the same. She calmly raises her other slim hand to chest height and points her index finger straight down toward the bottom of the frame, holding the gesture, soft warm closed-lip smile, a slow blink. Slim arms, realistic hand with five fingers, same face and freckles, smooth natural skin, warm lamp light, no waving.",
+   "negativo": "different face, face morphing, teeth, open mouth, plastic skin, muscular arms, thick arms, extra arms, extra fingers, deformed hands, waving, zoom, camera jump, flicker, text, watermark"
+  },
+  {
+   "nome": "c5-beijo",
+   "imagem": "producao/ltx/alicia-boanoite/cena5-selfie-base.jpg",
+   "segundos": 3,
+   "seed": 522,
+   "volume": 0,
+   "prompt": "Photorealistic smartphone selfie video. The red-haired woman keeps holding the phone with her outstretched arm, the framing stays exactly the same. She brings her other slim hand to her lips and blows a gentle goodnight kiss to the camera, then lowers the hand, sweet sleepy smile with lips closed. Slim arms, realistic hand with five fingers, same face and freckles, smooth natural skin, warm lamp light, no waving.",
+   "negativo": "different face, face morphing, teeth, open mouth, plastic skin, muscular arms, thick arms, extra arms, extra fingers, deformed hands, waving, zoom, camera jump, flicker, text, watermark"
+  }
+ ]
+}
