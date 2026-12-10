@@ -1,0 +1,18 @@
+{
+  "motor": "wan2.2",
+  "cenas": [
+    {
+      "nome": "c5-tchau-wan",
+      "segundos_gpu": 1072.6,
+      "segundos_cobrados": 1185.8,
+      "usd": 1.4955
+    },
+    {
+      "nome": "c2-gotas-wan",
+      "segundos_gpu": 747.6,
+      "segundos_cobrados": 771.3,
+      "usd": 0.9726
+    }
+  ],
+  "gasto_mes_usd": 7.35
+}
