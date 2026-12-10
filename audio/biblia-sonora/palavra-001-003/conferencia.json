@@ -1,0 +1,92 @@
+{
+  "p1-01": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "se o medo bateu hoje para um pouquinho e escuta."
+  },
+  "p1-02": {
+    "nota": 0.91,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Não temas, porque eu sou contigo, não te assombres, porque eu sou teu Deus, eu te fortaleço e te ajudo e te sustento com a destra da minha justiça, Isaías 41, versículo 10."
+  },
+  "p1-03": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Respira fundo. Você não está enfrentando isso sozinho. A mesma mão que segurou os profetas está segurando você agora."
+  },
+  "p1-04": {
+    "nota": 0.81,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "Senhor, tiro o medo do meu coração e me dá a Tu a paz."
+  },
+  "p1-05": {
+    "nota": 0.92,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Comente amém se você recebe essa palavra, que nos siga para mais histórias."
+  },
+  "p2-01": {
+    "nota": 0.93,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Tem algo que você está com medo de começar? Essa palavra é para você."
+  },
+  "p2-02": {
+    "nota": 0.82,
+    "fim_ok": false,
+    "ok": false,
+    "ouvido": "Não domandei eu, esforça-te e tem bom ânimo, não temas nem desplantes, porque o Senhor, Teu Deus, é contigo, por onde quer que andares."
+  },
+  "p2-03": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Deus não mandou você esperar o medo passar. Ele mandou você ir, porque Ele vai junto. Dá o primeiro passo hoje."
+  },
+  "p2-04": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Senhor, me dá coragem para obedecer."
+  },
+  "p2-05": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Comente amém se você vai dar esse passo e nos siga para mais histórias."
+  },
+  "p3-01": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Se você chegou no fim do dia sem forças, fica aqui um minuto."
+  },
+  "p3-02": {
+    "nota": 0.77,
+    "fim_ok": false,
+    "ok": false,
+    "ouvido": "Vim de a mim, todos os que estáis cansados e oprimidos, e eu vos aliviarei. Mateus 11, versículo 28"
+  },
+  "p3-03": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Jesus não pediu que você chegasse forte, Ele pediu que você chegasse, solta o peso, fecha os olhos e entrega."
+  },
+  "p3-04": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Senhor, eu descanso em Ti esta noite."
+  },
+  "p3-05": {
+    "nota": 0.9,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Comente a mim se você está entregando seu cansaço e nos siga para mais histórias."
+  }
+}
