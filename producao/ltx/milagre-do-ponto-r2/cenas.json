@@ -1,0 +1,15 @@
+{
+ "saida": "video/ltx/milagre-do-ponto-r2",
+ "cenas": [
+  {
+   "nome": "c3-capacete",
+   "imagem": "producao/ltx/milagre-do-ponto/q3.png",
+   "formato": "16:9",
+   "segundos": 3,
+   "seed": 613,
+   "volume": 0.45,
+   "prompt": "3D animated cartoon, Pixar style. The chubby bearded man keeps the blue motorcycle helmet on his head the whole time and quickly tightens the chin strap with both hands, determined frown, a drop of sweat on his cheek, he gives a firm nod. Black backpack straps on his shoulders, plain navy t-shirt, sunny early morning street with houses and trees, static low angle camera.",
+   "negativo": "taking off helmet, removing helmet, helmet changing shape, different face, face morphing, text on shirt, logo on shirt, letters, hands passing through helmet, extra fingers, deformed hands, flicker, watermark, background music"
+  }
+ ]
+}
