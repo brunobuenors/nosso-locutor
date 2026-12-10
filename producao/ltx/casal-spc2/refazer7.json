@@ -1,0 +1,32 @@
+{
+ "saida": "video/ltx/casal-spc2",
+ "cenas": [
+  {
+   "nome": "cena7-v51",
+   "imagem": "producao/ltx/casal-spc2/cena7.jpg",
+   "segundos": 6,
+   "volume": 0,
+   "seed": 51,
+   "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, morphing, extra limbs, new characters, flying objects, new objects appearing, vignette, camera movement, zoom, walking, darkness, lights turning off",
+   "prompt": "Stylized 3D Pixar-like animation, bright messy living room. Completely locked static camera, wide shot. Subtle small movements only: the passion-fruit-headed man stays in the same spot, laughing with closed eyes, gently shaking the blue cloth that stays in his raised right hand. The young strawberry woman at the door stays still with arms crossed, only tapping her foot. The elderly strawberry lady stays still with her hand on her forehead, slowly shaking her head. Everyone stays in place, lighting stays the same. No text on screen."
+  },
+  {
+   "nome": "cena7-v64",
+   "imagem": "producao/ltx/casal-spc2/cena7.jpg",
+   "segundos": 6,
+   "volume": 0,
+   "seed": 64,
+   "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, morphing, extra limbs, new characters, flying objects, new objects appearing, vignette, camera movement, zoom, walking, darkness, lights turning off",
+   "prompt": "Stylized 3D Pixar-like animation, bright messy living room. Completely locked static camera, wide shot. Subtle small movements only: the passion-fruit-headed man stays in the same spot, laughing with closed eyes, gently shaking the blue cloth that stays in his raised right hand. The young strawberry woman at the door stays still with arms crossed, only tapping her foot. The elderly strawberry lady stays still with her hand on her forehead, slowly shaking her head. Everyone stays in place, lighting stays the same. No text on screen."
+  },
+  {
+   "nome": "cena7-v77",
+   "imagem": "producao/ltx/casal-spc2/cena7.jpg",
+   "segundos": 6,
+   "volume": 0,
+   "seed": 77,
+   "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, morphing, extra limbs, new characters, flying objects, new objects appearing, vignette, camera movement, zoom, walking, darkness, lights turning off",
+   "prompt": "Stylized 3D Pixar-like animation, bright messy living room. Completely locked static camera, wide shot. Subtle small movements only: the passion-fruit-headed man stays in the same spot, laughing with closed eyes, gently shaking the blue cloth that stays in his raised right hand. The young strawberry woman at the door stays still with arms crossed, only tapping her foot. The elderly strawberry lady stays still with her hand on her forehead, slowly shaking her head. Everyone stays in place, lighting stays the same. No text on screen."
+  }
+ ]
+}
