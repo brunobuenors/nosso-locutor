@@ -14,6 +14,9 @@ Formato do lote (cenas.json):
   "saida": "video/ltx/teste"
 }
 "imagem" e "seed" são opcionais. O vídeo sai em 9:16 (576x1024), 24 fps, com som.
+"fala" (opcional): texto em português que a pessoa diz olhando para a câmera, com a boca sincronizada.
+"voz" (opcional, só com "fala"): nome de uma voz de vozes/ (ex.: "alicia"); depois do LTX, o
+GitHub troca a voz gerada por essa, mantendo o ritmo (a boca continua batendo). Veja trocar_voz.py.
 """
 
 import json
@@ -117,10 +120,15 @@ class LTX:
             ref = ImageOps.fit(ref, (LARGURA, ALTURA), Image.LANCZOS)  # recorta para 9:16
             condicoes = [LTX2VideoCondition(frames=ref, index=0, strength=1.0)]
 
+        prompt = cena["prompt"]
+        if cena.get("fala"):
+            prompt += (" She looks into the camera and speaks clearly in Brazilian Portuguese, "
+                       f"natural lip movement, warm friendly tone, saying: \"{cena['fala']}\" "
+                       "No background music.")
         t = time.time()
         video, audio = self.pipe(
             conditions=condicoes,
-            prompt=cena["prompt"],
+            prompt=prompt,
             negative_prompt=cena.get("negativo", DEFAULT_NEGATIVE_PROMPT),
             width=LARGURA, height=ALTURA,
             num_frames=num_frames, frame_rate=float(FPS),
@@ -136,10 +144,12 @@ class LTX:
                      audio_sample_rate=self.pipe.vocoder.config.output_sampling_rate)
         # som do LTX mais baixo e sem agudos (mar/água não pode incomodar no ouvido)
         import subprocess
-        vol = float(cena.get("volume", VOLUME_PADRAO))
+        # com fala: volume cheio e sem cortar agudos (a voz precisa ficar nítida)
+        vol = float(cena.get("volume", 1.0 if cena.get("fala") else VOLUME_PADRAO))
+        filtro = f"volume={vol}" if cena.get("fala") else f"volume={vol},lowpass=f=7000"
         final = "/tmp/cena_final.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", saida, "-c:v", "copy",
-                        "-af", f"volume={vol},lowpass=f=7000", "-c:a", "aac", "-b:a", "160k", final],
+                        "-af", filtro, "-c:a", "aac", "-b:a", "160k", final],
                        check=True)
         saida = final
         print(f"{cena['nome']}: {num_frames} quadros em {gpu_s:.0f}s (volume {vol})")

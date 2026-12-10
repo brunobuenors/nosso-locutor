@@ -1,0 +1,37 @@
+name: Adicionar voz
+
+on:
+  workflow_dispatch:
+    inputs:
+      nome:
+        description: "Nome da voz (ex.: alicia)"
+        required: true
+      url:
+        description: "Link do áudio de referência (mp3/wav, 10 a 30 s, só a voz)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar, converter e criptografar
+        env:
+          LOCUTOR_KEY: ${{ secrets.LOCUTOR_KEY }}
+          NOME: ${{ inputs.nome }}
+          URL: ${{ inputs.url }}
+        run: |
+          if [ -z "$LOCUTOR_KEY" ]; then echo "::error::Falta o segredo LOCUTOR_KEY"; exit 1; fi
+          echo "$NOME" | grep -Eq '^[a-z0-9_-]+$' || { echo "::error::Nome só com letras minúsculas, números, - ou _"; exit 1; }
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          curl -fsSL "$URL" -o /tmp/ref.audio
+          ffmpeg -v error -y -i /tmp/ref.audio -ac 1 -ar 24000 -t 30 /tmp/ref.wav
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/ref.wav -out "vozes/$NOME.wav.enc" -pass env:LOCUTOR_KEY
+          git config user.name "nosso-locutor-bot"
+          git config user.email "nosso-locutor-bot@users.noreply.github.com"
+          git add "vozes/$NOME.wav.enc"
+          git commit -m "voz nova: $NOME"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

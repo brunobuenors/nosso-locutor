@@ -1,0 +1,8 @@
+{
+  "saida": "video/wan/teste",
+  "cenas": [
+    {"nome": "teste-cafe", "imagem": "producao/ltx/ep02/cena2-cafe.jpg",
+     "prompt": "The character gently moves, blinks and smiles, small natural movements, steam rising softly from the coffee cup, slow subtle camera push-in, smooth motion.",
+     "segundos": 5, "seed": 42}
+  ]
+}

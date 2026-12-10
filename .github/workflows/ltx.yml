@@ -37,10 +37,31 @@ jobs:
         run: modal run scripts/ltx_modal.py::baixar
       - name: Gerar as cenas
         run: modal run scripts/ltx_modal.py::gerar --lote "${{ inputs.lote }}"
+      - name: Ver se alguma cena troca a voz
+        id: voz
+        run: |
+          python -c "import json,sys; c=json.load(open(sys.argv[1],encoding='utf-8'))['cenas']; print('troca=' + ('sim' if any(x.get('fala') and x.get('voz') for x in c) else 'nao'))" "${{ inputs.lote }}" >> "$GITHUB_OUTPUT"
+      - name: Instalar o trocador de voz (Chatterbox)
+        if: steps.voz.outputs.troca == 'sim'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts
+      - name: Abrir as vozes (criptografadas)
+        if: steps.voz.outputs.troca == 'sim'
+        env:
+          LOCUTOR_KEY: ${{ secrets.LOCUTOR_KEY }}
+        run: |
+          if [ -z "$LOCUTOR_KEY" ]; then echo "::error::Falta o segredo LOCUTOR_KEY"; exit 1; fi
+          for f in vozes/*.wav.enc; do openssl enc -d -aes-256-cbc -pbkdf2 -in "$f" -out "${f%.enc}" -pass env:LOCUTOR_KEY; done
+      - name: Trocar a voz das falas
+        if: steps.voz.outputs.troca == 'sim'
+        run: python scripts/trocar_voz.py "${{ inputs.lote }}"
       - name: Salvar no repositório
         run: |
           git config user.name "nosso-locutor-bot"
           git config user.email "nosso-locutor-bot@users.noreply.github.com"
+          rm -f vozes/*.wav
           git add -A video producao || true
           git diff --cached --quiet && echo "Nada novo" && exit 0
           git commit -m "ltx: cenas de ${{ inputs.lote }}"
