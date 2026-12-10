@@ -1,0 +1,29 @@
+{
+  "saida": "video/ltx/milagre-do-ponto",
+  "cenas": [
+    {"nome": "c1-despertar", "imagem": "producao/ltx/milagre-do-ponto/q1.png", "formato": "16:9", "segundos": 5, "seed": 501, "volume": 1.0,
+     "prompt": "3D animated cartoon, Pixar style, cinematic lighting. The chubby bearded man lying in bed grabs the beeping red digital alarm clock, his eyes go wide in panic, he lifts his head from the pillow and shouts in Brazilian Portuguese with a northeastern accent: \"Oxi, não acredito que já tá na hora! A Alinete vai me matar!\" Expressive cartoon face, alarm beeping, dark bedroom with soft blue morning light, slight camera push-in.",
+     "negativo": "different face, face morphing, deformed mouth, extra fingers, deformed hands, hand passing through clock, flicker, subtitles, text, watermark, background music"},
+    {"nome": "c2-banheiro", "imagem": "producao/ltx/milagre-do-ponto/q2.png", "formato": "16:9", "segundos": 4, "seed": 502, "volume": 0.35,
+     "prompt": "3D animated cartoon, Pixar style. The chubby bearded man brushes his teeth frantically, toothpaste foam flying, eyes wide and desperate, he turns his head quickly left and right as if looking for his clothes, comedic fast energy, small bathroom with warm wall lamp, quick handheld camera shake.",
+     "negativo": "different face, face morphing, toothbrush passing through face, extra fingers, deformed hands, running water, splashing water, flicker, text, watermark, background music"},
+    {"nome": "c3-capacete", "imagem": "producao/ltx/milagre-do-ponto/q3.png", "formato": "16:9", "segundos": 4, "seed": 503, "volume": 0.45,
+     "prompt": "3D animated cartoon, Pixar style. The chubby bearded man quickly fastens the strap of his blue motorcycle helmet under his chin with both hands, determined frown, a drop of sweat, then pulls the visor down, black backpack on his back, sunny early morning street with houses and trees, low angle camera.",
+     "negativo": "different face, face morphing, hands passing through helmet, extra fingers, deformed hands, helmet changing shape, flicker, text, watermark, background music"},
+    {"nome": "c4-saida", "imagem": "producao/ltx/milagre-do-ponto/q4.png", "formato": "16:9", "segundos": 4, "seed": 504, "volume": 0.45,
+     "prompt": "3D animated cartoon, Pixar style. The man in the blue helmet twists the throttle and the blue sport motorcycle accelerates hard down the quiet residential street, engine roaring, houses and trees streaking past with motion blur, camera tracking alongside the rider.",
+     "negativo": "rider merging with motorcycle, motorcycle changing shape, extra wheels, deformed hands, flicker, text, watermark, background music"},
+    {"nome": "c5-transito", "imagem": "producao/ltx/milagre-do-ponto/q5.png", "formato": "16:9", "segundos": 5, "seed": 505, "volume": 0.45,
+     "prompt": "3D animated cartoon, Pixar style, high energy. The rider on the blue sport motorcycle weaves fast between the cars in heavy morning traffic, leaning left then right, almost touching a silver car mirror, car horns honking, brakes screeching, speed lines and motion blur, intense focused eyes inside the helmet, dynamic camera following the bike.",
+     "negativo": "motorcycle passing through cars, cars merging, rider merging with motorcycle, motorcycle changing shape, crash, deformed hands, flicker, text, watermark, background music"},
+    {"nome": "c6-ponte", "imagem": "producao/ltx/milagre-do-ponto/q6.png", "formato": "16:9", "segundos": 4, "seed": 506, "volume": 0.45,
+     "prompt": "3D animated cartoon, Pixar style. The rider on the motorcycle speeds away from the camera across the long cable bridge at sunrise, golden sun glowing ahead, bridge cables streaking past, strong motion blur on the road, camera chasing behind the bike, engine sound fading.",
+     "negativo": "motorcycle changing shape, rider merging with motorcycle, bridge cables bending, flicker, text, watermark, background music"},
+    {"nome": "c7-chegada", "imagem": "producao/ltx/milagre-do-ponto/q7.png", "formato": "16:9", "segundos": 4, "seed": 507, "volume": 0.45,
+     "prompt": "3D animated cartoon, Pixar style. In front of the bicycle warehouse, the chubby bearded man bends over with his hands on his knees, panting heavily, back rising and falling, then straightens up and runs toward the open warehouse door. The parked blue motorcycle stays still. Static camera, morning light.",
+     "negativo": "motorcycle moving, motorcycle changing shape, person passing through motorcycle, changing logos, distorted signs, different face, extra limbs, flicker, watermark, background music"},
+    {"nome": "c8-alivio", "imagem": "producao/ltx/milagre-do-ponto/q8.png", "formato": "16:9", "segundos": 5, "seed": 508, "volume": 1.0,
+     "prompt": "3D animated cartoon, Pixar style. The chubby bearded man with his hand on his chest throws his head back in huge relief, eyes closed, sweating, then laughs and says in Brazilian Portuguese: \"Ufa! Por pouco... mais um dia vencido!\" Warm morning light inside the warehouse, a time clock screen glowing green beside him, slow camera push-in.",
+     "negativo": "different face, face morphing, deformed mouth, extra fingers, deformed hands, flicker, subtitles, text, watermark, background music"}
+  ]
+}

@@ -13,7 +13,7 @@ Formato do lote (cenas.json):
   ],
   "saida": "video/ltx/teste"
 }
-"imagem" e "seed" são opcionais. O vídeo sai em 9:16 (576x1024), 24 fps, com som.
+"imagem" e "seed" são opcionais. O vídeo sai em 9:16 (576x1024), 24 fps, com som; "formato": "16:9" sai deitado (1024x576).
 "fala" (opcional): texto em português que a pessoa diz olhando para a câmera, com a boca sincronizada.
 "voz" (opcional, só com "fala"): nome de uma voz de vozes/ (ex.: "alicia"); depois do LTX, o
 GitHub troca a voz gerada por essa, mantendo o ritmo (a boca continua batendo). Veja trocar_voz.py.
@@ -114,10 +114,12 @@ class LTX:
 
         segundos = min(float(cena.get("segundos", 5)), MAX_SEGUNDOS)
         num_frames = int(round(segundos * FPS / 8)) * 8 + 1   # precisa ser 8k + 1
+        # "formato": "16:9" -> vídeo deitado (1024x576); padrão 9:16 (576x1024)
+        larg, alt = (1024, 576) if cena.get("formato") == "16:9" else (LARGURA, ALTURA)
         condicoes = None
         if imagem_bytes:
             ref = Image.open(io.BytesIO(imagem_bytes)).convert("RGB")
-            ref = ImageOps.fit(ref, (LARGURA, ALTURA), Image.LANCZOS)  # recorta para 9:16
+            ref = ImageOps.fit(ref, (larg, alt), Image.LANCZOS)  # recorta para o formato
             condicoes = [LTX2VideoCondition(frames=ref, index=0, strength=1.0)]
 
         prompt = cena["prompt"]
@@ -130,7 +132,7 @@ class LTX:
             conditions=condicoes,
             prompt=prompt,
             negative_prompt=cena.get("negativo", DEFAULT_NEGATIVE_PROMPT),
-            width=LARGURA, height=ALTURA,
+            width=larg, height=alt,
             num_frames=num_frames, frame_rate=float(FPS),
             num_inference_steps=8, sigmas=DISTILLED_SIGMA_VALUES, guidance_scale=1.0,
             generator=torch.Generator("cuda").manual_seed(int(cena.get("seed", 42))),
