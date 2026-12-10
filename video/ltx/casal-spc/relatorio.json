@@ -1,0 +1,29 @@
+{
+  "cenas": [
+    {
+      "nome": "cena1",
+      "segundos_gpu": 41.4,
+      "segundos_cobrados": 93.4,
+      "usd": 0.1178
+    },
+    {
+      "nome": "cena2",
+      "segundos_gpu": 19.9,
+      "segundos_cobrados": 22.0,
+      "usd": 0.0278
+    },
+    {
+      "nome": "cena3",
+      "segundos_gpu": 40.3,
+      "segundos_cobrados": 42.7,
+      "usd": 0.0539
+    },
+    {
+      "nome": "cena4",
+      "segundos_gpu": 73.3,
+      "segundos_cobrados": 77.2,
+      "usd": 0.0973
+    }
+  ],
+  "gasto_mes_usd": 11.07
+}
