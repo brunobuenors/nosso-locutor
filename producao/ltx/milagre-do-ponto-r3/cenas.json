@@ -1,0 +1,23 @@
+{
+ "saida": "video/ltx/milagre-do-ponto-r3",
+ "cenas": [
+  {
+   "nome": "c7b-ponto-s901",
+   "formato": "16:9",
+   "segundos": 3,
+   "seed": 901,
+   "volume": 0.6,
+   "prompt": "3D animated cartoon, Pixar style, cinematic. Close-up of a wall-mounted gray electronic time clock machine with a small dark screen and a fingerprint scanner, inside a bicycle warehouse with warm morning light. A chubby man's hand with a black wristwatch and a navy blue t-shirt sleeve rushes in from the left and presses his index finger firmly on the fingerprint scanner, the scanner glows and the screen flashes bright green, a short electronic beep. Static camera, shallow depth of field.",
+   "negativo": "text, numbers, letters, words, subtitles, extra fingers, deformed hand, merged fingers, hand passing through machine, flicker, watermark, background music"
+  },
+  {
+   "nome": "c7b-ponto-s902",
+   "formato": "16:9",
+   "segundos": 3,
+   "seed": 902,
+   "volume": 0.6,
+   "prompt": "3D animated cartoon, Pixar style, cinematic. Close-up of a wall-mounted gray electronic time clock machine with a small dark screen and a fingerprint scanner, inside a bicycle warehouse with warm morning light. A chubby man's hand with a black wristwatch and a navy blue t-shirt sleeve rushes in from the left and presses his index finger firmly on the fingerprint scanner, the scanner glows and the screen flashes bright green, a short electronic beep. Static camera, shallow depth of field.",
+   "negativo": "text, numbers, letters, words, subtitles, extra fingers, deformed hand, merged fingers, hand passing through machine, flicker, watermark, background music"
+  }
+ ]
+}
