@@ -1,0 +1,12 @@
+{
+  "motor": "wan2.2",
+  "cenas": [
+    {
+      "nome": "teste-cafe",
+      "segundos_gpu": 281.8,
+      "segundos_cobrados": 379.2,
+      "usd": 0.4782
+    }
+  ],
+  "gasto_mes_usd": 2.35
+}
