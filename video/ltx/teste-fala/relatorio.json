@@ -1,0 +1,11 @@
+{
+  "cenas": [
+    {
+      "nome": "teste-fala",
+      "segundos_gpu": 49.1,
+      "segundos_cobrados": 104.6,
+      "usd": 0.1319
+    }
+  ],
+  "gasto_mes_usd": 1.59
+}
