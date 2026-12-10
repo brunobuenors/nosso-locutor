@@ -1,47 +1,53 @@
 {
   "cenas": [
     {
-      "nome": "cena1",
-      "segundos_gpu": 41.6,
-      "segundos_cobrados": 99.5,
-      "usd": 0.1255
+      "nome": "cena3-s23",
+      "segundos_gpu": 41.9,
+      "segundos_cobrados": 101.2,
+      "usd": 0.1276
     },
     {
-      "nome": "cena2",
-      "segundos_gpu": 19.9,
-      "segundos_cobrados": 23.4,
-      "usd": 0.0295
+      "nome": "cena3-s37",
+      "segundos_gpu": 40.6,
+      "segundos_cobrados": 44.9,
+      "usd": 0.0566
     },
     {
-      "nome": "cena3",
-      "segundos_gpu": 40.2,
-      "segundos_cobrados": 43.7,
-      "usd": 0.0551
+      "nome": "cena5-s23",
+      "segundos_gpu": 20.0,
+      "segundos_cobrados": 22.6,
+      "usd": 0.0285
     },
     {
-      "nome": "cena4",
-      "segundos_gpu": 19.7,
+      "nome": "cena5-s37",
+      "segundos_gpu": 19.8,
       "segundos_cobrados": 22.1,
       "usd": 0.0279
     },
     {
-      "nome": "cena5",
-      "segundos_gpu": 19.7,
-      "segundos_cobrados": 21.5,
-      "usd": 0.0271
+      "nome": "cena6-s23",
+      "segundos_gpu": 19.8,
+      "segundos_cobrados": 22.1,
+      "usd": 0.0278
     },
     {
-      "nome": "cena6",
-      "segundos_gpu": 19.7,
-      "segundos_cobrados": 21.4,
-      "usd": 0.027
+      "nome": "cena6-s37",
+      "segundos_gpu": 19.8,
+      "segundos_cobrados": 22.1,
+      "usd": 0.0279
     },
     {
-      "nome": "cena7",
-      "segundos_gpu": 40.3,
-      "segundos_cobrados": 43.0,
-      "usd": 0.0542
+      "nome": "cena7-s23",
+      "segundos_gpu": 40.9,
+      "segundos_cobrados": 46.2,
+      "usd": 0.0582
+    },
+    {
+      "nome": "cena7-s37",
+      "segundos_gpu": 40.5,
+      "segundos_cobrados": 43.8,
+      "usd": 0.0552
     }
   ],
-  "gasto_mes_usd": 11.5
+  "gasto_mes_usd": 11.98
 }
