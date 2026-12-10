@@ -1,0 +1,11 @@
+{
+  "cenas": [
+    {
+      "nome": "teste-voz",
+      "segundos_gpu": 48.2,
+      "segundos_cobrados": 102.8,
+      "usd": 0.1296
+    }
+  ],
+  "gasto_mes_usd": 1.8
+}
