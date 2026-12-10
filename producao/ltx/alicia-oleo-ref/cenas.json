@@ -1,0 +1,12 @@
+{
+  "saida": "video/ltx/alicia-oleo-ref",
+  "cenas": [
+    {"nome": "abertura-fala", "imagem": "producao/ltx/alicia-oleo-ref/abertura.jpg", "segundos": 5, "seed": 7, "voz": "alicia",
+     "prompt": "Photorealistic smartphone selfie video. The red-haired woman holds the phone with her outstretched arm and talks to the camera in a cozy bedroom at night, warm lamp light, small natural head movements, hair moving slightly, keeps the exact same face and freckles, realistic skin texture, static framing.",
+     "negativo": "different face, face morphing, plastic skin, cartoon, extra fingers, deformed hands, flicker, text, watermark",
+     "fala": "Gente, meu cabelo antes de dormir era um caos... até eu descobrir isso aqui."},
+    {"nome": "abertura-muda", "imagem": "producao/ltx/alicia-oleo-ref/abertura.jpg", "segundos": 4, "seed": 8, "volume": 0,
+     "prompt": "Photorealistic smartphone selfie video. The red-haired woman smiles softly at the camera, then runs one hand gently through her long copper hair, hair strands moving naturally, warm bedside lamp light, keeps the exact same face and freckles, realistic skin texture, subtle handheld sway.",
+     "negativo": "different face, face morphing, plastic skin, cartoon, extra fingers, deformed hands, hand passing through hair, flicker, text, watermark"}
+  ]
+}
