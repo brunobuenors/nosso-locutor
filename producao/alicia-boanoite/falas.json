@@ -1,0 +1,15 @@
+{
+  "saida": "audio/alicia-boanoite",
+  "referencia": "vozes/alicia.wav",
+  "exaggeration": 0.3,
+  "cfg": 0.35,
+  "temperature": 0.5,
+  "pronuncia": {"Elseve": "Élsevi"},
+  "falas": [
+    {"id": "n1", "texto": "Shh... já é tarde, então vou falar baixinho. Meu cabelo antes de dormir fica assim."},
+    {"id": "n2", "texto": "Duas gotinhas do Óleo Extraordinário Elseve..."},
+    {"id": "n3", "texto": "só nas pontas. Nutre sem pesar e deixa o brilho lindo."},
+    {"id": "n4", "texto": "É esse kit aqui, com dois."},
+    {"id": "n5", "texto": "O link tá aqui embaixo. Boa noite!"}
+  ]
+}
