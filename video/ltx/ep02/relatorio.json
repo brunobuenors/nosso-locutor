@@ -1,0 +1,47 @@
+{
+  "cenas": [
+    {
+      "nome": "cena2",
+      "segundos_gpu": 42.2,
+      "segundos_cobrados": 96.4,
+      "usd": 0.1215
+    },
+    {
+      "nome": "cena3",
+      "segundos_gpu": 40.4,
+      "segundos_cobrados": 43.8,
+      "usd": 0.0553
+    },
+    {
+      "nome": "cena4",
+      "segundos_gpu": 40.4,
+      "segundos_cobrados": 43.3,
+      "usd": 0.0546
+    },
+    {
+      "nome": "cena5",
+      "segundos_gpu": 73.6,
+      "segundos_cobrados": 78.0,
+      "usd": 0.0983
+    },
+    {
+      "nome": "cena6",
+      "segundos_gpu": 73.6,
+      "segundos_cobrados": 80.2,
+      "usd": 0.1011
+    },
+    {
+      "nome": "cena7",
+      "segundos_gpu": 40.6,
+      "segundos_cobrados": 43.7,
+      "usd": 0.0551
+    },
+    {
+      "nome": "cena8",
+      "segundos_gpu": 56.6,
+      "segundos_cobrados": 60.7,
+      "usd": 0.0765
+    }
+  ],
+  "gasto_mes_usd": 1.39
+}
