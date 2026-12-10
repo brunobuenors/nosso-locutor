@@ -1,0 +1,17 @@
+{
+  "cenas": [
+    {
+      "nome": "abertura-fala",
+      "segundos_gpu": 36.4,
+      "segundos_cobrados": 105.4,
+      "usd": 0.133
+    },
+    {
+      "nome": "abertura-muda",
+      "segundos_gpu": 27.6,
+      "segundos_cobrados": 29.7,
+      "usd": 0.0375
+    }
+  ],
+  "gasto_mes_usd": 2.89
+}
