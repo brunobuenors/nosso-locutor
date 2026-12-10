@@ -1,0 +1,77 @@
+{
+ "saida": "video/ltx/casal-spc2",
+ "cenas": [
+  {
+   "nome": "cena3-s23",
+   "imagem": "producao/ltx/casal-spc2/cena3.jpg",
+   "segundos": 6,
+   "volume": 0,
+   "seed": 23,
+   "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, morphing, extra limbs, new characters, new objects appearing, vignette, camera movement, zoom out",
+   "prompt": "Stylized 3D Pixar-like animation, messy living room. Locked static camera. The passion-fruit-headed man, focused with his tongue out, holds the blue cloth with both hands and slowly sweeps it left and right in the air a few inches above the coffee table, never touching it. Only his arms and the cloth move. The objects on the table stay exactly the same and nothing new appears. No text on screen."
+  },
+  {
+   "nome": "cena3-s37",
+   "imagem": "producao/ltx/casal-spc2/cena3.jpg",
+   "segundos": 6,
+   "volume": 0,
+   "seed": 37,
+   "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, morphing, extra limbs, new characters, new objects appearing, vignette, camera movement, zoom out",
+   "prompt": "Stylized 3D Pixar-like animation, messy living room. Locked static camera. The passion-fruit-headed man, focused with his tongue out, holds the blue cloth with both hands and slowly sweeps it left and right in the air a few inches above the coffee table, never touching it. Only his arms and the cloth move. The objects on the table stay exactly the same and nothing new appears. No text on screen."
+  },
+  {
+   "nome": "cena5-s23",
+   "imagem": "producao/ltx/casal-spc2/cena5.jpg",
+   "segundos": 3,
+   "volume": 0,
+   "seed": 23,
+   "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, morphing, extra limbs, new characters, new objects appearing, vignette, camera movement, zoom out",
+   "prompt": "Stylized 3D Pixar-like animation, messy living room. Locked static camera. The passion-fruit-headed man keeps his right arm raised high holding the blue cloth like a trophy, shaking it gently, laughing and talking proudly, his mouth moving. The cloth always stays in his raised right hand. No text on screen."
+  },
+  {
+   "nome": "cena5-s37",
+   "imagem": "producao/ltx/casal-spc2/cena5.jpg",
+   "segundos": 3,
+   "volume": 0,
+   "seed": 37,
+   "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, morphing, extra limbs, new characters, new objects appearing, vignette, camera movement, zoom out",
+   "prompt": "Stylized 3D Pixar-like animation, messy living room. Locked static camera. The passion-fruit-headed man keeps his right arm raised high holding the blue cloth like a trophy, shaking it gently, laughing and talking proudly, his mouth moving. The cloth always stays in his raised right hand. No text on screen."
+  },
+  {
+   "nome": "cena6-s23",
+   "imagem": "producao/ltx/casal-spc2/cena6.jpg",
+   "segundos": 3,
+   "volume": 0,
+   "seed": 23,
+   "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, morphing, extra limbs, new characters, new objects appearing, vignette, camera movement, zoom out",
+   "prompt": "Stylized 3D Pixar-like animation. Locked static close-up. The elderly strawberry-headed lady with round glasses keeps her eyes closed the whole time, hand on her forehead, slowly shaking her head in disappointment while she speaks, her mouth moving. Eyes stay closed. No text on screen."
+  },
+  {
+   "nome": "cena6-s37",
+   "imagem": "producao/ltx/casal-spc2/cena6.jpg",
+   "segundos": 3,
+   "volume": 0,
+   "seed": 37,
+   "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, morphing, extra limbs, new characters, new objects appearing, vignette, camera movement, zoom out",
+   "prompt": "Stylized 3D Pixar-like animation. Locked static close-up. The elderly strawberry-headed lady with round glasses keeps her eyes closed the whole time, hand on her forehead, slowly shaking her head in disappointment while she speaks, her mouth moving. Eyes stay closed. No text on screen."
+  },
+  {
+   "nome": "cena7-s23",
+   "imagem": "producao/ltx/casal-spc2/cena7.jpg",
+   "segundos": 6,
+   "volume": 0,
+   "seed": 23,
+   "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, morphing, extra limbs, new characters, new objects appearing, vignette, camera movement, zoom out",
+   "prompt": "Stylized 3D Pixar-like animation, messy living room. Locked static camera, wide shot, all three characters stay in place and fully visible the whole time. The passion-fruit-headed man laughs proudly and shakes the blue cloth up high. At the door, the young strawberry woman stands still with arms crossed, angry, and the elderly strawberry lady keeps her hand on her forehead. Nobody walks or moves forward. Mouths closed. No text on screen."
+  },
+  {
+   "nome": "cena7-s37",
+   "imagem": "producao/ltx/casal-spc2/cena7.jpg",
+   "segundos": 6,
+   "volume": 0,
+   "seed": 37,
+   "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, morphing, extra limbs, new characters, new objects appearing, vignette, camera movement, zoom out",
+   "prompt": "Stylized 3D Pixar-like animation, messy living room. Locked static camera, wide shot, all three characters stay in place and fully visible the whole time. The passion-fruit-headed man laughs proudly and shakes the blue cloth up high. At the door, the young strawberry woman stands still with arms crossed, angry, and the elderly strawberry lady keeps her hand on her forehead. Nobody walks or moves forward. Mouths closed. No text on screen."
+  }
+ ]
+}
