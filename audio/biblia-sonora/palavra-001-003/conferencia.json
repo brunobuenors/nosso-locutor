@@ -36,10 +36,10 @@
     "ouvido": "Tem algo que você está com medo de começar? Essa palavra é para você."
   },
   "p2-02": {
-    "nota": 0.88,
-    "fim_ok": false,
-    "ok": false,
-    "ouvido": "Não tomandei eu. Esforça-te e tem bom ânimo, não temas, nem te espantes, porque o Senhor Teu Deus é contigo, por onde quer que andares."
+    "nota": 0.94,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Não tu mandei eu, esforça-te e tem bom ânimo. Não temas nem despantes, porque o Senhor, Teu Deus, é contigo por onde quer que andares."
   },
   "p2-03": {
     "nota": 1.0,
@@ -66,10 +66,10 @@
     "ouvido": "Se você chegou no fim do dia sem forças, fica aqui um minuto."
   },
   "p3-02": {
-    "nota": 0.77,
-    "fim_ok": false,
-    "ok": false,
-    "ouvido": "Vim de a mim, todos os que estáis cansados e oprimidos, e eu vos aliviarei. Mateus 11, versículo 28"
+    "nota": 0.87,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Vim de a mim, todos os que estáis cansados e oprimidos, e eu vos aliviariei."
   },
   "p3-03": {
     "nota": 1.0,
@@ -88,5 +88,17 @@
     "fim_ok": true,
     "ok": true,
     "ouvido": "Comente a mim se você está entregando seu cansaço e nos siga para mais histórias."
+  },
+  "p2-02b": {
+    "nota": 0.6,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "Josué capítulo 1 versículo 9"
+  },
+  "p3-02b": {
+    "nota": 0.5,
+    "fim_ok": false,
+    "ok": false,
+    "ouvido": "Mateus, capítulo 11, versículo 28."
   }
 }
