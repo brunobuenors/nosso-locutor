@@ -18,10 +18,10 @@
     "ouvido": "Respira fundo. Você não está enfrentando isso sozinho. A mesma mão que segurou os profetas está segurando você agora."
   },
   "p1-04": {
-    "nota": 0.81,
+    "nota": 0.92,
     "fim_ok": true,
-    "ok": false,
-    "ouvido": "Senhor, tiro o medo do meu coração e me dá a Tu a paz."
+    "ok": true,
+    "ouvido": "Senhor, tire o medo do meu coração e me dá a Tua paz."
   },
   "p1-05": {
     "nota": 0.92,
@@ -36,10 +36,10 @@
     "ouvido": "Tem algo que você está com medo de começar? Essa palavra é para você."
   },
   "p2-02": {
-    "nota": 0.82,
+    "nota": 0.84,
     "fim_ok": false,
     "ok": false,
-    "ouvido": "Não domandei eu, esforça-te e tem bom ânimo, não temas nem desplantes, porque o Senhor, Teu Deus, é contigo, por onde quer que andares."
+    "ouvido": "Não tu mandei eu, esforça-te e tem bom ânimo, não temas nem dispantes, porque o Senhor, teu Deus, é contigo por onde quer que andares."
   },
   "p2-03": {
     "nota": 1.0,
@@ -66,10 +66,10 @@
     "ouvido": "Se você chegou no fim do dia sem forças, fica aqui um minuto."
   },
   "p3-02": {
-    "nota": 0.77,
+    "nota": 0.79,
     "fim_ok": false,
     "ok": false,
-    "ouvido": "Vim de a mim, todos os que estáis cansados e oprimidos, e eu vos aliviarei. Mateus 11, versículo 28"
+    "ouvido": "Vinde a mim, todos os que estáis cansados e oprimidos, e eu vos aliviarei. Matheus 11, versículo 28"
   },
   "p3-03": {
     "nota": 1.0,
