@@ -5,22 +5,75 @@
   "cfg": 0.3,
   "temperature": 0.5,
   "falas": [
-    {"id": "p1-01", "texto": "Se o medo bateu hoje... para um pouquinho e escuta."},
-    {"id": "p1-02", "texto": "Não temas, porque eu sou contigo; não te assombres, porque eu sou teu Deus; eu te fortaleço, e te ajudo, e te sustento com a destra da minha justiça. Isaías quarenta e um, versículo dez."},
-    {"id": "p1-03", "texto": "Respira fundo. Você não está enfrentando isso sozinho. A mesma mão que segurou os profetas está segurando você agora."},
-    {"id": "p1-04", "texto": "Senhor, tira o medo do meu coração e me dá a Tua paz."},
-    {"id": "p1-05", "texto": "Comente amém se você recebe essa palavra. E nos siga para mais histórias."},
-
-    {"id": "p2-01", "texto": "Tem algo que você está com medo de começar? Essa palavra é pra você."},
-    {"id": "p2-02", "texto": "Não to mandei eu? Esforça-te e tem bom ânimo; não temas, nem te espantes, porque o Senhor, teu Deus, é contigo, por onde quer que andares. Josué um, versículo nove."},
-    {"id": "p2-03", "texto": "Deus não mandou você esperar o medo passar. Ele mandou você ir, porque Ele vai junto. Dá o primeiro passo hoje."},
-    {"id": "p2-04", "texto": "Senhor, me dá coragem para obedecer."},
-    {"id": "p2-05", "texto": "Comente amém se você vai dar esse passo. E nos siga para mais histórias."},
-
-    {"id": "p3-01", "texto": "Se você chegou no fim do dia sem forças... fica aqui um minuto."},
-    {"id": "p3-02", "texto": "Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei. Mateus onze, versículo vinte e oito."},
-    {"id": "p3-03", "texto": "Jesus não pediu que você chegasse forte. Ele pediu que você chegasse. Solta o peso. Fecha os olhos e entrega."},
-    {"id": "p3-04", "texto": "Senhor, eu descanso em Ti esta noite."},
-    {"id": "p3-05", "texto": "Comente amém se você está entregando seu cansaço. E nos siga para mais histórias."}
+    {
+      "id": "p1-01",
+      "texto": "Se o medo bateu hoje... para um pouquinho e escuta."
+    },
+    {
+      "id": "p1-02",
+      "texto": "Não temas, porque eu sou contigo; não te assombres, porque eu sou teu Deus; eu te fortaleço, e te ajudo, e te sustento com a destra da minha justiça. Isaías quarenta e um, versículo dez."
+    },
+    {
+      "id": "p1-03",
+      "texto": "Respira fundo. Você não está enfrentando isso sozinho. A mesma mão que segurou os profetas está segurando você agora."
+    },
+    {
+      "id": "p1-04",
+      "texto": "Senhor, tira o medo do meu coração e me dá a Tua paz."
+    },
+    {
+      "id": "p1-05",
+      "texto": "Comente amém se você recebe essa palavra. E nos siga para mais histórias."
+    },
+    {
+      "id": "p2-01",
+      "texto": "Tem algo que você está com medo de começar? Essa palavra é pra você."
+    },
+    {
+      "id": "p2-02",
+      "texto": "Não tu mandei eu? Esforça-te e tem bom ânimo; não temas, nem te espantes, porque o Senhor, teu Deus, é contigo, por onde quer que andares.",
+      "refazer": true
+    },
+    {
+      "id": "p2-02b",
+      "texto": "Josué, capítulo um, versículo nove."
+    },
+    {
+      "id": "p2-03",
+      "texto": "Deus não mandou você esperar o medo passar. Ele mandou você ir, porque Ele vai junto. Dá o primeiro passo hoje."
+    },
+    {
+      "id": "p2-04",
+      "texto": "Senhor, me dá coragem para obedecer."
+    },
+    {
+      "id": "p2-05",
+      "texto": "Comente amém se você vai dar esse passo. E nos siga para mais histórias."
+    },
+    {
+      "id": "p3-01",
+      "texto": "Se você chegou no fim do dia sem forças... fica aqui um minuto."
+    },
+    {
+      "id": "p3-02",
+      "texto": "Vín-de a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.",
+      "refazer": true
+    },
+    {
+      "id": "p3-02b",
+      "texto": "Mateus, capítulo onze, versículo vinte e oito."
+    },
+    {
+      "id": "p3-03",
+      "texto": "Jesus não pediu que você chegasse forte. Ele pediu que você chegasse. Solta o peso. Fecha os olhos e entrega."
+    },
+    {
+      "id": "p3-04",
+      "texto": "Senhor, eu descanso em Ti esta noite."
+    },
+    {
+      "id": "p3-05",
+      "texto": "Comente amém se você está entregando seu cansaço. E nos siga para mais histórias."
+    }
   ]
 }
