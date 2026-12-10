@@ -90,15 +90,15 @@
     "ouvido": "Comente a mim se você está entregando seu cansaço e nos siga para mais histórias."
   },
   "p2-02b": {
-    "nota": 0.6,
+    "nota": 0.4,
     "fim_ok": true,
     "ok": false,
-    "ouvido": "Josué, capítulo 1, versículo 9."
+    "ouvido": "José, capítulo 1, versículo 9."
   },
   "p3-02b": {
     "nota": 0.5,
     "fim_ok": false,
     "ok": false,
-    "ouvido": "Mateus, capítulo 11, versículo 28."
+    "ouvido": "Mateus, capítulo 11, versículo 28"
   }
 }
