@@ -1,0 +1,11 @@
+{
+  "cenas": [
+    {
+      "nome": "selfie-ltx",
+      "segundos_gpu": 35.8,
+      "segundos_cobrados": 96.4,
+      "usd": 0.1216
+    }
+  ],
+  "gasto_mes_usd": 8.57
+}
