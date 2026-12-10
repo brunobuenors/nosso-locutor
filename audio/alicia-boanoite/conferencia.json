@@ -1,0 +1,32 @@
+{
+  "n1": {
+    "nota": 0.58,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "E xá é tarde, então vou falar baixinho. Meu cabelo, antes de dormir, fica assim. E xá é tarde, então vou falar baixinho. Meu cabelo, antes de dormir, fica assim."
+  },
+  "n2": {
+    "nota": 0.83,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "Duas gotinhas do óleo extraordinário LCV."
+  },
+  "n3": {
+    "nota": 0.91,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Só nas pontas. Nutre sem pesar e deixe o brilho lindo."
+  },
+  "n4": {
+    "nota": 0.77,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "É esse que está aqui com dois."
+  },
+  "n5": {
+    "nota": 0.86,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "O link está aqui embaixo. Boa noite!"
+  }
+}
