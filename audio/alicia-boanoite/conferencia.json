@@ -1,15 +1,15 @@
 {
   "n1": {
-    "nota": 0.58,
+    "nota": 0.93,
     "fim_ok": true,
-    "ok": false,
-    "ouvido": "E xá é tarde, então vou falar baixinho. Meu cabelo, antes de dormir, fica assim. E xá é tarde, então vou falar baixinho. Meu cabelo, antes de dormir, fica assim."
+    "ok": true,
+    "ouvido": "Ash, já é tarde, então vou falar baixinho. Meu cabelo antes de dormir fica assim."
   },
   "n2": {
-    "nota": 0.83,
+    "nota": 0.71,
     "fim_ok": true,
     "ok": false,
-    "ouvido": "Duas gotinhas do óleo extraordinário LCV."
+    "ouvido": "Duas gotinhas do óleo extraordinário é o CV."
   },
   "n3": {
     "nota": 0.91,
@@ -18,10 +18,10 @@
     "ouvido": "Só nas pontas. Nutre sem pesar e deixe o brilho lindo."
   },
   "n4": {
-    "nota": 0.77,
+    "nota": 0.67,
     "fim_ok": true,
     "ok": false,
-    "ouvido": "É esse que está aqui com dois."
+    "ouvido": "É esse quita aqui com 2."
   },
   "n5": {
     "nota": 0.86,
