@@ -1,0 +1,15 @@
+{
+ "saida": "video/wan/alicia-elseve-selfie",
+ "cenas": [
+  {
+   "nome": "selfie-wan",
+   "imagem": "producao/ltx/alicia-elseve-selfie/selfie.jpg",
+   "segundos": 5,
+   "seed": 71,
+   "passos": 30,
+   "qualidade": "720p",
+   "prompt": "Photorealistic smartphone selfie video in a bright bathroom with soft daylight. The red-haired woman holds the phone with her other arm, smiles warmly with lips closed, slightly tilts her head and gently brings the hair oil bottle a little closer to the camera, keeping it upright with the label facing the camera, then a slow natural blink and a soft confident smile. Her long copper hair moves slightly. The bottle never rotates or changes shape, the label stays sharp and readable. Same face and freckles, smooth natural skin, subtle handheld sway.",
+   "negativo": "rotating bottle, deformed bottle, changing label, blurry text, different face, face morphing, teeth, open mouth, plastic skin, extra fingers, deformed hands, thick arms, zoom jump, flicker, watermark"
+  }
+ ]
+}
