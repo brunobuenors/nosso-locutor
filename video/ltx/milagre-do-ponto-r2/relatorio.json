@@ -1,0 +1,11 @@
+{
+  "cenas": [
+    {
+      "nome": "c3-capacete",
+      "segundos_gpu": 22.0,
+      "segundos_cobrados": 81.7,
+      "usd": 0.103
+    }
+  ],
+  "gasto_mes_usd": 7.98
+}
