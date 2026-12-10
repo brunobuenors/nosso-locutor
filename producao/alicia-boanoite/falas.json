@@ -4,12 +4,33 @@
   "exaggeration": 0.3,
   "cfg": 0.35,
   "temperature": 0.5,
-  "pronuncia": {"Elseve": "Élsevi"},
+  "pronuncia": {
+    "Elseve": "Él-sséve",
+    "kit": "kíti"
+  },
   "falas": [
-    {"id": "n1", "texto": "Shh... já é tarde, então vou falar baixinho. Meu cabelo antes de dormir fica assim."},
-    {"id": "n2", "texto": "Duas gotinhas do Óleo Extraordinário Elseve..."},
-    {"id": "n3", "texto": "só nas pontas. Nutre sem pesar e deixa o brilho lindo."},
-    {"id": "n4", "texto": "É esse kit aqui, com dois."},
-    {"id": "n5", "texto": "O link tá aqui embaixo. Boa noite!"}
+    {
+      "id": "n1",
+      "texto": "Psiu... já é tarde. Meu cabelo antes de dormir fica assim.",
+      "refazer": true
+    },
+    {
+      "id": "n2",
+      "texto": "Duas gotinhas do Óleo Extraordinário Elseve...",
+      "refazer": true
+    },
+    {
+      "id": "n3",
+      "texto": "só nas pontas. Nutre sem pesar e deixa o brilho lindo."
+    },
+    {
+      "id": "n4",
+      "texto": "É esse kit aqui, com dois.",
+      "refazer": true
+    },
+    {
+      "id": "n5",
+      "texto": "O link tá aqui embaixo. Boa noite!"
+    }
   ]
 }
