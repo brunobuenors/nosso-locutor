@@ -1,0 +1,17 @@
+{
+  "cenas": [
+    {
+      "nome": "c7b-ponto-s901",
+      "segundos_gpu": 21.3,
+      "segundos_cobrados": 74.3,
+      "usd": 0.0937
+    },
+    {
+      "nome": "c7b-ponto-s902",
+      "segundos_gpu": 20.0,
+      "segundos_cobrados": 22.0,
+      "usd": 0.0278
+    }
+  ],
+  "gasto_mes_usd": 8.37
+}
