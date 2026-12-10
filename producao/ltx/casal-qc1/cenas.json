@@ -1,0 +1,13 @@
+{
+  "saida": "video/ltx/casal-qc1",
+  "cenas": [
+    {"nome": "cena1", "imagem": "producao/ltx/casal-qc1/cena1.jpg", "segundos": 6, "volume": 1.0, "seed": 11,
+     "prompt": "Stylized 3D Pixar-like animation, cozy living room at night. The passion-fruit-headed husband turns to his wife on the sofa and asks cheerfully in Brazilian Portuguese, with a friendly adult male voice: \"Amor, o que vamos comer?\" The strawberry-headed wife, bored, keeps looking at her phone and answers without looking up, in Brazilian Portuguese with a young adult female voice: \"Qualquer coisa.\" Lips move in sync with the words. Quiet room ambience, no music. Characters keep their exact look, nothing passes through anything."},
+    {"nome": "cena2", "imagem": "producao/ltx/casal-qc1/cena2.jpg", "segundos": 5, "volume": 1.0, "seed": 11,
+     "prompt": "Stylized 3D Pixar-like animation, same living room at night. The passion-fruit-headed husband proudly shows an open pizza box. The strawberry-headed wife on the sofa makes a disgusted face, raises her hand and says in Brazilian Portuguese with a young adult female voice, annoyed: \"Pizza? Não.\" Her lips move in sync with the words. The husband's smile drops. Quiet room ambience, no music."},
+    {"nome": "cena3", "imagem": "producao/ltx/casal-qc1/cena3.jpg", "segundos": 5, "volume": 1.0, "seed": 11,
+     "prompt": "Stylized 3D Pixar-like animation, same living room at night. The sweaty, tired passion-fruit-headed husband holds out a paper bag with a big hamburger. The strawberry-headed wife on the sofa, arms crossed, shakes her head and says in Brazilian Portuguese with a young adult female voice, annoyed: \"Hambúrguer? Também não.\" Her lips move in sync with the words. The husband sighs. Quiet room ambience, no music."},
+    {"nome": "cena4", "imagem": "producao/ltx/casal-qc1/cena4.jpg", "segundos": 7, "volume": 1.0, "seed": 11,
+     "prompt": "Stylized 3D Pixar-like animation, same living room at night. The strawberry-headed wife, standing with arms crossed, says angrily in Brazilian Portuguese with a young adult female voice: \"Eu falei QUALQUER coisa!\" Her lips move in sync with the words. The exhausted passion-fruit-headed husband, on his knees holding a box of yakisoba, groans in despair, looks up and slowly collapses onto the rug. Funny exaggerated expressions. Quiet room ambience, no music."}
+  ]
+}
