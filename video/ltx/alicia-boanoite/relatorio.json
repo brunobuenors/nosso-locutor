@@ -1,0 +1,35 @@
+{
+  "cenas": [
+    {
+      "nome": "c1-antes",
+      "segundos_gpu": 21.2,
+      "segundos_cobrados": 76.9,
+      "usd": 0.0969
+    },
+    {
+      "nome": "c2-gotas",
+      "segundos_gpu": 19.8,
+      "segundos_cobrados": 22.8,
+      "usd": 0.0287
+    },
+    {
+      "nome": "c3-aplicando",
+      "segundos_gpu": 19.8,
+      "segundos_cobrados": 22.4,
+      "usd": 0.0283
+    },
+    {
+      "nome": "c4-frascos",
+      "segundos_gpu": 19.8,
+      "segundos_cobrados": 22.2,
+      "usd": 0.028
+    },
+    {
+      "nome": "c5-tchau",
+      "segundos_gpu": 26.5,
+      "segundos_cobrados": 29.2,
+      "usd": 0.0369
+    }
+  ],
+  "gasto_mes_usd": 4.8
+}
