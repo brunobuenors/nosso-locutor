@@ -1,0 +1,11 @@
+{
+  "saida": "video/wan/alicia-boanoite",
+  "cenas": [
+    {"nome": "c5-tchau-wan", "imagem": "producao/ltx/alicia-boanoite/cena5-selfie-base.jpg", "segundos": 5, "seed": 505, "passos": 30, "qualidade": "720p",
+     "prompt": "Photorealistic smartphone selfie video. The red-haired woman keeps holding the phone with her outstretched arm, the framing stays the same. She raises her other slim hand near her shoulder and gives a small sleepy goodnight wave with a soft warm closed-lip smile, then lowers the hand and points her index finger downward at the bottom of the frame. Slim arms, realistic hand with five fingers, smooth natural skin, same face and freckles, warm lamp light, gentle natural motion.",
+     "negativo": "muscular arms, thick arms, extra arms, extra fingers, deformed hands, zoom, camera jump, different face, teeth, open mouth, flickering, text, watermark"},
+    {"nome": "c2-gotas-wan", "imagem": "producao/ltx/alicia-boanoite/cena2-gotas.jpg", "segundos": 4, "seed": 202, "passos": 30, "qualidade": "720p",
+     "prompt": "Photorealistic close-up smartphone video. She lowers her right hand onto her open left palm and slowly rubs both palms together, spreading the golden oil drops, the oil shining in the warm lamp light. Realistic hands with five fingers each, slim wrists, smooth natural motion, static camera.",
+     "negativo": "extra fingers, merged fingers, deformed hands, hands passing through each other, blurry hands, flickering, text, watermark"}
+  ]
+}
