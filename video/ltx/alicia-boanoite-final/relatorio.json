@@ -1,0 +1,17 @@
+{
+  "cenas": [
+    {
+      "nome": "c5-aponta",
+      "segundos_gpu": 21.5,
+      "segundos_cobrados": 74.0,
+      "usd": 0.0933
+    },
+    {
+      "nome": "c5-beijo",
+      "segundos_gpu": 19.8,
+      "segundos_cobrados": 22.2,
+      "usd": 0.028
+    }
+  ],
+  "gasto_mes_usd": 8.18
+}
