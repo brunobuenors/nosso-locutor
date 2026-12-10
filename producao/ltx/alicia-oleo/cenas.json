@@ -1,0 +1,13 @@
+{
+  "saida": "video/ltx/alicia-oleo",
+  "cenas": [
+    {"nome": "cena1-antes", "segundos": 3, "seed": 11, "volume": 0,
+     "prompt": "Photorealistic vertical smartphone video. A young Brazilian woman with long dark hair and slim arms, wearing a champagne satin off-shoulder pajama top, stands in front of a bathroom mirror at night lit by one warm lamp. Her dry hair is puffy and frizzy at the ends with flyaways catching the light. She lifts a frizzy strand between two fingers and makes a playful frustrated face, eyebrows raised. Real skin texture with visible pores, light natural makeup, handheld iPhone front camera look, natural depth of field, candid TikTok style."},
+    {"nome": "cena2-gotas", "segundos": 3, "seed": 22, "volume": 0,
+     "prompt": "Photorealistic vertical smartphone video, close-up of a young woman's hands at chest height in a cozy bedroom at night, warm lamp light. A few drops of golden amber hair oil glisten in her palm and she slowly rubs her palms together. She wears a champagne satin pajama top. Natural nails, realistic hands with five fingers, oil reflecting the warm light, a plain small glass bottle with no label blurred on the bedside table. Shallow depth of field, handheld feel."},
+    {"nome": "cena3-aplicando", "segundos": 4, "seed": 33, "volume": 0,
+     "prompt": "Photorealistic vertical smartphone video. Side profile of a young Brazilian woman with long dark hair and slim shoulders, wearing a champagne satin off-shoulder pajama top, sitting on the edge of her bed at night. She slowly smooths hair oil through the lengths and ends of her long hair with both hands, hair falling over one shoulder, eyes half closed, calm small smile. Warm bedside lamp behind her creates a golden rim light on the hair. Hands stay on the outside of the hair, realistic skin texture, slow gentle camera push-in."},
+    {"nome": "cena4-depois", "segundos": 3, "seed": 44, "volume": 0,
+     "prompt": "Photorealistic vertical smartphone video. A young Brazilian woman with long dark hair and slim arms, wearing a champagne satin off-shoulder pajama top, in a cozy bedroom at night with warm lamp light. She flips her long hair back over her shoulder; the hair is now smooth, defined and glossy with a soft natural shine, not wet. She gives a genuine relaxed smile into the camera. Real skin texture, light natural makeup, handheld iPhone front camera look, slight motion in the hair tips."}
+  ]
+}
