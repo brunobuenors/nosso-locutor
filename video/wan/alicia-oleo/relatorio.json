@@ -1,0 +1,12 @@
+{
+  "motor": "wan2.2",
+  "cenas": [
+    {
+      "nome": "cena3-aplicando-wan",
+      "segundos_gpu": 1097.4,
+      "segundos_cobrados": 1222.9,
+      "usd": 1.5422
+    }
+  ],
+  "gasto_mes_usd": 4.51
+}
