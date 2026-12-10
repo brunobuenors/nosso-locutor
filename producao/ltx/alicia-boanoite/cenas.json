@@ -1,0 +1,20 @@
+{
+  "saida": "video/ltx/alicia-boanoite",
+  "cenas": [
+    {"nome": "c1-antes", "imagem": "producao/ltx/alicia-boanoite/cena1-antes.jpg", "segundos": 3, "seed": 101, "volume": 0,
+     "prompt": "Photorealistic smartphone video, mirror reflection. The red-haired woman gently tugs the frizzy strand between her fingers and lets it go, slight disappointed head tilt, soft pout with lips closed, a slow blink, frizzy flyaways moving slightly. Keeps the exact same face and freckles, smooth natural skin, warm lamp light, static camera.",
+     "negativo": "different face, face morphing, teeth, open mouth, plastic skin, extra fingers, deformed hands, hand passing through hair, flicker, text, watermark"},
+    {"nome": "c2-gotas", "imagem": "producao/ltx/alicia-boanoite/cena2-gotas.jpg", "segundos": 3, "seed": 202, "volume": 0,
+     "prompt": "Photorealistic close-up smartphone video. She brings her right hand down onto her open left palm and slowly rubs both palms together, spreading the golden oil, the oil shining softly in the warm lamp light. Realistic hands with five fingers each, smooth natural motion, static camera, shallow depth of field.",
+     "negativo": "extra fingers, merged fingers, deformed hands, hands passing through each other, face, flicker, text, watermark"},
+    {"nome": "c3-aplicando", "imagem": "producao/ltx/alicia-boanoite/cena3-aplicando.jpg", "segundos": 3, "seed": 303, "volume": 0,
+     "prompt": "Photorealistic smartphone video. The red-haired woman slowly glides both hands down the outside of her long wavy copper hair, smoothing the oil toward the ends, hair strands moving naturally and catching the warm lamp light, calm soft smile with lips closed, eyes looking down. Keeps the exact same face and freckles, smooth natural skin, subtle slow camera push-in.",
+     "negativo": "different face, face morphing, teeth, plastic skin, extra fingers, deformed hands, hands passing through hair, flicker, text, watermark"},
+    {"nome": "c4-frascos", "imagem": "producao/ltx/alicia-boanoite/cena4-frascos.jpg", "segundos": 3, "seed": 404, "volume": 0,
+     "prompt": "Photorealistic smartphone video. The red-haired woman holds the two hair oil bottles perfectly still and upright beside her face, labels facing the camera, she smiles warmly with lips closed and gives a small happy head tilt, a slow blink, hair moving slightly. The bottles do not rotate or change shape, the labels stay sharp. Keeps the exact same face and freckles, smooth natural skin, static camera.",
+     "negativo": "rotating bottles, deformed bottles, changing label, blurry text, different face, face morphing, teeth, plastic skin, extra fingers, deformed hands, flicker, watermark"},
+    {"nome": "c5-tchau", "imagem": "producao/ltx/alicia-boanoite/cena5-selfie-base.jpg", "segundos": 4, "seed": 505, "volume": 0,
+     "prompt": "Photorealistic smartphone selfie video. The red-haired woman holds the phone with her outstretched arm, raises her other hand and gives a small sleepy goodnight wave to the camera, then points her index finger downward, soft warm smile with lips closed. Keeps the exact same face and freckles, smooth natural skin, warm bedroom lamp light, subtle handheld sway.",
+     "negativo": "different face, face morphing, teeth, open mouth, plastic skin, extra fingers, deformed hands, extra arms, flicker, text, watermark"}
+  ]
+}
