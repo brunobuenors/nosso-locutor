@@ -1,0 +1,29 @@
+{
+  "cenas": [
+    {
+      "nome": "cena1-antes",
+      "segundos_gpu": 21.3,
+      "segundos_cobrados": 98.7,
+      "usd": 0.1245
+    },
+    {
+      "nome": "cena2-gotas",
+      "segundos_gpu": 19.8,
+      "segundos_cobrados": 21.6,
+      "usd": 0.0272
+    },
+    {
+      "nome": "cena3-aplicando",
+      "segundos_gpu": 26.6,
+      "segundos_cobrados": 28.7,
+      "usd": 0.0362
+    },
+    {
+      "nome": "cena4-depois",
+      "segundos_gpu": 19.8,
+      "segundos_cobrados": 21.5,
+      "usd": 0.0271
+    }
+  ],
+  "gasto_mes_usd": 2.64
+}
