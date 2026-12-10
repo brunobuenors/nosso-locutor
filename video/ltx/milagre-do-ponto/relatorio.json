@@ -1,0 +1,53 @@
+{
+  "cenas": [
+    {
+      "nome": "c1-despertar",
+      "segundos_gpu": 34.4,
+      "segundos_cobrados": 86.7,
+      "usd": 0.1094
+    },
+    {
+      "nome": "c2-banheiro",
+      "segundos_gpu": 26.4,
+      "segundos_cobrados": 29.4,
+      "usd": 0.0371
+    },
+    {
+      "nome": "c3-capacete",
+      "segundos_gpu": 26.2,
+      "segundos_cobrados": 28.4,
+      "usd": 0.0358
+    },
+    {
+      "nome": "c4-saida",
+      "segundos_gpu": 26.2,
+      "segundos_cobrados": 28.6,
+      "usd": 0.036
+    },
+    {
+      "nome": "c5-transito",
+      "segundos_gpu": 32.9,
+      "segundos_cobrados": 35.6,
+      "usd": 0.0449
+    },
+    {
+      "nome": "c6-ponte",
+      "segundos_gpu": 26.2,
+      "segundos_cobrados": 28.6,
+      "usd": 0.036
+    },
+    {
+      "nome": "c7-chegada",
+      "segundos_gpu": 26.2,
+      "segundos_cobrados": 28.3,
+      "usd": 0.0357
+    },
+    {
+      "nome": "c8-alivio",
+      "segundos_gpu": 32.9,
+      "segundos_cobrados": 35.3,
+      "usd": 0.0445
+    }
+  ],
+  "gasto_mes_usd": 7.8
+}
