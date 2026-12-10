@@ -1,0 +1,12 @@
+{
+  "motor": "wan2.2",
+  "cenas": [
+    {
+      "nome": "selfie-wan",
+      "segundos_gpu": 1082.9,
+      "segundos_cobrados": 1200.7,
+      "usd": 1.5143
+    }
+  ],
+  "gasto_mes_usd": 10.16
+}
