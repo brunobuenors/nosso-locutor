@@ -1,0 +1,19 @@
+{
+  "saida": "video/ltx/casal-spc2",
+  "cenas": [
+    {"nome": "cena1", "imagem": "producao/ltx/casal-spc2/cena1.jpg", "segundos": 6, "volume": 0, "seed": 11, "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, morphing, extra limbs, new characters, vignette",
+     "prompt": "Stylized 3D Pixar-like animation, sunny sidewalk. The strawberry-headed woman walks forward quickly holding shopping bags, talking irritated on her phone, her mouth clearly moving the whole time as she speaks. Camera slowly tracks backward with her. No text on screen."},
+    {"nome": "cena2", "imagem": "producao/ltx/casal-spc2/cena2.jpg", "segundos": 3, "volume": 0, "seed": 11, "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, morphing, extra limbs, new characters, vignette",
+     "prompt": "Stylized 3D Pixar-like animation, messy living room. The passion-fruit-headed man lying on the sofa talks happily into his phone, his mouth moving as he speaks, and shakes his thumbs up confidently. Static camera. No text on screen."},
+    {"nome": "cena3", "imagem": "producao/ltx/casal-spc2/cena3.jpg", "segundos": 6, "volume": 0, "seed": 11, "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, morphing, extra limbs, new characters, vignette",
+     "prompt": "Stylized 3D Pixar-like animation, messy living room. The passion-fruit-headed man, focused with his tongue out, slowly sweeps the blue cloth left and right in the air above the coffee table, never touching it, as if cleaning the air. The cups, bowl and popcorn on the table do not move and stay dirty. Funny. Static camera. No text on screen."},
+    {"nome": "cena4", "imagem": "producao/ltx/casal-spc2/cena4.jpg", "segundos": 3, "volume": 0, "seed": 11, "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, morphing, extra limbs, new characters, vignette",
+     "prompt": "Stylized 3D Pixar-like animation. Close-up of the strawberry-headed woman at the open front door, shocked, she shouts a short line with her mouth moving, eyes wide. Static camera. No text on screen."},
+    {"nome": "cena5", "imagem": "producao/ltx/casal-spc2/cena5.jpg", "segundos": 3, "volume": 0, "seed": 11, "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, morphing, extra limbs, new characters, vignette",
+     "prompt": "Stylized 3D Pixar-like animation, messy living room. The passion-fruit-headed man, very proud, waves the blue cloth above his head like a trophy and talks happily, his mouth moving. Static camera. No text on screen."},
+    {"nome": "cena6", "imagem": "producao/ltx/casal-spc2/cena6.jpg", "segundos": 3, "volume": 0, "seed": 11, "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, morphing, extra limbs, new characters, vignette",
+     "prompt": "Stylized 3D Pixar-like animation. Close-up of the elderly strawberry-headed lady with round glasses at the door, hand on her forehead, she shakes her head slowly in disappointment and speaks, her mouth moving. Static camera. No text on screen."},
+    {"nome": "cena7", "imagem": "producao/ltx/casal-spc2/cena7.jpg", "segundos": 6, "volume": 0, "seed": 11, "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, morphing, extra limbs, new characters, vignette",
+     "prompt": "Stylized 3D Pixar-like animation, messy living room. The passion-fruit-headed man keeps laughing proudly, waving the blue cloth up high. At the door, the young strawberry woman stands with arms crossed, angry, tapping her foot, and the elderly strawberry lady keeps her hand on her forehead shaking her head. Nobody walks. Mouths closed. Slow gentle camera push in. No text on screen."}
+  ]
+}
