@@ -1,0 +1,17 @@
+{
+  "saida": "video/ltx/casal-spc",
+  "cenas": [
+    {"nome": "cena1", "imagem": "producao/ltx/casal-spc/cena1.jpg", "segundos": 6, "volume": 0, "seed": 5,
+     "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, extra limbs",
+     "prompt": "Stylized 3D Pixar-like animation, sunny sidewalk. The strawberry-headed woman walks quickly holding shopping bags, talking non-stop on her phone, her mouth moving the whole time as she speaks, gesturing with impatience. Camera slowly tracks with her. No text on screen."},
+    {"nome": "cena2", "imagem": "producao/ltx/casal-spc/cena2.jpg", "segundos": 3, "volume": 0, "seed": 5,
+     "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, extra limbs",
+     "prompt": "Stylized 3D Pixar-like animation, living room. The passion-fruit-headed man lying on the sofa talks happily into his phone, mouth moving as he speaks, and gives a confident thumbs up. No text on screen."},
+    {"nome": "cena3", "imagem": "producao/ltx/casal-spc/cena3.jpg", "segundos": 6, "volume": 0, "seed": 5,
+     "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, extra limbs",
+     "prompt": "Stylized 3D Pixar-like animation, living room. The passion-fruit-headed man, very focused with his tongue out, waves a blue cloth in the air above the messy coffee table without touching anything, moving it slowly left and right as if cleaning the air, humming. The cups and popcorn stay dirty. Funny. No text on screen."},
+    {"nome": "cena4", "imagem": "producao/ltx/casal-spc/cena4.jpg", "segundos": 10, "volume": 0, "seed": 5,
+     "negativo": "text, subtitles, letters, words, captions, watermark, logo, distorted face, extra limbs",
+     "prompt": "Stylized 3D Pixar-like animation, living room. At the open door, the strawberry-headed young woman, shocked, speaks to the man with her mouth moving. The passion-fruit-headed man proudly lifts the blue cloth, laughing and talking happily. Then the elderly strawberry-headed mother with glasses shakes her head slowly in disappointment and talks, her mouth moving. Nobody walks away. No text on screen."}
+  ]
+}
