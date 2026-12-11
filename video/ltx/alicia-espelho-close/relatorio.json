@@ -1,11 +1,11 @@
 {
   "cenas": [
     {
-      "nome": "cena01-close-tecido",
-      "segundos_gpu": 34.6,
-      "segundos_cobrados": 94.0,
-      "usd": 0.1185
+      "nome": "cena02-bolso-viradinha",
+      "segundos_gpu": 34.4,
+      "segundos_cobrados": 85.6,
+      "usd": 0.108
     }
   ],
-  "gasto_mes_usd": 15.53
+  "gasto_mes_usd": 15.71
 }
