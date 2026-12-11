@@ -1,0 +1,32 @@
+{
+ "saida": "video/ltx/alicia-po-v6",
+ "cenas": [
+  {
+   "nome": "c2h",
+   "imagem": "producao/ltx/alicia-po/b.png",
+   "segundos": 3.5,
+   "seed": 961,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone selfie video, static camera, almost still portrait shot. The red-haired woman's hand holding the round transparent powder jar beside her cheek does not move at all: the jar stays in exactly the same place, fully visible next to her face, in every frame until the end. She does not speak: she keeps a warm, relaxed closed-lips smile the whole time, with one slow natural blink and a very small head tilt. Her face stays exactly the same. Soft window light, bright bathroom with plants, realistic skin with freckles, framing from the chest up.",
+   "negativo": "kiss, pursed lips, puckered lips, mouth deformation, distorted mouth, distorted face, face morphing, different face, talking, speaking, open mouth, mouthing words, hand moving away, lowering hand, dropping jar, jar disappearing, jar changing shape, tattoo, camera zoom, camera push-in, extreme close-up, deformed hands, extra fingers, text, subtitles, logos, watermark, flicker, jitter, body focus, cleavage focus, background music"
+  },
+  {
+   "nome": "c2i",
+   "imagem": "producao/ltx/alicia-po/b.png",
+   "segundos": 3.5,
+   "seed": 977,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone selfie video, static camera, almost still portrait shot. The red-haired woman's hand holding the round transparent powder jar beside her cheek does not move at all: the jar stays in exactly the same place, fully visible next to her face, in every frame until the end. She does not speak: she keeps a warm, relaxed closed-lips smile the whole time, with one slow natural blink and a very small head tilt. Her face stays exactly the same. Soft window light, bright bathroom with plants, realistic skin with freckles, framing from the chest up.",
+   "negativo": "kiss, pursed lips, puckered lips, mouth deformation, distorted mouth, distorted face, face morphing, different face, talking, speaking, open mouth, mouthing words, hand moving away, lowering hand, dropping jar, jar disappearing, jar changing shape, tattoo, camera zoom, camera push-in, extreme close-up, deformed hands, extra fingers, text, subtitles, logos, watermark, flicker, jitter, body focus, cleavage focus, background music"
+  },
+  {
+   "nome": "c2j",
+   "imagem": "producao/ltx/alicia-po/b.png",
+   "segundos": 3.5,
+   "seed": 991,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone selfie video, static camera, almost still portrait shot. The red-haired woman's hand holding the round transparent powder jar beside her cheek does not move at all: the jar stays in exactly the same place, fully visible next to her face, in every frame until the end. She does not speak: she keeps a warm, relaxed closed-lips smile the whole time, with one slow natural blink and a very small head tilt. Her face stays exactly the same. Soft window light, bright bathroom with plants, realistic skin with freckles, framing from the chest up.",
+   "negativo": "kiss, pursed lips, puckered lips, mouth deformation, distorted mouth, distorted face, face morphing, different face, talking, speaking, open mouth, mouthing words, hand moving away, lowering hand, dropping jar, jar disappearing, jar changing shape, tattoo, camera zoom, camera push-in, extreme close-up, deformed hands, extra fingers, text, subtitles, logos, watermark, flicker, jitter, body focus, cleavage focus, background music"
+  }
+ ]
+}
