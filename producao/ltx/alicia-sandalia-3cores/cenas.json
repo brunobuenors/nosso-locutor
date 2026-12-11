@@ -1,0 +1,32 @@
+{
+  "saida": "video/ltx/alicia-sandalia-3cores",
+  "cenas": [
+    {
+      "nome": "cena01-dourada",
+      "imagem": "producao/ltx/alicia-sandalia-3cores/dourada.jpg",
+      "segundos": 5,
+      "seed": 201,
+      "volume": 0,
+      "prompt": "Photorealistic vertical close-up video of a woman's feet and lower legs wearing elegant gold metallic block-heel sandals with thick glitter block heel, square toe, ankle strap with buckle, and low thin straps clustered over the toes with one rhinestone strap, nude-pink toenail polish, light wood floor, white wall, natural light, real UGC product video, clean smooth skin, no tattoos, absolutely no text, no captions, no subtitles, no watermark, no logo. She slowly lifts one foot and turns it side to side showing the glitter heel sparkling, then lowers it, elegant movement, slight handheld sway.",
+      "negativo": "deformed feet, extra toes, missing toes, deformed heel, changing sandal shape, straps moving up the foot, extra straps, tattoos, mole, beauty mark, blotchy skin, text, captions, subtitles, words, letters, logo, watermark, cartoon, plastic skin, flicker"
+    },
+    {
+      "nome": "cena02-prata",
+      "imagem": "producao/ltx/alicia-sandalia-3cores/prata.jpg",
+      "segundos": 5,
+      "seed": 202,
+      "volume": 0,
+      "prompt": "Photorealistic vertical close-up video of a woman's feet and lower legs wearing elegant silver metallic block-heel sandals with thick glitter block heel, square toe, ankle strap with buckle, and low thin straps clustered over the toes with one rhinestone strap, french manicure toenail polish, light wood floor, white wall, natural light, real UGC product video, clean smooth skin, no tattoos, absolutely no text, no captions, no subtitles, no watermark, no logo. Front view, she gently rocks both feet side to side and lifts her heels slightly showing the glitter block heels, elegant movement, slight handheld sway.",
+      "negativo": "deformed feet, extra toes, missing toes, deformed heel, changing sandal shape, straps moving up the foot, extra straps, tattoos, mole, beauty mark, blotchy skin, text, captions, subtitles, words, letters, logo, watermark, cartoon, plastic skin, flicker"
+    },
+    {
+      "nome": "cena03-preta",
+      "imagem": "producao/ltx/alicia-sandalia-3cores/preta.jpg",
+      "segundos": 5,
+      "seed": 203,
+      "volume": 0,
+      "prompt": "Photorealistic vertical close-up video of a woman's feet and lower legs wearing elegant black block-heel sandals with thick glitter block heel, square toe, ankle strap with buckle, and low thin straps clustered over the toes with one rhinestone strap, glossy red toenail polish, light wood floor, white wall, natural light, real UGC product video, clean smooth skin, no tattoos, absolutely no text, no captions, no subtitles, no watermark, no logo. Side view, she crosses one foot in front of the other and points her toes slowly showing the glitter heel profile, elegant movement, slight handheld sway.",
+      "negativo": "deformed feet, extra toes, missing toes, deformed heel, changing sandal shape, straps moving up the foot, extra straps, tattoos, mole, beauty mark, blotchy skin, text, captions, subtitles, words, letters, logo, watermark, cartoon, plastic skin, flicker"
+    }
+  ]
+}
