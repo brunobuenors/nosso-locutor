@@ -1,23 +1,11 @@
 {
   "cenas": [
     {
-      "nome": "cena01-dourada",
-      "segundos_gpu": 34.5,
-      "segundos_cobrados": 98.4,
-      "usd": 0.1241
-    },
-    {
-      "nome": "cena02-prata",
-      "segundos_gpu": 33.1,
-      "segundos_cobrados": 37.1,
-      "usd": 0.0467
-    },
-    {
-      "nome": "cena03-preta",
-      "segundos_gpu": 33.1,
-      "segundos_cobrados": 36.2,
-      "usd": 0.0457
+      "nome": "cena03-preta-v2",
+      "segundos_gpu": 35.1,
+      "segundos_cobrados": 92.3,
+      "usd": 0.1163
     }
   ],
-  "gasto_mes_usd": 16.48
+  "gasto_mes_usd": 16.67
 }
