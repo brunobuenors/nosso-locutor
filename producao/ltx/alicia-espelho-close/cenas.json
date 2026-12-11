@@ -1,0 +1,14 @@
+{
+  "saida": "video/ltx/alicia-espelho-close",
+  "cenas": [
+    {
+      "nome": "cena01-close-tecido",
+      "imagem": "producao/ltx/alicia-espelho-close/close.jpg",
+      "segundos": 5,
+      "seed": 55,
+      "volume": 0,
+      "prompt": "Photorealistic vertical close mirror selfie video at home, waist-up, the exact same woman from the reference photo, long wavy red hair, freckles on face, green-blue eyes, small gold necklace with letter a pendant, chocolate-brown halter fitness romper with square neckline and open side pockets, holding a silver-grey iPhone 17 Pro Max beside her face filming herself in the mirror, cozy bedroom with bed behind her, natural window light. She smiles softly looking at the phone screen, gently pulls and releases the romper fabric at her waist with her free hand showing its elasticity, tilts her head slightly, realistic UGC try-on movement, slight handheld sway, clean smooth skin, no text, no captions, no watermark, no logo.",
+      "negativo": "different face, face morphing, deformed hands, extra fingers, extra limbs, second phone, pocket flap, blotchy skin, heavy body freckles, changing outfit color, changing necklace pendant, invented text, logo, watermark, cartoon, plastic skin, flicker"
+    }
+  ]
+}
