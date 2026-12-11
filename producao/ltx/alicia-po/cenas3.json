@@ -1,0 +1,23 @@
+{
+ "saida": "video/ltx/alicia-po-v3",
+ "cenas": [
+  {
+   "nome": "c1c",
+   "imagem": "producao/ltx/alicia-po/c.png",
+   "segundos": 5,
+   "seed": 861,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone selfie video, static camera at the same distance the whole time. The red-haired woman holds the fluffy makeup brush against her forehead with her right hand and makes small gentle circular strokes on her forehead, then one light stroke down her nose, while her left hand keeps holding the same open round transparent powder jar steady at chest height during the entire video. She smiles softly at the camera at the end. Only two hands. Calm slow movement, soft window light, bright bathroom with plants, realistic skin with freckles, framing from the chest up.",
+   "negativo": "third hand, extra arm, extra hands, two brushes, floating brush, brush passing through face, jar disappearing, jar changing shape, hand leaving jar, deformed hands, extra fingers, face morphing, different face, tattoo, camera zoom, camera push-in, extreme close-up, powder explosion, text, subtitles, logos, watermark, flicker, jitter, body focus, cleavage focus, background music"
+  },
+  {
+   "nome": "c1d",
+   "imagem": "producao/ltx/alicia-po/c.png",
+   "segundos": 5,
+   "seed": 877,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone selfie video, static camera at the same distance the whole time. The red-haired woman holds the fluffy makeup brush against her forehead with her right hand and makes small gentle circular strokes on her forehead, then one light stroke down her nose, while her left hand keeps holding the same open round transparent powder jar steady at chest height during the entire video. She smiles softly at the camera at the end. Only two hands. Calm slow movement, soft window light, bright bathroom with plants, realistic skin with freckles, framing from the chest up.",
+   "negativo": "third hand, extra arm, extra hands, two brushes, floating brush, brush passing through face, jar disappearing, jar changing shape, hand leaving jar, deformed hands, extra fingers, face morphing, different face, tattoo, camera zoom, camera push-in, extreme close-up, powder explosion, text, subtitles, logos, watermark, flicker, jitter, body focus, cleavage focus, background music"
+  }
+ ]
+}
