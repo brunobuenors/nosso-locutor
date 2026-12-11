@@ -1,0 +1,41 @@
+{
+ "saida": "video/ltx/sandalia",
+ "cenas": [
+  {
+   "nome": "espelhoB1",
+   "imagem": "producao/ltx/sandalia/espelho.jpg",
+   "segundos": 4.0,
+   "seed": 2401,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone mirror selfie video, static camera in the fitting room. The phone stays fixed in front of her face for the entire video, completely covering her eyes, nose and mouth; her face is never visible. She only sways gently, shifting her weight slightly from one foot to the other and turning her hips a little left and right to show the linen midi dress and the cream-beige block-heel sandals with rhinestone straps. Her head and hands holding the phone stay still. Slow, subtle, elegant movement. Both sandals stay identical.",
+   "negativo": "visible face, face showing beside the phone, eyes visible, mouth visible, smile, phone moving away from face, lowering the phone, different face, face morphing, extra hands, extra fingers, deformed hands, sandal changing shape, extra sandal, deformed feet, camera zoom, text, logos, watermark, flicker, jitter"
+  },
+  {
+   "nome": "espelhoB2",
+   "imagem": "producao/ltx/sandalia/espelho.jpg",
+   "segundos": 4.0,
+   "seed": 2419,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone mirror selfie video, static camera in the fitting room. The phone stays fixed in front of her face for the entire video, completely covering her eyes, nose and mouth; her face is never visible. She only sways gently, shifting her weight slightly from one foot to the other and turning her hips a little left and right to show the linen midi dress and the cream-beige block-heel sandals with rhinestone straps. Her head and hands holding the phone stay still. Slow, subtle, elegant movement. Both sandals stay identical.",
+   "negativo": "visible face, face showing beside the phone, eyes visible, mouth visible, smile, phone moving away from face, lowering the phone, different face, face morphing, extra hands, extra fingers, deformed hands, sandal changing shape, extra sandal, deformed feet, camera zoom, text, logos, watermark, flicker, jitter"
+  },
+  {
+   "nome": "espelhoB3",
+   "imagem": "producao/ltx/sandalia/espelho.jpg",
+   "segundos": 4.0,
+   "seed": 2437,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone mirror selfie video, static camera in the fitting room. The phone stays fixed in front of her face for the entire video, completely covering her eyes, nose and mouth; her face is never visible. She only sways gently, shifting her weight slightly from one foot to the other and turning her hips a little left and right to show the linen midi dress and the cream-beige block-heel sandals with rhinestone straps. Her head and hands holding the phone stay still. Slow, subtle, elegant movement. Both sandals stay identical.",
+   "negativo": "visible face, face showing beside the phone, eyes visible, mouth visible, smile, phone moving away from face, lowering the phone, different face, face morphing, extra hands, extra fingers, deformed hands, sandal changing shape, extra sandal, deformed feet, camera zoom, text, logos, watermark, flicker, jitter"
+  },
+  {
+   "nome": "espelhoB4",
+   "imagem": "producao/ltx/sandalia/espelho.jpg",
+   "segundos": 4.0,
+   "seed": 2453,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone mirror selfie video, static camera in the fitting room. The phone stays fixed in front of her face for the entire video, completely covering her eyes, nose and mouth; her face is never visible. She only sways gently, shifting her weight slightly from one foot to the other and turning her hips a little left and right to show the linen midi dress and the cream-beige block-heel sandals with rhinestone straps. Her head and hands holding the phone stay still. Slow, subtle, elegant movement. Both sandals stay identical.",
+   "negativo": "visible face, face showing beside the phone, eyes visible, mouth visible, smile, phone moving away from face, lowering the phone, different face, face morphing, extra hands, extra fingers, deformed hands, sandal changing shape, extra sandal, deformed feet, camera zoom, text, logos, watermark, flicker, jitter"
+  }
+ ]
+}

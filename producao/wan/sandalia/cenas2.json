@@ -1,0 +1,15 @@
+{
+ "saida": "video/wan/sandalia",
+ "cenas": [
+  {
+   "nome": "espelho-wan1",
+   "imagem": "producao/wan/sandalia/espelho.jpg",
+   "segundos": 5,
+   "seed": 51,
+   "passos": 30,
+   "qualidade": "720p",
+   "prompt": "Photorealistic iPhone mirror selfie video, static camera in the fitting room. The phone stays fixed in front of her face for the entire video, completely covering her eyes, nose and mouth; her face is never visible. She only sways gently, shifting her weight slightly from one foot to the other and turning her hips a little left and right to show the linen midi dress and the cream-beige block-heel sandals with rhinestone straps. Her head and hands holding the phone stay still. Slow, subtle, elegant movement. Both sandals stay identical.",
+   "negativo": "visible face, face showing beside the phone, eyes visible, mouth visible, smile, phone moving away from face, lowering the phone, different face, face morphing, extra hands, extra fingers, deformed hands, sandal changing shape, extra sandal, deformed feet, camera zoom, text, logos, watermark, flicker, jitter"
+  }
+ ]
+}
