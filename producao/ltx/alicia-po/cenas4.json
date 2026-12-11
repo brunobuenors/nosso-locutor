@@ -1,0 +1,23 @@
+{
+ "saida": "video/ltx/alicia-po-v4",
+ "cenas": [
+  {
+   "nome": "c2c",
+   "imagem": "producao/ltx/alicia-po/b.png",
+   "segundos": 4,
+   "seed": 891,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone selfie video, static camera at the same distance the whole time. The red-haired woman keeps holding the same round transparent powder jar beside her cheek during the entire video. She does not speak: her lips stay closed in a warm, confident smile, she tilts her head slightly, and in the last second she makes a small closed-lips kiss shape toward the camera without moving closer. Subtle natural movement, soft window light, bright bathroom with plants, realistic skin with freckles, clean skin on shoulders, framing from the chest up.",
+   "negativo": "talking, speaking, open mouth, lip movement, mouthing words, jar disappearing, jar changing shape, tattoo, camera zoom, camera push-in, extreme close-up, leaning into camera, face morphing, different face, deformed mouth, deformed hands, extra fingers, text, subtitles, logos, watermark, flicker, jitter, body focus, cleavage focus, background music"
+  },
+  {
+   "nome": "c2d",
+   "imagem": "producao/ltx/alicia-po/b.png",
+   "segundos": 4,
+   "seed": 907,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone selfie video, static camera at the same distance the whole time. The red-haired woman keeps holding the same round transparent powder jar beside her cheek during the entire video. She does not speak: her lips stay closed in a warm, confident smile, she tilts her head slightly, and in the last second she makes a small closed-lips kiss shape toward the camera without moving closer. Subtle natural movement, soft window light, bright bathroom with plants, realistic skin with freckles, clean skin on shoulders, framing from the chest up.",
+   "negativo": "talking, speaking, open mouth, lip movement, mouthing words, jar disappearing, jar changing shape, tattoo, camera zoom, camera push-in, extreme close-up, leaning into camera, face morphing, different face, deformed mouth, deformed hands, extra fingers, text, subtitles, logos, watermark, flicker, jitter, body focus, cleavage focus, background music"
+  }
+ ]
+}
