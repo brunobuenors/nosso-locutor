@@ -1,0 +1,18 @@
+{
+  "motor": "wan2.2",
+  "cenas": [
+    {
+      "nome": "final-wan1",
+      "segundos_gpu": 1080.8,
+      "segundos_cobrados": 1221.6,
+      "usd": 1.5405
+    },
+    {
+      "nome": "mao-wan1",
+      "segundos_gpu": 1079.0,
+      "segundos_cobrados": 1109.0,
+      "usd": 1.3986
+    }
+  ],
+  "gasto_mes_usd": 20.26
+}
