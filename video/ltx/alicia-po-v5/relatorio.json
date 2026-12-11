@@ -1,0 +1,23 @@
+{
+  "cenas": [
+    {
+      "nome": "c2e",
+      "segundos_gpu": 23.4,
+      "segundos_cobrados": 77.6,
+      "usd": 0.0978
+    },
+    {
+      "nome": "c2f",
+      "segundos_gpu": 21.9,
+      "segundos_cobrados": 24.4,
+      "usd": 0.0308
+    },
+    {
+      "nome": "c2g",
+      "segundos_gpu": 21.9,
+      "segundos_cobrados": 24.5,
+      "usd": 0.0309
+    }
+  ],
+  "gasto_mes_usd": 13.52
+}
