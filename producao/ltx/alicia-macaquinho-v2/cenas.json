@@ -1,0 +1,23 @@
+{
+  "saida": "video/ltx/alicia-macaquinho-v2",
+  "cenas": [
+    {
+      "nome": "cena01-tecido",
+      "imagem": "producao/ltx/alicia-macaquinho-v2/close.jpg",
+      "segundos": 5,
+      "seed": 77,
+      "volume": 0,
+      "prompt": "Photorealistic vertical close mirror selfie video at home, waist-up, the exact same athletic woman from the reference photo, long wavy red hair, freckles on face, green-blue eyes, small gold necklace with letter a pendant, pearl flower earring, rich deep chocolate-brown halter fitness romper with square neckline, open side pockets and premium thick suplex fabric, holding a silver-grey iPhone 17 Pro Max beside her face filming herself in the mirror, cozy bedroom with bed behind her, natural window light, clean smooth skin, no text, no captions, no watermark, no logo. She smiles softly looking at the phone screen, gently pulls and releases the romper fabric at her hip with her free hand showing its quality and elasticity, tilts her head slightly, realistic UGC try-on movement, slight handheld sway.",
+      "negativo": "different face, face morphing, deformed hands, extra fingers, extra limbs, second phone, pocket flap, missing pockets, faded washed-out fabric, thin cheap fabric, blotchy skin, heavy body freckles, changing outfit color, changing necklace pendant, invented text, logo, watermark, cartoon, plastic skin, flicker"
+    },
+    {
+      "nome": "cena02-bolso-costas",
+      "imagem": "producao/ltx/alicia-macaquinho-v2/close.jpg",
+      "segundos": 5,
+      "seed": 88,
+      "volume": 0,
+      "prompt": "Photorealistic vertical close mirror selfie video at home, waist-up, the exact same athletic woman from the reference photo, long wavy red hair, freckles on face, green-blue eyes, small gold necklace with letter a pendant, pearl flower earring, rich deep chocolate-brown halter fitness romper with square neckline, open side pockets and premium thick suplex fabric, holding a silver-grey iPhone 17 Pro Max beside her face filming herself in the mirror, cozy bedroom with bed behind her, natural window light, clean smooth skin, no text, no captions, no watermark, no logo. She smiles, slides her free hand deep into the open side pocket showing how roomy it is, then turns to the side and back showing her bare open back and the pocket, looking over her shoulder at the mirror, realistic UGC try-on movement, slight handheld sway.",
+      "negativo": "different face, face morphing, deformed hands, extra fingers, extra limbs, second phone, pocket flap, missing pockets, faded washed-out fabric, thin cheap fabric, blotchy skin, heavy body freckles, changing outfit color, changing necklace pendant, invented text, logo, watermark, cartoon, plastic skin, flicker"
+    }
+  ]
+}
