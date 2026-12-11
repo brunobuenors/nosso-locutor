@@ -1,0 +1,35 @@
+name: Ver gasto do Modal
+
+on:
+  workflow_dispatch:
+
+jobs:
+  gasto:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar o Modal
+        run: pip install -q modal
+
+      - name: Gasto do mês
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          modal billing report --for "this month" --json > gasto.json
+          python - <<'EOF'
+          import json, os
+          d = json.load(open("gasto.json"))
+          itens = d if isinstance(d, list) else d.get("items", d.get("data", []))
+          total = sum(float(i.get("cost") or 0) for i in itens)
+          texto = (
+              f"GASTO NO MES: US$ {total:.2f}\n"
+              f"SOBRA ESTIMADA (credito de US$ 30): US$ {30 - total:.2f}"
+          )
+          print(texto)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("### Gasto do Modal\n\n" + texto.replace("\n", "  \n") + "\n")
+          EOF
