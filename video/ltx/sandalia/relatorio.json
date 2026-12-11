@@ -1,0 +1,65 @@
+{
+  "cenas": [
+    {
+      "nome": "mao1",
+      "segundos_gpu": 34.4,
+      "segundos_cobrados": 87.0,
+      "usd": 0.1097
+    },
+    {
+      "nome": "mao2",
+      "segundos_gpu": 33.0,
+      "segundos_cobrados": 35.5,
+      "usd": 0.0448
+    },
+    {
+      "nome": "mao3",
+      "segundos_gpu": 33.1,
+      "segundos_cobrados": 35.1,
+      "usd": 0.0443
+    },
+    {
+      "nome": "espelho1",
+      "segundos_gpu": 33.1,
+      "segundos_cobrados": 35.1,
+      "usd": 0.0443
+    },
+    {
+      "nome": "espelho2",
+      "segundos_gpu": 33.1,
+      "segundos_cobrados": 35.1,
+      "usd": 0.0443
+    },
+    {
+      "nome": "espelho3",
+      "segundos_gpu": 33.1,
+      "segundos_cobrados": 35.1,
+      "usd": 0.0442
+    },
+    {
+      "nome": "final1",
+      "segundos_gpu": 31.3,
+      "segundos_cobrados": 33.3,
+      "usd": 0.042
+    },
+    {
+      "nome": "final2",
+      "segundos_gpu": 31.1,
+      "segundos_cobrados": 33.0,
+      "usd": 0.0416
+    },
+    {
+      "nome": "final3",
+      "segundos_gpu": 31.1,
+      "segundos_cobrados": 33.0,
+      "usd": 0.0416
+    },
+    {
+      "nome": "final4",
+      "segundos_gpu": 31.0,
+      "segundos_cobrados": 32.9,
+      "usd": 0.0415
+    }
+  ],
+  "gasto_mes_usd": 17.24
+}
