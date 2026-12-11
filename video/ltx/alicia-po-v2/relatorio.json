@@ -1,0 +1,29 @@
+{
+  "cenas": [
+    {
+      "nome": "c1a",
+      "segundos_gpu": 34.9,
+      "segundos_cobrados": 92.6,
+      "usd": 0.1168
+    },
+    {
+      "nome": "c1b",
+      "segundos_gpu": 33.3,
+      "segundos_cobrados": 36.6,
+      "usd": 0.0462
+    },
+    {
+      "nome": "c2a",
+      "segundos_gpu": 26.7,
+      "segundos_cobrados": 29.1,
+      "usd": 0.0367
+    },
+    {
+      "nome": "c2b",
+      "segundos_gpu": 26.4,
+      "segundos_cobrados": 29.1,
+      "usd": 0.0367
+    }
+  ],
+  "gasto_mes_usd": 12.82
+}
