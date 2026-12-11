@@ -1,23 +1,23 @@
 {
   "cenas": [
     {
-      "nome": "beijo-a",
-      "segundos_gpu": 19.5,
-      "segundos_cobrados": 102.7,
-      "usd": 0.1295
+      "nome": "beijo2-a",
+      "segundos_gpu": 15.6,
+      "segundos_cobrados": 65.1,
+      "usd": 0.0821
     },
     {
-      "nome": "beijo-b",
-      "segundos_gpu": 17.8,
-      "segundos_cobrados": 21.4,
-      "usd": 0.0269
+      "nome": "beijo2-b",
+      "segundos_gpu": 13.9,
+      "segundos_cobrados": 17.5,
+      "usd": 0.022
     },
     {
-      "nome": "beijo-c",
-      "segundos_gpu": 17.8,
-      "segundos_cobrados": 20.8,
-      "usd": 0.0262
+      "nome": "beijo2-c",
+      "segundos_gpu": 13.9,
+      "segundos_cobrados": 16.9,
+      "usd": 0.0214
     }
   ],
-  "gasto_mes_usd": 14.02
+  "gasto_mes_usd": 14.22
 }
