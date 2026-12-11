@@ -1,0 +1,14 @@
+{
+  "saida": "video/ltx/alicia-espelho",
+  "cenas": [
+    {
+      "nome": "cena01-espelho",
+      "imagem": "producao/ltx/alicia-espelho/espelho.jpg",
+      "segundos": 5,
+      "seed": 44,
+      "volume": 0,
+      "prompt": "Photorealistic vertical mirror selfie video at home, the exact same woman from the reference photo, long wavy red hair, clean smooth skin on legs and body, chocolate-brown halter fitness romper with open side pockets with no flap, chunky white-and-beige platform sneakers, standing in front of a full-length bedroom mirror holding a silver-grey iPhone 17 Pro Max in front of her face covering most of it, cozy bedroom with unmade bed behind her, soft natural window light. She slowly shifts her weight from one leg to the other, tilts her hip, adjusts the romper strap with her free hand and checks her reflection, realistic try-on video movement, slight handheld phone sway, no text, no captions, no watermark, no logo.",
+      "negativo": "different face, face morphing, deformed hands, extra fingers, extra limbs, second phone, phone in pocket, pocket flap, blotchy skin, mottled legs, heavy body freckles, changing outfit color, invented text, logo, watermark, cartoon, plastic skin, flicker"
+    }
+  ]
+}
