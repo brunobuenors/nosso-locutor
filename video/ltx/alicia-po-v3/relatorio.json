@@ -1,0 +1,17 @@
+{
+  "cenas": [
+    {
+      "nome": "c1c",
+      "segundos_gpu": 34.2,
+      "segundos_cobrados": 89.3,
+      "usd": 0.1127
+    },
+    {
+      "nome": "c1d",
+      "segundos_gpu": 32.7,
+      "segundos_cobrados": 36.9,
+      "usd": 0.0466
+    }
+  ],
+  "gasto_mes_usd": 13.05
+}
