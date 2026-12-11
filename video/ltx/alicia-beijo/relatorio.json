@@ -1,0 +1,23 @@
+{
+  "cenas": [
+    {
+      "nome": "beijo-a",
+      "segundos_gpu": 19.5,
+      "segundos_cobrados": 102.7,
+      "usd": 0.1295
+    },
+    {
+      "nome": "beijo-b",
+      "segundos_gpu": 17.8,
+      "segundos_cobrados": 21.4,
+      "usd": 0.0269
+    },
+    {
+      "nome": "beijo-c",
+      "segundos_gpu": 17.8,
+      "segundos_cobrados": 20.8,
+      "usd": 0.0262
+    }
+  ],
+  "gasto_mes_usd": 14.02
+}
