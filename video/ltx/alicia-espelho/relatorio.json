@@ -1,0 +1,11 @@
+{
+  "cenas": [
+    {
+      "nome": "cena01-espelho",
+      "segundos_gpu": 34.3,
+      "segundos_cobrados": 96.2,
+      "usd": 0.1213
+    }
+  ],
+  "gasto_mes_usd": 15.33
+}
