@@ -1,0 +1,17 @@
+{
+  "cenas": [
+    {
+      "nome": "c1-aplicando",
+      "segundos_gpu": 34.5,
+      "segundos_cobrados": 87.7,
+      "usd": 0.1105
+    },
+    {
+      "nome": "c2-beijo",
+      "segundos_gpu": 26.8,
+      "segundos_cobrados": 30.0,
+      "usd": 0.0379
+    }
+  ],
+  "gasto_mes_usd": 12.51
+}
