@@ -1,0 +1,11 @@
+{
+  "cenas": [
+    {
+      "nome": "cena01-frente-copo",
+      "segundos_gpu": 34.2,
+      "segundos_cobrados": 98.9,
+      "usd": 0.1247
+    }
+  ],
+  "gasto_mes_usd": 15.14
+}
