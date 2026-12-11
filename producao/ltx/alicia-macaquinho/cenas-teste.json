@@ -1,0 +1,14 @@
+{
+  "saida": "video/ltx/alicia-macaquinho",
+  "cenas": [
+    {
+      "nome": "cena01-frente-copo",
+      "imagem": "producao/ltx/alicia-macaquinho/frente.jpg",
+      "segundos": 5,
+      "seed": 11,
+      "volume": 0,
+      "prompt": "Photorealistic vertical video, the exact same woman from the reference photo, long wavy red hair, freckles, green-blue eyes, curvy athletic body, chocolate-brown halter fitness romper with open side pockets with no flap and no closure, silver-grey iPhone 17 Pro Max at realistic proportion with camera plateau visible sticking out of the left open pocket, chunky white-and-beige platform sneakers, bright modern gym. She stands beside the bench, smiles with lips closed, picks up the large plain light-pink thermal tumbler with one handle and straw from the bench, brings it closer to the camera and takes a sip through the straw. Natural movement, hair swaying slightly, natural skin, static camera like a phone propped on a bench, no necklace, no jewelry, no letters, no text, no captions, no watermark, no logo.",
+      "negativo": "different face, face morphing, deformed hands, extra fingers, extra limbs, changing outfit color, changing tumbler shape or color, extra tumbler handle, invented text, logo, watermark, cartoon, plastic skin, beauty filter, open mouth talking, flicker, pocket flap, pocket closure"
+    }
+  ]
+}
