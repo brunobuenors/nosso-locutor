@@ -1,0 +1,32 @@
+{
+ "saida": "video/ltx/alicia-beijo",
+ "cenas": [
+  {
+   "nome": "beijo-a",
+   "imagem": "producao/ltx/alicia-beijo/beijo.png",
+   "segundos": 2.5,
+   "seed": 1001,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone selfie video, static camera at the same distance. The red-haired woman with eyes closed has her fingertips on her puckered lips; she gently moves her hand forward away from her lips toward the camera as if blowing a kiss, her hand opening softly, then she opens her eyes and gives a small sweet closed-lips smile. Slow, gentle, natural movement, soft window light, plain light beige wall background, realistic skin with freckles, framing from the chest up. Her face stays exactly the same.",
+   "negativo": "mouth deformation, distorted mouth, distorted lips, distorted face, face morphing, different face, talking, speaking, open mouth, mouthing words, extra fingers, deformed hands, fused fingers, hand passing through face, camera zoom, camera push-in, extreme close-up, tattoo, text, subtitles, logos, watermark, flicker, jitter, body focus, cleavage focus, background music"
+  },
+  {
+   "nome": "beijo-b",
+   "imagem": "producao/ltx/alicia-beijo/beijo.png",
+   "segundos": 2.5,
+   "seed": 1013,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone selfie video, static camera at the same distance. The red-haired woman with eyes closed has her fingertips on her puckered lips; she gently moves her hand forward away from her lips toward the camera as if blowing a kiss, her hand opening softly, then she opens her eyes and gives a small sweet closed-lips smile. Slow, gentle, natural movement, soft window light, plain light beige wall background, realistic skin with freckles, framing from the chest up. Her face stays exactly the same.",
+   "negativo": "mouth deformation, distorted mouth, distorted lips, distorted face, face morphing, different face, talking, speaking, open mouth, mouthing words, extra fingers, deformed hands, fused fingers, hand passing through face, camera zoom, camera push-in, extreme close-up, tattoo, text, subtitles, logos, watermark, flicker, jitter, body focus, cleavage focus, background music"
+  },
+  {
+   "nome": "beijo-c",
+   "imagem": "producao/ltx/alicia-beijo/beijo.png",
+   "segundos": 2.5,
+   "seed": 1027,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone selfie video, static camera at the same distance. The red-haired woman with eyes closed has her fingertips on her puckered lips; she gently moves her hand forward away from her lips toward the camera as if blowing a kiss, her hand opening softly, then she opens her eyes and gives a small sweet closed-lips smile. Slow, gentle, natural movement, soft window light, plain light beige wall background, realistic skin with freckles, framing from the chest up. Her face stays exactly the same.",
+   "negativo": "mouth deformation, distorted mouth, distorted lips, distorted face, face morphing, different face, talking, speaking, open mouth, mouthing words, extra fingers, deformed hands, fused fingers, hand passing through face, camera zoom, camera push-in, extreme close-up, tattoo, text, subtitles, logos, watermark, flicker, jitter, body focus, cleavage focus, background music"
+  }
+ ]
+}
