@@ -1,0 +1,12 @@
+{
+  "saida": "video/ltx/alicia-po",
+  "cenas": [
+    {"nome": "c1-aplicando", "imagem": "producao/ltx/alicia-po/a.png", "segundos": 5, "seed": 801, "volume": 0.0,
+     "prompt": "Photorealistic iPhone selfie video. The red-haired woman holding the round transparent jar of white loose powder opens the lid, dips a large fluffy makeup brush into the powder and gently sweeps it across her forehead and nose, then lowers the brush and looks at the camera with a soft smile. Slow natural movement, handheld phone camera feel, soft window light, bright bathroom with plants, realistic skin texture with freckles, framing from the chest up.",
+     "negativo": "deformed hands, extra fingers, fused fingers, face distortion, face morphing, different face, changing hair color, jar changing shape, compact case, powder explosion, brush passing through face, text, subtitles, logos, watermark, flicker, jitter, blurry, body focus, cleavage focus, background music"},
+    {"nome": "c2-beijo", "imagem": "producao/ltx/alicia-po/b.png", "segundos": 4, "seed": 802, "volume": 0.0,
+     "prompt": "Photorealistic iPhone selfie video. The red-haired woman with matte natural skin holds the round transparent powder jar beside her cheek, smiles warmly at the camera, then blows a gentle kiss toward the lens. Subtle natural movement, handheld phone camera feel, soft window light, bright bathroom with plants, realistic skin with freckles, framing from the chest up.",
+     "fala": "Tá marcadinho aqui no vídeo! Beijooo",
+     "negativo": "deformed hands, extra fingers, fused fingers, face distortion, face morphing, different face, changing hair color, jar changing shape, text, subtitles, logos, watermark, flicker, jitter, blurry, body focus, cleavage focus, background music"}
+  ]
+}
