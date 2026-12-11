@@ -1,0 +1,95 @@
+{
+ "saida": "video/ltx/sandalia",
+ "cenas": [
+  {
+   "nome": "mao1",
+   "imagem": "producao/ltx/sandalia/mao.jpg",
+   "segundos": 5.0,
+   "seed": 2101,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone UGC video, static handheld camera. Her hand slowly turns the cream-beige block-heel sandal a little toward the camera so the rhinestone straps sparkle in the daylight, then holds it still. Her bare feet below wiggle the toes slightly. The sandal keeps exactly the same shape and design. Exactly one hand, five natural fingers. Calm, slow, natural motion. The open shoe box stays in the background.",
+   "negativo": "different face, face morphing, distorted face, mouth deformation, distorted lips, open mouth talking, speaking, extra hands, third hand, extra fingers, deformed hands, fused fingers, sandal changing shape, sandal disappearing, extra sandal, deformed feet, extra toes, camera zoom, text, subtitles, logos, watermark, flicker, jitter, skin pattern, background music"
+  },
+  {
+   "nome": "mao2",
+   "imagem": "producao/ltx/sandalia/mao.jpg",
+   "segundos": 5.0,
+   "seed": 2117,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone UGC video, static handheld camera. Her hand slowly turns the cream-beige block-heel sandal a little toward the camera so the rhinestone straps sparkle in the daylight, then holds it still. Her bare feet below wiggle the toes slightly. The sandal keeps exactly the same shape and design. Exactly one hand, five natural fingers. Calm, slow, natural motion. The open shoe box stays in the background.",
+   "negativo": "different face, face morphing, distorted face, mouth deformation, distorted lips, open mouth talking, speaking, extra hands, third hand, extra fingers, deformed hands, fused fingers, sandal changing shape, sandal disappearing, extra sandal, deformed feet, extra toes, camera zoom, text, subtitles, logos, watermark, flicker, jitter, skin pattern, background music"
+  },
+  {
+   "nome": "mao3",
+   "imagem": "producao/ltx/sandalia/mao.jpg",
+   "segundos": 5.0,
+   "seed": 2131,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone UGC video, static handheld camera. Her hand slowly turns the cream-beige block-heel sandal a little toward the camera so the rhinestone straps sparkle in the daylight, then holds it still. Her bare feet below wiggle the toes slightly. The sandal keeps exactly the same shape and design. Exactly one hand, five natural fingers. Calm, slow, natural motion. The open shoe box stays in the background.",
+   "negativo": "different face, face morphing, distorted face, mouth deformation, distorted lips, open mouth talking, speaking, extra hands, third hand, extra fingers, deformed hands, fused fingers, sandal changing shape, sandal disappearing, extra sandal, deformed feet, extra toes, camera zoom, text, subtitles, logos, watermark, flicker, jitter, skin pattern, background music"
+  },
+  {
+   "nome": "espelho1",
+   "imagem": "producao/ltx/sandalia/espelho.jpg",
+   "segundos": 5.0,
+   "seed": 2201,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone mirror selfie video, static camera in the fitting room. The red-haired woman keeps the phone in front of her face the whole time, and gently shifts her weight from one foot to the other, turning her body slightly left and right to show the linen midi dress and the cream-beige block-heel sandals with rhinestone straps. Slow, natural, elegant movement. Her face stays hidden behind the phone. Both sandals stay identical.",
+   "negativo": "different face, face morphing, distorted face, mouth deformation, distorted lips, open mouth talking, speaking, extra hands, third hand, extra fingers, deformed hands, fused fingers, sandal changing shape, sandal disappearing, extra sandal, deformed feet, extra toes, camera zoom, text, subtitles, logos, watermark, flicker, jitter, skin pattern, background music"
+  },
+  {
+   "nome": "espelho2",
+   "imagem": "producao/ltx/sandalia/espelho.jpg",
+   "segundos": 5.0,
+   "seed": 2213,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone mirror selfie video, static camera in the fitting room. The red-haired woman keeps the phone in front of her face the whole time, and gently shifts her weight from one foot to the other, turning her body slightly left and right to show the linen midi dress and the cream-beige block-heel sandals with rhinestone straps. Slow, natural, elegant movement. Her face stays hidden behind the phone. Both sandals stay identical.",
+   "negativo": "different face, face morphing, distorted face, mouth deformation, distorted lips, open mouth talking, speaking, extra hands, third hand, extra fingers, deformed hands, fused fingers, sandal changing shape, sandal disappearing, extra sandal, deformed feet, extra toes, camera zoom, text, subtitles, logos, watermark, flicker, jitter, skin pattern, background music"
+  },
+  {
+   "nome": "espelho3",
+   "imagem": "producao/ltx/sandalia/espelho.jpg",
+   "segundos": 5.0,
+   "seed": 2227,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone mirror selfie video, static camera in the fitting room. The red-haired woman keeps the phone in front of her face the whole time, and gently shifts her weight from one foot to the other, turning her body slightly left and right to show the linen midi dress and the cream-beige block-heel sandals with rhinestone straps. Slow, natural, elegant movement. Her face stays hidden behind the phone. Both sandals stay identical.",
+   "negativo": "different face, face morphing, distorted face, mouth deformation, distorted lips, open mouth talking, speaking, extra hands, third hand, extra fingers, deformed hands, fused fingers, sandal changing shape, sandal disappearing, extra sandal, deformed feet, extra toes, camera zoom, text, subtitles, logos, watermark, flicker, jitter, skin pattern, background music"
+  },
+  {
+   "nome": "final1",
+   "imagem": "producao/ltx/sandalia/final.jpg",
+   "segundos": 4.5,
+   "seed": 2301,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone front-camera selfie video, static camera, waist-up framing in the fitting room. The red-haired woman smiles and points down with her index finger twice, like saying the link is down here, then raises her fingertips to her lips and blows a gentle, cute kiss toward the camera, and smiles again. Her face stays exactly the same, freckles and blue-green eyes, the gold 'a' necklace stays on. Natural, smooth movement, no speaking.",
+   "negativo": "different face, face morphing, distorted face, mouth deformation, distorted lips, speaking, extra hands, third hand, extra fingers, deformed hands, fused fingers, sandal changing shape, sandal disappearing, extra sandal, deformed feet, extra toes, camera zoom, text, subtitles, logos, watermark, flicker, jitter, skin pattern, background music"
+  },
+  {
+   "nome": "final2",
+   "imagem": "producao/ltx/sandalia/final.jpg",
+   "segundos": 4.5,
+   "seed": 2311,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone front-camera selfie video, static camera, waist-up framing in the fitting room. The red-haired woman smiles and points down with her index finger twice, like saying the link is down here, then raises her fingertips to her lips and blows a gentle, cute kiss toward the camera, and smiles again. Her face stays exactly the same, freckles and blue-green eyes, the gold 'a' necklace stays on. Natural, smooth movement, no speaking.",
+   "negativo": "different face, face morphing, distorted face, mouth deformation, distorted lips, speaking, extra hands, third hand, extra fingers, deformed hands, fused fingers, sandal changing shape, sandal disappearing, extra sandal, deformed feet, extra toes, camera zoom, text, subtitles, logos, watermark, flicker, jitter, skin pattern, background music"
+  },
+  {
+   "nome": "final3",
+   "imagem": "producao/ltx/sandalia/final.jpg",
+   "segundos": 4.5,
+   "seed": 2323,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone front-camera selfie video, static camera, waist-up framing in the fitting room. The red-haired woman smiles and points down with her index finger twice, like saying the link is down here, then raises her fingertips to her lips and blows a gentle, cute kiss toward the camera, and smiles again. Her face stays exactly the same, freckles and blue-green eyes, the gold 'a' necklace stays on. Natural, smooth movement, no speaking.",
+   "negativo": "different face, face morphing, distorted face, mouth deformation, distorted lips, speaking, extra hands, third hand, extra fingers, deformed hands, fused fingers, sandal changing shape, sandal disappearing, extra sandal, deformed feet, extra toes, camera zoom, text, subtitles, logos, watermark, flicker, jitter, skin pattern, background music"
+  },
+  {
+   "nome": "final4",
+   "imagem": "producao/ltx/sandalia/final.jpg",
+   "segundos": 4.5,
+   "seed": 2339,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone front-camera selfie video, static camera, waist-up framing in the fitting room. The red-haired woman smiles and points down with her index finger twice, like saying the link is down here, then raises her fingertips to her lips and blows a gentle, cute kiss toward the camera, and smiles again. Her face stays exactly the same, freckles and blue-green eyes, the gold 'a' necklace stays on. Natural, smooth movement, no speaking.",
+   "negativo": "different face, face morphing, distorted face, mouth deformation, distorted lips, speaking, extra hands, third hand, extra fingers, deformed hands, fused fingers, sandal changing shape, sandal disappearing, extra sandal, deformed feet, extra toes, camera zoom, text, subtitles, logos, watermark, flicker, jitter, skin pattern, background music"
+  }
+ ]
+}

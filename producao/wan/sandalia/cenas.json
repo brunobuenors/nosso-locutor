@@ -1,0 +1,23 @@
+{
+ "saida": "video/wan/sandalia",
+ "cenas": [
+  {
+   "nome": "final-wan1",
+   "imagem": "producao/wan/sandalia/final.jpg",
+   "segundos": 5,
+   "seed": 41,
+   "passos": 30,
+   "qualidade": "720p",
+   "prompt": "Photorealistic iPhone front-camera selfie video, static camera, waist-up framing in the fitting room. The red-haired woman smiles and points down with her index finger twice, like saying the link is down here, then raises her fingertips to her lips and blows a gentle, cute kiss toward the camera, and smiles again. Her face stays exactly the same, freckles and blue-green eyes, the gold 'a' necklace stays on. Natural, smooth movement, no speaking."
+  },
+  {
+   "nome": "mao-wan1",
+   "imagem": "producao/wan/sandalia/mao.jpg",
+   "segundos": 5,
+   "seed": 43,
+   "passos": 30,
+   "qualidade": "720p",
+   "prompt": "Photorealistic iPhone UGC video, static handheld camera. Her hand slowly turns the cream-beige block-heel sandal a little toward the camera so the rhinestone straps sparkle in the daylight, then holds it still. Her bare feet below wiggle the toes slightly. The sandal keeps exactly the same shape and design. Exactly one hand, five natural fingers. Calm, slow, natural motion. The open shoe box stays in the background."
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+name: Baixar arquivos por link
+
+on:
+  workflow_dispatch:
+    inputs:
+      lista:
+        description: "Arquivo JSON com [{url, caminho}]"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar
+        run: |
+          python - "${{ inputs.lista }}" <<'PY'
+          import json, sys, os, urllib.request
+          for it in json.load(open(sys.argv[1], encoding="utf-8")):
+              os.makedirs(os.path.dirname(it["caminho"]), exist_ok=True)
+              urllib.request.urlretrieve(it["url"], it["caminho"])
+              print("baixado:", it["caminho"])
+          PY
+      - name: Salvar
+        run: |
+          git config user.name "nosso-locutor-bot"
+          git config user.email "nosso-locutor-bot@users.noreply.github.com"
+          git add -A producao || true
+          git diff --cached --quiet && exit 0
+          git commit -m "baixar: ${{ inputs.lista }}"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
