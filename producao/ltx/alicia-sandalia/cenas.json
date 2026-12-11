@@ -1,0 +1,23 @@
+{
+  "saida": "video/ltx/alicia-sandalia",
+  "cenas": [
+    {
+      "nome": "cena01-levanta-pe",
+      "imagem": "producao/ltx/alicia-sandalia/sandalia.jpg",
+      "segundos": 5,
+      "seed": 99,
+      "volume": 0,
+      "prompt": "Photorealistic vertical close-up video of a woman's feet and lower legs wearing elegant gold metallic block-heel sandals with thick glitter block heel, square toe, ankle strap with buckle, and low thin straps clustered over the toes with one rhinestone strap, nude-pink nail polish, light wood floor, white wall, natural light, real UGC product video, clean smooth skin, no tattoos, no text, no captions, no watermark, no logo. She slowly lifts one foot and turns it side to side showing the glitter block heel sparkling in the light, then lowers it, gentle elegant movement, slight handheld sway.",
+      "negativo": "deformed feet, extra toes, missing toes, deformed heel, changing sandal shape, straps moving up the foot, extra straps, tattoos, mole, beauty mark, blotchy skin, invented text, logo, watermark, cartoon, plastic skin, flicker"
+    },
+    {
+      "nome": "cena02-troca-pe",
+      "imagem": "producao/ltx/alicia-sandalia/sandalia.jpg",
+      "segundos": 5,
+      "seed": 111,
+      "volume": 0,
+      "prompt": "Photorealistic vertical close-up video of a woman's feet and lower legs wearing elegant gold metallic block-heel sandals with thick glitter block heel, square toe, ankle strap with buckle, and low thin straps clustered over the toes with one rhinestone strap, nude-pink nail polish, light wood floor, white wall, natural light, real UGC product video, clean smooth skin, no tattoos, no text, no captions, no watermark, no logo. She crosses one foot in front of the other, points her toes and rotates her ankle slowly showing the low rhinestone straps and glitter heel from another angle, elegant product showcase movement, slight handheld sway.",
+      "negativo": "deformed feet, extra toes, missing toes, deformed heel, changing sandal shape, straps moving up the foot, extra straps, tattoos, mole, beauty mark, blotchy skin, invented text, logo, watermark, cartoon, plastic skin, flicker"
+    }
+  ]
+}
