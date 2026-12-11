@@ -1,0 +1,17 @@
+{
+  "cenas": [
+    {
+      "nome": "cena01-tecido",
+      "segundos_gpu": 34.1,
+      "segundos_cobrados": 84.0,
+      "usd": 0.1059
+    },
+    {
+      "nome": "cena02-bolso-costas",
+      "segundos_gpu": 32.9,
+      "segundos_cobrados": 35.0,
+      "usd": 0.0441
+    }
+  ],
+  "gasto_mes_usd": 15.94
+}
