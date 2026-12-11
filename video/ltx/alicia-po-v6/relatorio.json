@@ -1,0 +1,23 @@
+{
+  "cenas": [
+    {
+      "nome": "c2h",
+      "segundos_gpu": 23.8,
+      "segundos_cobrados": 84.5,
+      "usd": 0.1066
+    },
+    {
+      "nome": "c2i",
+      "segundos_gpu": 21.8,
+      "segundos_cobrados": 24.1,
+      "usd": 0.0304
+    },
+    {
+      "nome": "c2j",
+      "segundos_gpu": 21.8,
+      "segundos_cobrados": 23.9,
+      "usd": 0.0301
+    }
+  ],
+  "gasto_mes_usd": 13.76
+}
