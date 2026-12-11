@@ -33,6 +33,17 @@ jobs:
           if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then
             echo "::error::Faltam os segredos MODAL_TOKEN_ID / MODAL_TOKEN_SECRET"; exit 1; fi
           pip install -q modal==1.7.0
+      - name: Baixar imagens por link (campo imagem_url)
+        run: |
+          python - "${{ inputs.lote }}" <<'PY'
+          import json, sys, os, urllib.request
+          for c in json.load(open(sys.argv[1], encoding="utf-8"))["cenas"]:
+              u = c.get("imagem_url")
+              if u and c.get("imagem") and not os.path.exists(c["imagem"]):
+                  os.makedirs(os.path.dirname(c["imagem"]), exist_ok=True)
+                  urllib.request.urlretrieve(u, c["imagem"])
+                  print("baixada:", c["imagem"])
+          PY
       - name: Conferir o modelo no Volume (baixa só na 1ª vez)
         run: modal run scripts/ltx_modal.py::baixar
       - name: Gerar as cenas

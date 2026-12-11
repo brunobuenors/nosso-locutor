@@ -1,0 +1,103 @@
+{
+ "saida": "video/ltx/alicia-po2",
+ "cenas": [
+  {
+   "nome": "a1",
+   "imagem": "producao/ltx/alicia-po2/a.jpg",
+   "segundos": 3.0,
+   "seed": 1201,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone selfie video, static camera, almost still shot. The red-haired woman holds the open powder jar with the pink sifter close to her face, with the white lid underneath; the jar and her hand stay in exactly the same place in every frame. She looks at the camera with a playful half smile, one slow natural blink and a very small head tilt. She does not speak. Her face stays exactly the same. Bright white bathroom with a window and plants, soft daylight, realistic skin with freckles and fine pores, framing from the chest up.",
+   "negativo": "different face, face morphing, distorted face, mouth deformation, distorted lips, talking, speaking, open mouth, kiss, puckered lips, extra hands, third hand, extra fingers, deformed hands, fused fingers, jar disappearing, jar changing shape, dropping jar, brush disappearing, camera zoom, camera push-in, extreme close-up, head turning, tattoo, skin pattern, lace texture, text, subtitles, logos, watermark, flicker, jitter, body focus, cleavage focus, background music",
+   "imagem_url": "https://dnznrvs05pmza.cloudfront.net/gemini/nano_banana_puffin/images/8ea8af26-25e1-4f9e-8678-361dbc349b9e/ed7ea8ea-3187-4346-a67c-a5fce5a2cdc3/Photorealistic_iPhone_selfie_photo__vertical_9_16__framed_fr.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiOGRlM2Y4YzA4ODgyNThlYyIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NzA2ODYwOH0.oblJCdwblB-5-6QyySv6pcH6524zaxVbtJhdhEAFDI4"
+  },
+  {
+   "nome": "a2",
+   "imagem": "producao/ltx/alicia-po2/a.jpg",
+   "segundos": 3.0,
+   "seed": 1213,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone selfie video, static camera, almost still shot. The red-haired woman holds the open powder jar with the pink sifter close to her face, with the white lid underneath; the jar and her hand stay in exactly the same place in every frame. She looks at the camera with a playful half smile, one slow natural blink and a very small head tilt. She does not speak. Her face stays exactly the same. Bright white bathroom with a window and plants, soft daylight, realistic skin with freckles and fine pores, framing from the chest up.",
+   "negativo": "different face, face morphing, distorted face, mouth deformation, distorted lips, talking, speaking, open mouth, kiss, puckered lips, extra hands, third hand, extra fingers, deformed hands, fused fingers, jar disappearing, jar changing shape, dropping jar, brush disappearing, camera zoom, camera push-in, extreme close-up, head turning, tattoo, skin pattern, lace texture, text, subtitles, logos, watermark, flicker, jitter, body focus, cleavage focus, background music",
+   "imagem_url": "https://dnznrvs05pmza.cloudfront.net/gemini/nano_banana_puffin/images/8ea8af26-25e1-4f9e-8678-361dbc349b9e/ed7ea8ea-3187-4346-a67c-a5fce5a2cdc3/Photorealistic_iPhone_selfie_photo__vertical_9_16__framed_fr.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiOGRlM2Y4YzA4ODgyNThlYyIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NzA2ODYwOH0.oblJCdwblB-5-6QyySv6pcH6524zaxVbtJhdhEAFDI4"
+  },
+  {
+   "nome": "c1",
+   "imagem": "producao/ltx/alicia-po2/c.jpg",
+   "segundos": 5.0,
+   "seed": 1301,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone selfie video, static camera. The red-haired woman, eyes half closed and calm, gently dabs the large fluffy makeup brush on her forehead with two or three short, slow, soft strokes, the brush always touching her skin. Her other hand keeps holding the open powder jar still at chest height. Exactly two hands the whole time. She does not speak, soft closed-lips smile. Her face stays exactly the same. Bright white bathroom with a window and plants, soft daylight, realistic skin with freckles and fine pores, framing from the chest up.",
+   "negativo": "different face, face morphing, distorted face, mouth deformation, distorted lips, talking, speaking, open mouth, kiss, puckered lips, extra hands, third hand, extra fingers, deformed hands, fused fingers, jar disappearing, jar changing shape, dropping jar, brush disappearing, camera zoom, camera push-in, extreme close-up, head turning, tattoo, skin pattern, lace texture, text, subtitles, logos, watermark, flicker, jitter, body focus, cleavage focus, background music",
+   "imagem_url": "https://dnznrvs05pmza.cloudfront.net/gemini/nano_banana_puffin/images/5bc7f94f-ed75-49da-aa45-7c03a2a5fcb7/6b36d1d6-0d1f-4c9f-aa29-94671bda10a2/Agent_Image___Photorealistic_iPhone_selfie__vertical_916__framed_from_the_chest_up___alicia_exactly.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiMTc4NjQ3YTRkNTcwNGUwYyIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NzEyMDkzMn0.taEzJ9ccMKO5cMHq2ZbaTc91Y4xtb5l2F85C0BL2t_I"
+  },
+  {
+   "nome": "c2",
+   "imagem": "producao/ltx/alicia-po2/c.jpg",
+   "segundos": 5.0,
+   "seed": 1319,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone selfie video, static camera. The red-haired woman, eyes half closed and calm, gently dabs the large fluffy makeup brush on her forehead with two or three short, slow, soft strokes, the brush always touching her skin. Her other hand keeps holding the open powder jar still at chest height. Exactly two hands the whole time. She does not speak, soft closed-lips smile. Her face stays exactly the same. Bright white bathroom with a window and plants, soft daylight, realistic skin with freckles and fine pores, framing from the chest up.",
+   "negativo": "different face, face morphing, distorted face, mouth deformation, distorted lips, talking, speaking, open mouth, kiss, puckered lips, extra hands, third hand, extra fingers, deformed hands, fused fingers, jar disappearing, jar changing shape, dropping jar, brush disappearing, camera zoom, camera push-in, extreme close-up, head turning, tattoo, skin pattern, lace texture, text, subtitles, logos, watermark, flicker, jitter, body focus, cleavage focus, background music",
+   "imagem_url": "https://dnznrvs05pmza.cloudfront.net/gemini/nano_banana_puffin/images/5bc7f94f-ed75-49da-aa45-7c03a2a5fcb7/6b36d1d6-0d1f-4c9f-aa29-94671bda10a2/Agent_Image___Photorealistic_iPhone_selfie__vertical_916__framed_from_the_chest_up___alicia_exactly.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiMTc4NjQ3YTRkNTcwNGUwYyIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NzEyMDkzMn0.taEzJ9ccMKO5cMHq2ZbaTc91Y4xtb5l2F85C0BL2t_I"
+  },
+  {
+   "nome": "c3",
+   "imagem": "producao/ltx/alicia-po2/c.jpg",
+   "segundos": 5.0,
+   "seed": 1327,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone selfie video, static camera. The red-haired woman, eyes half closed and calm, gently dabs the large fluffy makeup brush on her forehead with two or three short, slow, soft strokes, the brush always touching her skin. Her other hand keeps holding the open powder jar still at chest height. Exactly two hands the whole time. She does not speak, soft closed-lips smile. Her face stays exactly the same. Bright white bathroom with a window and plants, soft daylight, realistic skin with freckles and fine pores, framing from the chest up.",
+   "negativo": "different face, face morphing, distorted face, mouth deformation, distorted lips, talking, speaking, open mouth, kiss, puckered lips, extra hands, third hand, extra fingers, deformed hands, fused fingers, jar disappearing, jar changing shape, dropping jar, brush disappearing, camera zoom, camera push-in, extreme close-up, head turning, tattoo, skin pattern, lace texture, text, subtitles, logos, watermark, flicker, jitter, body focus, cleavage focus, background music",
+   "imagem_url": "https://dnznrvs05pmza.cloudfront.net/gemini/nano_banana_puffin/images/5bc7f94f-ed75-49da-aa45-7c03a2a5fcb7/6b36d1d6-0d1f-4c9f-aa29-94671bda10a2/Agent_Image___Photorealistic_iPhone_selfie__vertical_916__framed_from_the_chest_up___alicia_exactly.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiMTc4NjQ3YTRkNTcwNGUwYyIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NzEyMDkzMn0.taEzJ9ccMKO5cMHq2ZbaTc91Y4xtb5l2F85C0BL2t_I"
+  },
+  {
+   "nome": "b1",
+   "imagem": "producao/ltx/alicia-po2/b.jpg",
+   "segundos": 3.5,
+   "seed": 1401,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone selfie video, static camera, almost still portrait shot. The red-haired woman, with matte velvety skin, holds the closed powder jar beside her cheek; the jar does not move and stays fully visible in every frame. She keeps a warm, confident closed-lips smile at the camera, with one slow natural blink and a very small head tilt. She does not speak. Her face stays exactly the same. Bright white bathroom with a window and plants, soft daylight, realistic skin with freckles and fine pores, framing from the chest up.",
+   "negativo": "different face, face morphing, distorted face, mouth deformation, distorted lips, talking, speaking, open mouth, kiss, puckered lips, extra hands, third hand, extra fingers, deformed hands, fused fingers, jar disappearing, jar changing shape, dropping jar, brush disappearing, camera zoom, camera push-in, extreme close-up, head turning, tattoo, skin pattern, lace texture, text, subtitles, logos, watermark, flicker, jitter, body focus, cleavage focus, background music",
+   "imagem_url": "https://dnznrvs05pmza.cloudfront.net/gemini/nano_banana_puffin/images/d6724436-8aa6-4958-80c4-09e5e30b083c/1b75bac6-1ded-4459-8591-f77c21db92f4/Agent_Image___Photorealistic_iPhone_selfie__vertical_916__framed_from_the_chest_up___alicia_exactly.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiOWM0ZTEyYjhiNGE1ZWQwNCIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NzA2OTQ5Nn0.wTdL0m0K6lE02r8cgGi5EBOpqacpvt3lJWmJC6yHyoI"
+  },
+  {
+   "nome": "b2",
+   "imagem": "producao/ltx/alicia-po2/b.jpg",
+   "segundos": 3.5,
+   "seed": 1409,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone selfie video, static camera, almost still portrait shot. The red-haired woman, with matte velvety skin, holds the closed powder jar beside her cheek; the jar does not move and stays fully visible in every frame. She keeps a warm, confident closed-lips smile at the camera, with one slow natural blink and a very small head tilt. She does not speak. Her face stays exactly the same. Bright white bathroom with a window and plants, soft daylight, realistic skin with freckles and fine pores, framing from the chest up.",
+   "negativo": "different face, face morphing, distorted face, mouth deformation, distorted lips, talking, speaking, open mouth, kiss, puckered lips, extra hands, third hand, extra fingers, deformed hands, fused fingers, jar disappearing, jar changing shape, dropping jar, brush disappearing, camera zoom, camera push-in, extreme close-up, head turning, tattoo, skin pattern, lace texture, text, subtitles, logos, watermark, flicker, jitter, body focus, cleavage focus, background music",
+   "imagem_url": "https://dnznrvs05pmza.cloudfront.net/gemini/nano_banana_puffin/images/d6724436-8aa6-4958-80c4-09e5e30b083c/1b75bac6-1ded-4459-8591-f77c21db92f4/Agent_Image___Photorealistic_iPhone_selfie__vertical_916__framed_from_the_chest_up___alicia_exactly.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiOWM0ZTEyYjhiNGE1ZWQwNCIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NzA2OTQ5Nn0.wTdL0m0K6lE02r8cgGi5EBOpqacpvt3lJWmJC6yHyoI"
+  },
+  {
+   "nome": "b3",
+   "imagem": "producao/ltx/alicia-po2/b.jpg",
+   "segundos": 3.5,
+   "seed": 1423,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone selfie video, static camera, almost still portrait shot. The red-haired woman, with matte velvety skin, holds the closed powder jar beside her cheek; the jar does not move and stays fully visible in every frame. She keeps a warm, confident closed-lips smile at the camera, with one slow natural blink and a very small head tilt. She does not speak. Her face stays exactly the same. Bright white bathroom with a window and plants, soft daylight, realistic skin with freckles and fine pores, framing from the chest up.",
+   "negativo": "different face, face morphing, distorted face, mouth deformation, distorted lips, talking, speaking, open mouth, kiss, puckered lips, extra hands, third hand, extra fingers, deformed hands, fused fingers, jar disappearing, jar changing shape, dropping jar, brush disappearing, camera zoom, camera push-in, extreme close-up, head turning, tattoo, skin pattern, lace texture, text, subtitles, logos, watermark, flicker, jitter, body focus, cleavage focus, background music",
+   "imagem_url": "https://dnznrvs05pmza.cloudfront.net/gemini/nano_banana_puffin/images/d6724436-8aa6-4958-80c4-09e5e30b083c/1b75bac6-1ded-4459-8591-f77c21db92f4/Agent_Image___Photorealistic_iPhone_selfie__vertical_916__framed_from_the_chest_up___alicia_exactly.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiOWM0ZTEyYjhiNGE1ZWQwNCIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NzA2OTQ5Nn0.wTdL0m0K6lE02r8cgGi5EBOpqacpvt3lJWmJC6yHyoI"
+  },
+  {
+   "nome": "v1",
+   "imagem": "producao/ltx/alicia-beijo/final.jpg",
+   "segundos": 2.5,
+   "seed": 1501,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone selfie video, static camera at the same distance, almost still shot. The red-haired woman has just blown a kiss: her open hand stays held out in front of her, still, while she keeps a sweet closed-lips smile at the camera, with a tiny head tilt and one slow blink. Gentle, minimal movement. She does not speak. Her face stays exactly the same. Bright white bathroom with a window, soft daylight, realistic skin with freckles and fine pores, framing from the chest up.",
+   "negativo": "different face, face morphing, distorted face, mouth deformation, distorted lips, talking, speaking, open mouth, kiss, puckered lips, extra hands, third hand, extra fingers, deformed hands, fused fingers, jar disappearing, jar changing shape, dropping jar, brush disappearing, camera zoom, camera push-in, extreme close-up, head turning, tattoo, skin pattern, lace texture, text, subtitles, logos, watermark, flicker, jitter, body focus, cleavage focus, background music"
+  },
+  {
+   "nome": "v2",
+   "imagem": "producao/ltx/alicia-beijo/final.jpg",
+   "segundos": 2.5,
+   "seed": 1511,
+   "volume": 0.0,
+   "prompt": "Photorealistic iPhone selfie video, static camera at the same distance, almost still shot. The red-haired woman has just blown a kiss: her open hand stays held out in front of her, still, while she keeps a sweet closed-lips smile at the camera, with a tiny head tilt and one slow blink. Gentle, minimal movement. She does not speak. Her face stays exactly the same. Bright white bathroom with a window, soft daylight, realistic skin with freckles and fine pores, framing from the chest up.",
+   "negativo": "different face, face morphing, distorted face, mouth deformation, distorted lips, talking, speaking, open mouth, kiss, puckered lips, extra hands, third hand, extra fingers, deformed hands, fused fingers, jar disappearing, jar changing shape, dropping jar, brush disappearing, camera zoom, camera push-in, extreme close-up, head turning, tattoo, skin pattern, lace texture, text, subtitles, logos, watermark, flicker, jitter, body focus, cleavage focus, background music"
+  }
+ ]
+}
