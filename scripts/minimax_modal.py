@@ -16,8 +16,8 @@ MODELO = "MiniMaxAI/MiniMax-H3"
 GPU = "H200"                    # 141 GB
 PRECO_GPU_HORA = 4.54
 LIMITE_MES_USD = float(os.environ.get("MINIMAX_LIMITE_USD", "25"))
-LARGURA, ALTURA, FPS = 768, 1344, 24
-PASSOS = 30
+LARGURA, ALTURA, FPS = 576, 1024, 24
+PASSOS = 25
 
 app = modal.App("minimax-estudio")
 modelos = modal.Volume.from_name("minimax-modelos", create_if_missing=True)
@@ -27,7 +27,7 @@ CACHE = "/modelos"
 imagem = (
     modal.Image.debian_slim(python_version="3.12")
     .apt_install("ffmpeg")
-    .uv_pip_install("torch==2.7.0", "diffusers==0.43.0", "transformers>=4.52",
+    .uv_pip_install("torch==2.7.0", "torchvision==0.22.0", "diffusers==0.43.0", "transformers>=4.52",
                     "accelerate", "sentencepiece", "av", "pillow", "huggingface-hub[hf_xet]")
     .env({"HF_HOME": CACHE, "HF_XET_HIGH_PERFORMANCE": "1",
           "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"})
@@ -68,7 +68,12 @@ class MiniMax:
             from transformers import AutoProcessor
             self.pipe.update_components(processor=AutoProcessor.from_pretrained(MODELO, subfolder="processor"))
             print("Processor carregado manualmente.")
-        manager.enable_auto_cpu_offload(device="cuda", memory_reserve_margin="12GB")
+        try:
+            self.pipe.to("cuda")  # H200 141GB: tudo residente, sem offload
+            print("Tudo na GPU, sem offload.")
+        except Exception as e:
+            print(f"Sem offload falhou ({e}); ligando offload.")
+            manager.enable_auto_cpu_offload(device="cuda", memory_reserve_margin="12GB")
         print(f"Modelo carregado em {time.time() - t:.0f}s")
 
     @modal.method()
