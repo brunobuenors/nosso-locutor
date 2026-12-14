@@ -1,0 +1,12 @@
+{
+  "motor": "MiniMax H3",
+  "cenas": [
+    {
+      "nome": "cena01-premio",
+      "segundos_gpu": 470.4,
+      "segundos_cobrados": 565.5,
+      "usd": 0.7131
+    }
+  ],
+  "gasto_mes_usd": 23.38
+}
