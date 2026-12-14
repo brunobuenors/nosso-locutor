@@ -1,0 +1,12 @@
+{
+  "motor": "MiniMax H3",
+  "cenas": [
+    {
+      "nome": "cena01-parque",
+      "segundos_gpu": 2349.0,
+      "segundos_cobrados": 2545.4,
+      "usd": 3.21
+    }
+  ],
+  "gasto_mes_usd": 26.66
+}
