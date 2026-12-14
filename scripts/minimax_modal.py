@@ -64,6 +64,10 @@ class MiniMax:
         self.pipe = ModularPipeline.from_pretrained(MODELO, workflow="t2va",
                                                     components_manager=manager)
         self.pipe.load_components(dtype=torch.bfloat16)
+        if getattr(self.pipe, "processor", None) is None:
+            from transformers import AutoProcessor
+            self.pipe.update_components(processor=AutoProcessor.from_pretrained(MODELO, subfolder="processor"))
+            print("Processor carregado manualmente.")
         manager.enable_auto_cpu_offload(device="cuda", memory_reserve_margin="12GB")
         print(f"Modelo carregado em {time.time() - t:.0f}s")
 
