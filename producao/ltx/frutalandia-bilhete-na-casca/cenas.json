@@ -1,0 +1,26 @@
+{
+  "saida": "video/ltx/frutalandia-bilhete-na-casca",
+  "cenas": [
+    {
+      "nome": "cena01-premio",
+      "segundos": 12,
+      "seed": 101,
+      "prompt": "Vertical 9:16 cinematic 3D blocky Roblox-style animation, colorful beach juice stand, bright sun. ZE BANANA, a cheerful yellow banana character with sunglasses and floral shorts, jumps with joy holding a golden ticket. He shouts in Brazilian Portuguese with precise lip sync: 'EU GANHEI! Um milhão de sucos!' LOLA MACA, a red apple character in a beach dress and hat, widens her eyes in shock and says in Brazilian Portuguese: 'Um milhão?! Zé, esconde isso agora!' Fast zoom on the shining golden ticket, exaggerated funny expressions, vibrant colors, only the written dialogue, no subtitles, no text, no logo, no watermark.",
+      "negativo": "deformed hands, extra fingers, extra limbs, morphing characters, changing outfits, invented text, readable words, logo, watermark, subtitles, blurry, flicker"
+    },
+    {
+      "nome": "cena02-cobrador",
+      "segundos": 12,
+      "seed": 102,
+      "prompt": "Vertical 9:16 cinematic 3D blocky Roblox-style animation, colorful beach juice stand. SR. COCO, a serious brown coconut character in a suit with dark sunglasses holding a briefcase, appears behind the stand and says in a deep Brazilian Portuguese voice with precise lip sync: 'Esse bilhete tem um dono, Zé Banana.' ZE BANANA, yellow banana with sunglasses and floral shorts, hides the golden ticket inside his own peel, crosses his arms nervously and says in Brazilian Portuguese: 'Que bilhete? Eu nem sei ler!' LOLA MACA, red apple in beach dress, watches suspiciously. Comic suspense, alternating close-ups, exaggerated expressions, vibrant colors, only the written dialogue, no subtitles, no text, no logo, no watermark.",
+      "negativo": "deformed hands, extra fingers, extra limbs, morphing characters, changing outfits, invented text, readable words, logo, watermark, subtitles, blurry, flicker"
+    },
+    {
+      "nome": "cena03-virada",
+      "segundos": 12,
+      "seed": 103,
+      "prompt": "Vertical 9:16 cinematic 3D blocky Roblox-style animation, colorful beach juice stand. LOLA MACA, red apple character in beach dress and hat, pulls the golden ticket from ZE BANANA's peel, reads it and laughs hard, saying in Brazilian Portuguese with precise lip sync: 'Zé... isso é um cupom de um suco grátis!' SR. COCO, brown coconut in suit and sunglasses, opens his briefcase revealing only a golden straw, hands it over solemnly and says in deep Brazilian Portuguese: 'Parabéns. Use com sabedoria.' ZE BANANA looks disappointed at the camera and slips on his own peel, falling comically. Exaggerated funny expressions, vibrant colors, only the written dialogue, no subtitles, no text, no logo, no watermark.",
+      "negativo": "deformed hands, extra fingers, extra limbs, morphing characters, changing outfits, invented text, readable words, logo, watermark, subtitles, blurry, flicker"
+    }
+  ]
+}
