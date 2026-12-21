@@ -151,6 +151,19 @@ input[type=text]::placeholder,input[type=email]::placeholder{color:#b99a7d}
 .result a{display:block;margin-top:8px;text-decoration:none;background:var(--gold);color:#3a2103;
   font-weight:900;border-radius:999px;padding:12px;min-height:44px}
 .errbox{color:#ffd9d4}
+.hist{display:grid;gap:14px}
+.hist-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.hist-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.hist-head h3{margin:0 0 4px;font-size:1.05rem}
+.hist-meta{color:var(--muted);font-size:.92rem;line-height:1.55}
+.hist-status{font-weight:900;color:var(--gold);white-space:nowrap}
+.hist-photos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media(max-width:560px){.hist-photos{grid-template-columns:1fr 1fr}}
+.hist-photos img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block;border:1px solid var(--line)}
+.hist-photos a{display:block;margin-top:6px;text-align:center;text-decoration:none;background:var(--gold);color:#3a2103;font-weight:900;border-radius:999px;padding:10px 6px;min-height:44px;font-size:.92rem}
+.hist-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hist-actions button{flex:1;min-width:140px;border:1px solid var(--line);border-radius:999px;padding:11px;background:transparent;color:var(--ink);font-weight:800}
+.hist-actions button.main{background:linear-gradient(180deg,#35a465,#1f7a44);border:0;color:#fff}
 
 .onepet{display:flex;gap:10px;align-items:flex-start;background:rgba(216,35,42,.16);
   border:1.5px solid rgba(216,35,42,.65);border-radius:16px;padding:14px 16px;margin:0 0 18px;
@@ -299,6 +312,12 @@ footer{text-align:center;color:#b99a7d;font-size:.88rem;margin-top:44px;line-hei
     </div>
   </section>
 
+  <section id="historicoSec" hidden>
+    <h2>🧾 Seu histórico neste aparelho</h2>
+    <p class="sub">Seus pedidos feitos aqui ficam salvos neste celular/computador — dá pra ver o status e baixar as fotos de novo quando quiser. 🐾</p>
+    <div class="hist" id="historico"></div>
+  </section>
+
   <section>
     <h2>Como funciona</h2>
     <p class="sub">Três passinhos e pronto. Sem aplicativo, sem cadastro.</p>
@@ -400,6 +419,118 @@ footer{text-align:center;color:#b99a7d;font-size:.88rem;margin-top:44px;line-hei
   var CEN={classico:'🎅 Clássico Papai Noel',neve:'❄️ Neve lá fora',lareira:'🔥 Lareira aconchegante'};
   var ESP={cachorro:'🐶 Cachorro',gato:'🐱 Gato',passaro:'🐦 Pássaro',coelho:'🐰 Coelho',roedor:'🐹 Hamster / roedor',peixe:'🐠 Peixe',reptil:'🦎 Réptil',outro:'🐾 Outro'};
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+  /* ---------- histórico da sessão (localStorage) ---------- */
+  var HIST_KEY='fotoPetNatalHistoricoV1';
+  var HIST_STATUS={aguardando_pagamento:'⏳ Aguardando Pix',pago:'✅ Pago — gerando',gerando:'🎅 Gerando fotos',verificando:'🔍 IA verificando falhas',regerando:'⚠️ Gerando de novo',pronto:'🎉 Pronto',erro:'😕 Erro',erro_teto:'😕 Erro'};
+  function histLoad(){
+    try{var a=JSON.parse(localStorage.getItem(HIST_KEY)||'[]');return Array.isArray(a)?a:[];}
+    catch(e){return [];}
+  }
+  function histSave(list){
+    list=list.slice(0,8);
+    while(list.length){
+      try{localStorage.setItem(HIST_KEY,JSON.stringify(list));return list;}
+      catch(e){
+        /* sem espaço: tira as fotos do pedido mais antigo, depois o pedido */
+        var trimmed=false;
+        for(var i=list.length-1;i>=0;i--){
+          if(list[i].fotos&&list[i].fotos.length){list[i].fotos=[];list[i].fotosRemovidas=true;trimmed=true;break;}
+        }
+        if(!trimmed)list.pop();
+      }
+    }
+    try{localStorage.removeItem(HIST_KEY);}catch(e){}
+    return list;
+  }
+  function histUpsert(entry){
+    if(!entry||!entry.id)return;
+    var list=histLoad(), found=false;
+    for(var i=0;i<list.length;i++){
+      if(list[i].id===entry.id){
+        for(var k in entry)list[i][k]=entry[k];
+        found=true;break;
+      }
+    }
+    if(!found)list.unshift(entry);
+    histSave(list); renderHistorico();
+  }
+  function histData(ts){
+    try{return new Date(ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}
+    catch(e){return '';}
+  }
+  function histFileName(entry,i){
+    var n=(entry.nome||'pet').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'pet';
+    return 'pet-natal-'+n+'-'+(i+1)+'.jpg';
+  }
+  function renderHistorico(){
+    var sec=document.getElementById('historicoSec'), box=document.getElementById('historico');
+    if(!sec||!box)return;
+    var list=histLoad();
+    sec.hidden=!list.length;
+    if(!list.length){box.innerHTML='';return;}
+    var html='';
+    list.forEach(function(en){
+      html+='<article class="hist-card"><div class="hist-head"><div>'+
+        '<h3>🎅 '+esc(en.nome||'Seu pet')+' de Papai Noel</h3>'+
+        '<div class="hist-meta">'+histData(en.criadoEm)+' · '+(ESP[en.especie]||'🐾 Pet')+' · '+
+        (CEN[en.cenario]||'')+' · '+(en.quantidade||4)+((en.quantidade===1)?' foto':' fotos')+' · R$ 4,99<br>Pedido '+esc(en.id)+'</div></div>'+
+        '<div class="hist-status">'+(HIST_STATUS[en.status]||esc(en.status||''))+'</div></div>';
+      if(en.fotos&&en.fotos.length){
+        html+='<div class="hist-photos">';
+        en.fotos.forEach(function(f,i){
+          var src='data:image/jpeg;base64,'+f;
+          html+='<div><img alt="Foto '+(i+1)+' de '+esc(en.nome||'seu pet')+' de Papai Noel" src="'+src+'">'+
+            '<a href="'+src+'" download="'+histFileName(en,i)+'">⬇️ Baixar de novo</a></div>';
+        });
+        html+='</div>';
+      }else if(en.status==='pronto'){
+        html+='<p class="hist-meta" style="margin-top:12px">As fotos deste pedido não couberam no histórico deste aparelho. Chame no WhatsApp que a gente reenvia. 🐾</p>';
+      }
+      html+='<div class="hist-actions">';
+      if(en.fotos&&en.fotos.length)
+        html+='<button type="button" class="main" data-hist-all="'+esc(en.id)+'">⬇️ Baixar todas de novo</button>';
+      if(en.status!=='pronto'&&en.status!=='erro'&&en.status!=='erro_teto')
+        html+='<button type="button" data-hist-refresh="'+esc(en.id)+'">🔄 Atualizar status</button>';
+      html+='<button type="button" data-hist-del="'+esc(en.id)+'">🗑️ Apagar do histórico</button></div></article>';
+    });
+    box.innerHTML=html;
+  }
+  function histRefresh(id,silent){
+    return fetch(ENDPOINT+'/pedido/'+encodeURIComponent(id))
+      .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();})
+      .then(function(d){
+        var up={id:id,status:d.status||''};
+        if(d.fotos_b64&&d.fotos_b64.length)up.fotos=d.fotos_b64;
+        histUpsert(up);
+        if(!silent)showToast(d.status==='pronto'?'Fotos prontas no histórico! 🎄':'Status atualizado 🐾');
+        return d;
+      })
+      .catch(function(){if(!silent)showToast('Não consegui atualizar agora 😕');});
+  }
+  document.getElementById('historico').addEventListener('click',function(e){
+    var all=e.target.closest('[data-hist-all]'),
+        ref=e.target.closest('[data-hist-refresh]'),
+        del=e.target.closest('[data-hist-del]');
+    if(all){
+      var list=histLoad(), en=null;
+      list.forEach(function(x){if(x.id===all.getAttribute('data-hist-all'))en=x;});
+      if(en&&en.fotos)en.fotos.forEach(function(f,i){
+        setTimeout(function(){
+          var a=document.createElement('a');
+          a.href='data:image/jpeg;base64,'+f; a.download=histFileName(en,i);
+          document.body.appendChild(a); a.click(); a.remove();
+        },i*450);
+      });
+      showToast('Baixando suas fotos de novo 🎄');
+    }else if(ref){
+      histRefresh(ref.getAttribute('data-hist-refresh'));
+    }else if(del){
+      histSave(histLoad().filter(function(x){return x.id!==del.getAttribute('data-hist-del');}));
+      renderHistorico(); showToast('Pedido apagado do histórico 🗑️');
+    }
+  });
+
   function petLabel(){
     var n=nameInput.value.trim();
     return n?('do(a) <b>'+esc(n)+'</b>'):'do seu pet';
@@ -565,9 +696,18 @@ footer{text-align:center;color:#b99a7d;font-size:.88rem;margin-top:44px;line-hei
       html+='<div class="result"><img alt="Foto '+(i+1)+' do seu pet de Papai Noel" src="'+src+'">'+
         '<a href="'+src+'" download="pet-natal-'+(i+1)+'.jpg">⬇️ Baixar foto '+(i+1)+'</a></div>';
     }
-    html+='</div>';
+    html+='</div><button class="copybtn" id="novoPedido" type="button">🎅 Fazer outro pedido (outro pet ou cenário)</button>'+
+      '<p class="hint">Este pedido ficou salvo no seu histórico aqui embaixo — dá pra baixar as fotos de novo depois. 🧾</p>';
     showPayBox(html);
     showToast('Fotos prontas! 🎄🐾');
+    var np=document.getElementById('novoPedido');
+    if(np)np.addEventListener('click',function(){
+      stopPoll(); pedidoId=null; gerandoMostrado=false; etapaMostrada='';
+      sendBtn.disabled=false; sendBtn.textContent='🎅 Enviar foto e fazer pedido — R$ 4,99';
+      payBox.classList.remove('show'); payBox.innerHTML='';
+      document.getElementById('pedir').scrollIntoView({behavior:reduced?'auto':'smooth'});
+      showToast('Bora fazer outro! 🐾');
+    });
   }
 
   function showError(msg){
@@ -589,6 +729,9 @@ footer{text-align:center;color:#b99a7d;font-size:.88rem;margin-top:44px;line-hei
       .then(function(r){ if(!r.ok)throw new Error('http '+r.status); return r.json(); })
       .then(function(d){
         var st=d.status||'';
+        var up={id:pedidoId,status:st};
+        if(d.fotos_b64&&d.fotos_b64.length)up.fotos=d.fotos_b64;
+        histUpsert(up);
         if(st==='aguardando_pagamento'){
           setStatus('Aguardando confirmação do Pix… deixe esta página aberta.',true);
         }else if(st==='pago'||st==='gerando'||st==='verificando'||st==='regerando'){
@@ -639,6 +782,8 @@ footer{text-align:center;color:#b99a7d;font-size:.88rem;margin-top:44px;line-hei
     .then(function(r){ if(!r.ok)throw new Error('http '+r.status); return r.json(); })
     .then(function(d){
       pedidoId=d.pedido;
+      histUpsert({id:pedidoId,criadoEm:Date.now(),nome:nameInput.value.trim(),
+        especie:especie,cenario:cenario,quantidade:qty,status:'aguardando_pagamento',fotos:[]});
       sending=false;
       sendBtn.textContent='Pedido enviado ✓';
       showPayment(d);
@@ -654,6 +799,11 @@ footer{text-align:center;color:#b99a7d;font-size:.88rem;margin-top:44px;line-hei
   });
 
   render();
+  renderHistorico();
+  histLoad().forEach(function(en){
+    if(en.status&&en.status!=='pronto'&&en.status!=='erro'&&en.status!=='erro_teto')
+      histRefresh(en.id,true);
+  });
 })();
 </script>
 </body>
