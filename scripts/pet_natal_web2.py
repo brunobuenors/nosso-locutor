@@ -186,7 +186,11 @@ def web():
         resp = {"pedido": pid, "status": p["status"], "preco_brl": PRECO_BRL, "cenario": p["cenario"]}
         token = os.environ.get("MP_ACCESS_TOKEN", "")
         email = str(corpo.get("email", "")).strip()
-        if token and "@" in email:
+        if "@" not in email:
+            # MP exige payer.email; e-mail do cliente e opcional na pagina,
+            # entao usa o do dono so pra gerar o QR (quem paga e o cliente).
+            email = os.environ.get("MP_PAYER_FALLBACK_EMAIL", "brunobuenors@gmail.com")
+        if token:
             try:
                 r = httpx.post(
                     "https://api.mercadopago.com/v1/payments",
@@ -206,6 +210,7 @@ def web():
                     resp["pagamento_id"] = dados.get("id")
                 else:
                     resp["pix_erro"] = "mercado_pago_recusou"
+                    resp["pix_erro_codigo"] = r.status_code
             except Exception:
                 resp["pix_erro"] = "mercado_pago_indisponivel"
         if "pix_copia_cola" not in resp:
