@@ -1,11 +1,11 @@
 ✓ Created objects.
 ├── ✓ Uploaded 
 │   /home/runner/work/nosso-locutor/nosso-locutor/scripts/pet_natal_web2.py
+├── ✓ Created Function PetNatal.*.
 ├── ✓ Created Function gerar_pedido.
-├── ✓ Created Function web
-│   └── https://brunobuenors--pet-natal-web-web.us-east.modal.run 
-│       (unauthenticated)
-└── ✓ Created Function PetNatal.*.
-✓ App deployed in 1.626s! 🎉
+└── ✓ Created Function web
+    └── https://brunobuenors--pet-natal-web-web.us-east.modal.run 
+        (unauthenticated)
+✓ App deployed in 1.311s! 🎉
 
 View Deployment: https://modal.com/apps/brunobuenors/main/deployed/pet-natal-web
