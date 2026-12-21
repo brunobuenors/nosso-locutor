@@ -109,6 +109,10 @@ input[type=text]::placeholder,input[type=email]::placeholder{color:#b99a7d}
   background:rgba(0,0,0,.25);color:var(--muted);font-weight:800;font-size:1.05rem;padding:10px 0}
 .qty button.on{background:var(--gold);color:#3a2103;border-color:var(--gold)}
 .field{margin-bottom:18px}
+.scenes{display:grid;gap:8px}
+.scenes button{text-align:left;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--muted);font-weight:700;padding:12px 14px;line-height:1.4}
+.scenes button small{display:block;font-weight:600;opacity:.85}
+.scenes button.on{background:var(--gold);color:#3a2103;border-color:var(--gold)}
 .summary{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:16px;
   padding:15px 17px;line-height:1.6;color:var(--muted);font-size:.97rem;margin-bottom:16px}
 .summary b{color:var(--ink)}
@@ -253,6 +257,15 @@ footer{text-align:center;color:#b99a7d;font-size:.88rem;margin-top:44px;line-hei
             <input type="email" id="email" placeholder="voce@email.com" autocomplete="email" inputmode="email">
           </div>
           <div class="field">
+            <label class="f">Escolha o cenário de Natal 🎄</label>
+            <div class="scenes" id="scenes" role="group" aria-label="Cenário de Natal">
+              <button type="button" data-c="classico" class="on">🎅 Clássico Papai Noel<small>Gorro + capa, mantinha creme e árvore com luzes</small></button>
+              <button type="button" data-c="neve">❄️ Neve lá fora<small>Gorro + cachecol, neve caindo e pinheiros com luzes</small></button>
+              <button type="button" data-c="lareira">🔥 Lareira aconchegante<small>Gorro + capa, lareira acesa, meias e presentes</small></button>
+            </div>
+            <p class="hint" style="text-align:left;margin-top:8px">Sempre somente 1 pet por foto, sozinho no cenário.</p>
+          </div>
+          <div class="field">
             <label class="f">Quantas fotos você quer?</label>
             <div class="qty" id="qty" role="group" aria-label="Quantidade de fotos">
               <button type="button" data-q="1">1</button>
@@ -362,7 +375,7 @@ footer{text-align:center;color:#b99a7d;font-size:.88rem;margin-top:44px;line-hei
   /* ---------- pedido (Modal) ---------- */
   var ENDPOINT='https://brunobuenors--pet-natal-web-web.us-east.modal.run';
   var WA='https://wa.me/5551998400796';
-  var qty=4, fotoB64='', pedidoId=null, pollTimer=null, sending=false;
+  var qty=4, cenario='classico', fotoB64='', pedidoId=null, pollTimer=null, sending=false;
   var nameInput=document.getElementById('petName'),
       emailInput=document.getElementById('email'),
       summary=document.getElementById('summary'),
@@ -370,6 +383,7 @@ footer{text-align:center;color:#b99a7d;font-size:.88rem;margin-top:44px;line-hei
       payBox=document.getElementById('payBox'),
       toast=document.getElementById('toast');
 
+  var CEN={classico:'🎅 Clássico Papai Noel',neve:'❄️ Neve lá fora',lareira:'🔥 Lareira aconchegante'};
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function petLabel(){
     var n=nameInput.value.trim();
@@ -380,17 +394,24 @@ footer{text-align:center;color:#b99a7d;font-size:.88rem;margin-top:44px;line-hei
     return '🎅 Quero as fotos de Natal do meu pet!\n'+
       (pedidoId?('• Pedido: '+pedidoId+'\n'):'')+
       '• Pet: '+(nome||'(nome do pet)')+'\n'+
-      '• Quantidade: '+qty+(qty===1?' foto':' fotos')+' (até 4)\n'+
+      '• Cenário: '+CEN[cenario]+'\n'+'• Quantidade: '+qty+(qty===1?' foto':' fotos')+' (até 4)\n'+
       '• Valor: R$ 4,99 no Pix 🐾';
   }
   function render(){
     summary.innerHTML='🎅 <b>'+qty+(qty===1?' foto':' fotos')+'</b> '+petLabel()+
-      ' de Papai Noel<br>📸 Foto do pet: '+(fotoB64?'<b>escolhida ✓</b>':'<b>escolha a foto acima</b>')+
+      ' de Papai Noel<br>🎄 Cenário: <b>'+CEN[cenario]+'</b><br>📸 Foto do pet: '+(fotoB64?'<b>escolhida ✓</b>':'<b>escolha a foto acima</b>')+
       '<br>Total: <span class="total">R$ 4,99</span> no Pix';
   }
   document.getElementById('qty').addEventListener('click',function(e){
     var btn=e.target.closest('button'); if(!btn)return;
     qty=parseInt(btn.getAttribute('data-q'),10);
+    var all=this.querySelectorAll('button');
+    for(var k=0;k<all.length;k++)all[k].className=(all[k]===btn?'on':'');
+    render();
+  });
+  document.getElementById('scenes').addEventListener('click',function(e){
+    var btn=e.target.closest('button'); if(!btn)return;
+    cenario=btn.getAttribute('data-c');
     var all=this.querySelectorAll('button');
     for(var k=0;k<all.length;k++)all[k].className=(all[k]===btn?'on':'');
     render();
@@ -565,6 +586,7 @@ footer{text-align:center;color:#b99a7d;font-size:.88rem;margin-top:44px;line-hei
       body:JSON.stringify({
         nome:nameInput.value.trim(),
         quantidade:qty,
+        cenario:cenario,
         email:email,
         foto_b64:fotoB64
       })
