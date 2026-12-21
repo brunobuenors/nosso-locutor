@@ -33,8 +33,14 @@ TIMEOUT_GPU_S = 15 * 60
 WHATSAPP = "5551998400796"
 
 BASE = (
-    "Edit ONLY the background and costume of this exact pet photo into a "
-    "warm vintage-style Christmas portrait. IDENTITY LOCK: this must be "
+    "DO NOT CHANGE THE PET AT ALL. Only replace the background/scenario "
+    "and ADD a Santa hat and scarf/cape. The pet itself stays exactly as "
+    "photographed: same individual, same AGE (a young pet stays young, "
+    "never aged, never grayed, no older face, no longer/gray beard), same "
+    "size, build, body proportions and weight, same fur length, texture "
+    "and colors, same ear shape, size and posture (erect ears stay erect, "
+    "floppy stay floppy), same face. Do not redraw, reinterpret, groom, "
+    "trim, grow or restyle the pet in any way. IDENTITY LOCK: this must be "
     "recognizably the SAME individual pet as the reference - preserve its "
     "exact face shape and head width, exact eye color, eye shape and size, "
     "exact nose color and shape, exact muzzle, exact fur/feather/scale "
@@ -68,8 +74,11 @@ VARIACOES = [
 # Anatomia/costume por especie; "outro" = generico (nao identificada).
 ESPECIES = {
     "cachorro": (
-        "The pet is a dog: keep its exact muzzle, nose, floppy or erect ears "
-        "exactly as in the reference, four legs with natural paws, one tail. "
+        "The pet is a dog: keep its exact muzzle, nose, age, size, build, "
+        "fur length/texture and ear shape/posture exactly as in the "
+        "reference (erect ears stay erect and same size, never floppy; "
+        "young dog stays young, no graying, no aging), four legs with "
+        "natural paws, one tail. "
         "Hat between/behind the ears, ears fully outside the hat, exact eye and nose color from the reference."),
     "gato": (
         "The pet is a cat: keep its exact triangular ears, whiskers, nose and "
@@ -159,7 +168,9 @@ def prompt_foto(cenario: str, especie: str, i: int, correcao: str = "") -> str:
          + " " + poses[i % len(poses)])
     if correcao:
         p += (" IMPORTANT correction, previous attempt had this flaw: "
-              + correcao + ". Avoid it completely this time.")
+              + correcao + ". Avoid it completely this time. Keep the pet "
+              "completely unchanged - same age, size, build, fur and ears; "
+              "only background, hat and scarf/cape may change.")
     return p
 
 app = modal.App("pet-natal-web")
@@ -266,7 +277,10 @@ class PetNatal:
             f"Species: {especie}. FAIL if ANY: (1) not recognizably the same "
             "individual pet - eye color/shape/size changed, nose color/shape "
             "changed, face/head shape changed, markings/stripes changed, "
-            "mirrored or genericized face; (2) ears missing, hidden under "
+            "mirrored or genericized face; pet AGE changed (looks older/"
+            "younger, grayed fur/beard, aged face), size/build/proportions "
+            "changed, fur length/texture changed, ear shape/posture changed "
+            "(erect became floppy or vice versa); (2) ears missing, hidden under "
             "hat, or piercing hat fabric (both ears must be visible outside "
             "hat for eared species); (3) hat with two tips or two pompoms, "
             "or wider than head like a cap; (4) more than one pet or any "
@@ -419,7 +433,7 @@ def web():
         return {"ok": True, "servico": "foto-pet-natal",
                 "preco_brl": PRECO_BRL,
                 "pix_automatico": bool(os.environ.get("MP_ACCESS_TOKEN")), "cenarios": list(CENARIOS),
-                "qa_ia": True, "qa_identidade": True, "prompt_v": 2, "especies": list(ESPECIES),
+                "qa_ia": True, "qa_identidade": True, "qa_idade": True, "pet_inalterado": True, "prompt_v": 3, "especies": list(ESPECIES),
                 "gasto_usd": round(float(gastos.get("total_usd", 0.0)), 4),
                 "teto_usd": LIMITE_USD}
 
