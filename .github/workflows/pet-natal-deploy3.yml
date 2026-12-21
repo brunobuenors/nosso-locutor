@@ -1,0 +1,48 @@
+name: Foto Pet Natal - deploy endpoint Modal v3
+on:
+  workflow_dispatch:
+    inputs:
+      lote:
+        description: "modo teste 1/0"
+        required: false
+        default: "0"
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      MP_ACCESS_TOKEN: ${{ secrets.MP_ACCESS_TOKEN }}
+      PET_ADMIN_CODE: ${{ secrets.PET_ADMIN_CODE }}
+      PET_MODO_TESTE: ${{ inputs.lote || '0' }}
+      PET_LIMITE_USD: "5"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Deploy
+        run: |
+          [ -n "$MP_ACCESS_TOKEN" ] && echo "MP presente" || echo "MP AUSENTE"
+          [ -n "$PET_ADMIN_CODE" ] && echo "ADMIN presente" || echo "ADMIN AUSENTE"
+          pip install -q modal==1.7.0
+          set +e
+          modal deploy scripts/pet_natal_web.py > /tmp/deploy.log 2>&1
+          COD=$?
+          set -e
+          tail -40 /tmp/deploy.log
+          mkdir -p producao/pet-natal
+          tail -60 /tmp/deploy.log > producao/pet-natal/deploy.log
+          URL=$(grep -oE 'https://[a-z0-9-]+--pet-natal-web[a-z0-9-]*\.modal\.run' /tmp/deploy.log | head -1)
+          echo "endpoint=$URL codigo=$COD"
+          [ -n "$URL" ] && printf '%s\n' "$URL" > producao/pet-natal/endpoint.txt
+          printf '{"modo_teste":"%s","pix_automatico":%s,"admin_code":%s,"deploy_codigo":%s}\n' "$PET_MODO_TESTE" "$([ -n "$MP_ACCESS_TOKEN" ] && echo true || echo false)" "$([ -n "$PET_ADMIN_CODE" ] && echo true || echo false)" "$COD" > producao/pet-natal/endpoint-estado.json
+          git config user.name "nosso-locutor-bot"
+          git config user.email "nosso-locutor-bot@users.noreply.github.com"
+          git add producao/pet-natal/
+          git diff --cached --quiet || { git commit -m "pet-natal: deploy log/endpoint"; git pull --rebase -q; git push; }
+          exit $COD
