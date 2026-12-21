@@ -513,6 +513,14 @@ footer{text-align:center;color:#b99a7d;font-size:.88rem;margin-top:44px;line-hei
     });
   }
 
+  var gerandoMostrado=false;
+  function showGenerating(){
+    showPayBox('<h3>✅ Pagamento confirmado!</h3>'+
+      '<p>Recebemos seu Pix de <b>R$ 4,99</b>. Agora estamos gerando as fotos '+
+      petLabel()+' de Papai Noel 🎅🐾</p>'+
+      '<div id="statusBox">'+statusHtml('Gerando suas fotos… pode levar 1–2 minutinhos. Não feche esta página.',true)+'</div>');
+    showToast('Pagamento confirmado! Gerando… 🎅');
+  }
   function showResult(fotos){
     var html='<h3>Pronto! 🎅🐾</h3><p>As fotos '+petLabel()+' de Papai Noel ficaram prontas. '+
       'Baixe e poste à vontade!</p><div class="results">';
@@ -548,7 +556,7 @@ footer{text-align:center;color:#b99a7d;font-size:.88rem;margin-top:44px;line-hei
         if(st==='aguardando_pagamento'){
           setStatus('Aguardando confirmação do Pix… deixe esta página aberta.',true);
         }else if(st==='pago'||st==='gerando'){
-          setStatus('Pagamento confirmado! Gerando suas fotos… 🎅',true);
+          if(!gerandoMostrado){ gerandoMostrado=true; showGenerating(); }
         }else if(st==='pronto'){
           stopPoll();
           if(d.fotos_b64&&d.fotos_b64.length)showResult(d.fotos_b64);
@@ -562,7 +570,7 @@ footer{text-align:center;color:#b99a7d;font-size:.88rem;margin-top:44px;line-hei
   }
   function startPoll(){
     stopPoll();
-    pollTimer=setInterval(poll,10000);
+    poll(); pollTimer=setInterval(poll,3000);
   }
 
   sendBtn.addEventListener('click',function(){
