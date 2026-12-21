@@ -33,15 +33,24 @@ TIMEOUT_GPU_S = 15 * 60
 WHATSAPP = "5551998400796"
 
 BASE = (
-    "Transform this exact pet into a warm vintage-style Christmas portrait: "
-    "keep the same pet, same face, same fur color and markings and body "
-    "proportions, but change the pose and camera angle as described. "
-    "Only one pet alone in the scene, no extra animals, no people. "
-    "The Santa hat sits naturally on top of the head BETWEEN and BEHIND the "
-    "ears: both ears stay fully visible outside the hat, in front of the "
-    "hat brim, never poking or piercing through the hat fabric; floppy ears "
-    "hang down outside the hat. Photorealistic, sharp focus on the pet's "
-    "face, no text, no watermark. "
+    "Edit ONLY the background and costume of this exact pet photo into a "
+    "warm vintage-style Christmas portrait. IDENTITY LOCK: this must be "
+    "recognizably the SAME individual pet as the reference - preserve its "
+    "exact face shape and head width, exact eye color, eye shape and size, "
+    "exact nose color and shape, exact muzzle, exact fur/feather/scale "
+    "colors and every marking/stripe pattern in the same places, exact "
+    "whiskers, body proportions and tail. Do NOT beautify, symmetrize, "
+    "mirror or genericize the face; keep natural asymmetry from the "
+    "reference. Change only pose/camera angle as described. Only one pet "
+    "alone, no extra animals, no people. HAT RULE (all species with ears): "
+    "one SMALL Santa hat with exactly ONE tip and exactly ONE white pompom, "
+    "worn between/behind the ears; BOTH ears fully visible outside the hat "
+    "with natural shape and inner-ear fur, ears never missing, never hidden "
+    "under the hat, never poking/piercing through fabric; floppy ears hang "
+    "outside the hat. The hat is narrower than the head, casts a soft shadow "
+    "on the forehead and slightly compresses the fur under its brim - never "
+    "a wide cap, never two tips, never two pompoms. Photorealistic, sharp "
+    "focus on the face, no text, no watermark. "
 )
 # 4 fotos = 4 poses/angulos bem diferentes, mesmo pet e mesmo cenario
 VARIACOES = [
@@ -61,11 +70,14 @@ ESPECIES = {
     "cachorro": (
         "The pet is a dog: keep its exact muzzle, nose, floppy or erect ears "
         "exactly as in the reference, four legs with natural paws, one tail. "
-        "Hat between/behind the ears, ears fully outside the hat."),
+        "Hat between/behind the ears, ears fully outside the hat, exact eye and nose color from the reference."),
     "gato": (
         "The pet is a cat: keep its exact triangular ears, whiskers, nose and "
-        "fur markings, four legs with natural paws, one tail. Both triangular "
-        "ears fully visible outside the hat, never piercing the hat fabric."),
+        "fur markings, four legs with natural paws, one striped tail matching "
+        "the reference. Both large triangular ears fully visible outside the "
+        "small hat, never missing or piercing the fabric. Preserve exact eye "
+        "color (do not change golden eyes to green or vice versa), exact nose "
+        "color, forehead stripes and cheek lines exactly as the reference."),
     "passaro": (
         "The pet is a bird: keep its exact beak, feather colors, wings and "
         "tail feathers, two natural feet gripping a perch or branch. A tiny "
@@ -119,19 +131,19 @@ VARIACOES_ESPECIE = {
 MODELO_QA = "HuggingFaceTB/SmolVLM2-2.2B-Instruct"
 CENARIOS = {
     "classico": BASE + (
-        "Dress the pet in a red Santa hat with white fur trim and a red Santa "
+        "Dress the pet in a small red Santa hat with white fur trim, one tip and one single white pompom and a red Santa "
         "cape with white fur trim tied with a small bow. The pet lies on a soft "
         "fluffy cream-white blanket, cozy living room, blurred Christmas tree "
         "with warm golden lights and wrapped gifts in the background, soft warm "
         "cinematic light."),
     "neve": BASE + (
-        "Dress the pet in a red Santa hat with white fur trim and a cozy red "
+        "Dress the pet in a small red Santa hat with white fur trim, one tip and one single white pompom and a cozy red "
         "knitted scarf. The pet sits in soft fresh snow outdoors at dusk, gentle "
         "snowfall, snow-covered pine trees with warm golden Christmas lights and "
         "a wooden cabin with glowing windows in the blurred background, soft "
         "blue-and-gold cinematic light."),
     "lareira": BASE + (
-        "Dress the pet in a red Santa hat with white fur trim and a red Santa "
+        "Dress the pet in a small red Santa hat with white fur trim, one tip and one single white pompom and a red Santa "
         "cape with white fur trim. The pet lies on a fluffy cream rug in front "
         "of a lit stone fireplace with hanging Christmas stockings, garland with "
         "warm lights and wrapped gifts beside it, cozy cabin interior, soft warm "
@@ -243,26 +255,34 @@ class PetNatal:
         ).images[0]
         return img
 
-    def _verificar(self, img, especie):
+    def _verificar(self, img, especie, ref=None):
         """Varredura IA de falhas. Retorna (ok, [falhas]). Fail-open:
         erro da verificadora nao bloqueia cliente que pagou."""
         import torch
         modelo, proc = self._qa()
         pergunta = (
-            "You are a strict quality checker for a Christmas pet photo. "
-            f"The pet species should be: {especie}. Inspect the image and "
-            "check ONLY for clear defects: (1) more than one pet/animal or "
-            "any person, (2) ears poking/piercing through the Santa hat, "
-            "(3) extra, missing or deformed legs/paws/wings/fins, (4) "
-            "deformed face, extra eyes or melted features, (5) wrong species, "
-            "(6) visible text, letters or watermark, (7) costume covering or "
-            "cutting through the body unnaturally. Ignore minor style issues. "
-            'Reply with ONLY a JSON object: {"ok": true, "falhas": []} or '
-            '{"ok": false, "falhas": ["short flaw description in English"]}.')
+            "You are a VERY strict quality checker. FIRST image = original "
+            "reference pet. SECOND image = generated Christmas photo. "
+            f"Species: {especie}. FAIL if ANY: (1) not recognizably the same "
+            "individual pet - eye color/shape/size changed, nose color/shape "
+            "changed, face/head shape changed, markings/stripes changed, "
+            "mirrored or genericized face; (2) ears missing, hidden under "
+            "hat, or piercing hat fabric (both ears must be visible outside "
+            "hat for eared species); (3) hat with two tips or two pompoms, "
+            "or wider than head like a cap; (4) more than one pet or any "
+            "person; (5) extra/missing/deformed legs, paws, toes, wings, "
+            "fins or tail, tail as disconnected dark blob; (6) deformed "
+            "face, irregular diamond pupils, melted features; (7) wrong "
+            "species; (8) text/letters/watermark; (9) costume cutting "
+            "through body. When in doubt on identity, ears or pompom count, "
+            "FAIL. "
+            'Reply ONLY JSON: {"ok": true, "falhas": []} or '
+            '{"ok": false, "falhas": ["short flaw in English"]}.')
         msgs = [{"role": "user", "content": [
-            {"type": "image"}, {"type": "text", "text": pergunta}]}]
+            {"type": "image"}, {"type": "image"},
+            {"type": "text", "text": pergunta}]}]
         prompt = proc.apply_chat_template(msgs, add_generation_prompt=True)
-        entradas = proc(text=prompt, images=[img], return_tensors="pt").to("cuda")
+        entradas = proc(text=prompt, images=[ref, img] if ref is not None else [img, img], return_tensors="pt").to("cuda")
         with torch.no_grad():
             saida = modelo.generate(**entradas, max_new_tokens=120,
                                     do_sample=False)
@@ -281,7 +301,12 @@ class PetNatal:
         self.inicio = time.time()
         especie = especie if especie in ESPECIES else "outro"
         ref = Image.open(io.BytesIO(base64.b64decode(foto_b64))).convert("RGB")
-        ref = ref.resize((768, 1024))
+        # Preserve aspect (squashing distorted face/identity): fit + pad.
+        from PIL import ImageOps
+        ref = ImageOps.contain(ref, (768, 1024))
+        fundo = Image.new("RGB", (768, 1024), (240, 235, 225))
+        fundo.paste(ref, ((768 - ref.width) // 2, (1024 - ref.height) // 2))
+        ref = fundo
         self._status(pedido_id, "gerando",
                      "Gerando suas fotos de Papai Noel...")
         imgs = [self._gerar_uma(ref, cenario, especie, i, 2000 + i * 137)
@@ -292,7 +317,7 @@ class PetNatal:
             self._liberar_flux()
             self._status(pedido_id, "verificando",
                          "IA verificando falhas nas fotos antes de entregar...")
-            vereditos = [self._verificar(img, especie) for img in imgs]
+            vereditos = [self._verificar(img, especie, ref) for img in imgs]
             qa["verificadas"] = quantidade
             defeituosas = [i for i, (ok, _) in enumerate(vereditos) if not ok]
             if defeituosas:
@@ -314,7 +339,7 @@ class PetNatal:
                     self._status(pedido_id, "verificando",
                                  "IA verificando as fotos refeitas...")
                     for i in defeituosas:
-                        ok, falhas = self._verificar(imgs[i], especie)
+                        ok, falhas = self._verificar(imgs[i], especie, ref)
                         if not ok:
                             qa["falhas_restantes"].extend(falhas)
                 else:
@@ -394,7 +419,7 @@ def web():
         return {"ok": True, "servico": "foto-pet-natal",
                 "preco_brl": PRECO_BRL,
                 "pix_automatico": bool(os.environ.get("MP_ACCESS_TOKEN")), "cenarios": list(CENARIOS),
-                "qa_ia": True, "especies": list(ESPECIES),
+                "qa_ia": True, "qa_identidade": True, "prompt_v": 2, "especies": list(ESPECIES),
                 "gasto_usd": round(float(gastos.get("total_usd", 0.0)), 4),
                 "teto_usd": LIMITE_USD}
 
