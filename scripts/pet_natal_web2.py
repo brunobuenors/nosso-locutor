@@ -208,6 +208,8 @@ def web():
                     resp["pix_copia_cola"] = td["qr_code"]
                     resp["pix_qr_base64"] = td.get("qr_code_base64", "")
                     resp["pagamento_id"] = dados.get("id")
+                    p["pagamento_id"] = dados.get("id")
+                    pedidos[pid] = p
                 else:
                     resp["pix_erro"] = "mercado_pago_recusou"
                     resp["pix_erro_codigo"] = r.status_code
@@ -224,6 +226,35 @@ def web():
         p = pedidos.get(pid)
         if not p:
             return JSONResponse({"erro": "pedido nao encontrado"}, 404)
+        # Confirmacao ativa: nao espera so o webhook do MP (pode atrasar
+        # minutos). No polling da pagina, consulta o MP no maximo a cada 4s.
+        token = os.environ.get("MP_ACCESS_TOKEN", "")
+        if (p["status"] == "aguardando_pagamento" and token
+                and time.time() - float(p.get("ultima_checagem_mp", 0)) >= 4):
+            p["ultima_checagem_mp"] = time.time()
+            pedidos[pid] = p
+            try:
+                hdr = {"Authorization": f"Bearer {token}"}
+                if p.get("pagamento_id"):
+                    r = httpx.get(
+                        f"https://api.mercadopago.com/v1/payments/{p['pagamento_id']}",
+                        headers=hdr, timeout=10)
+                    candidatos = [r.json()] if r.status_code == 200 else []
+                else:  # pedido antigo sem pagamento_id salvo
+                    r = httpx.get(
+                        "https://api.mercadopago.com/v1/payments/search",
+                        params={"external_reference": pid},
+                        headers=hdr, timeout=10)
+                    candidatos = (r.json().get("results") or []) if r.status_code == 200 else []
+                for d in candidatos:
+                    if (d.get("status") == "approved"
+                            and abs(float(d.get("transaction_amount", 0)) - PRECO_BRL) < 0.01
+                            and d.get("external_reference") == pid):
+                        confirmar_pagamento(pid, "mercadopago_polling")
+                        p = pedidos.get(pid) or p
+                        break
+            except Exception:
+                pass  # webhook continua como caminho principal
         resp = {"pedido": pid, "status": p["status"], "nome": p["nome"]}
         if p["status"] == "pronto":
             resp["fotos_b64"] = p["fotos_b64"]
