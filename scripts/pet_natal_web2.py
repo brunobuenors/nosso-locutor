@@ -24,16 +24,34 @@ PRECO_HORA = 0.90
 TIMEOUT_GPU_S = 15 * 60
 WHATSAPP = "5551998400796"
 
-PROMPT = (
+BASE = (
     "Transform this exact pet into a warm vintage-style Christmas portrait: "
     "keep the same pet, same face, same fur color and markings, same pose "
-    "and body proportions. Dress the pet in a red Santa hat with white fur "
-    "trim and a red Santa cape with white fur trim tied with a small bow. "
-    "The pet lies on a soft fluffy cream-white blanket, cozy living room, "
-    "blurred Christmas tree with warm golden lights and wrapped gifts in "
-    "the background, soft warm cinematic light, photorealistic, sharp focus "
-    "on the pet's face, no text, no watermark, no extra animals, no people."
+    "and body proportions. Only one pet alone in the scene, no extra animals, "
+    "no people. Photorealistic, sharp focus on the pet's face, no text, "
+    "no watermark. "
 )
+CENARIOS = {
+    "classico": BASE + (
+        "Dress the pet in a red Santa hat with white fur trim and a red Santa "
+        "cape with white fur trim tied with a small bow. The pet lies on a soft "
+        "fluffy cream-white blanket, cozy living room, blurred Christmas tree "
+        "with warm golden lights and wrapped gifts in the background, soft warm "
+        "cinematic light."),
+    "neve": BASE + (
+        "Dress the pet in a red Santa hat with white fur trim and a cozy red "
+        "knitted scarf. The pet sits in soft fresh snow outdoors at dusk, gentle "
+        "snowfall, snow-covered pine trees with warm golden Christmas lights and "
+        "a wooden cabin with glowing windows in the blurred background, soft "
+        "blue-and-gold cinematic light."),
+    "lareira": BASE + (
+        "Dress the pet in a red Santa hat with white fur trim and a red Santa "
+        "cape with white fur trim. The pet lies on a fluffy cream rug in front "
+        "of a lit stone fireplace with hanging Christmas stockings, garland with "
+        "warm lights and wrapped gifts beside it, cozy cabin interior, soft warm "
+        "firelight."),
+}
+PROMPT = CENARIOS["classico"]
 
 app = modal.App("pet-natal-web")
 modelos = modal.Volume.from_name("pet-natal-modelos", create_if_missing=True)
@@ -73,14 +91,14 @@ class PetNatal:
             MODELO, torch_dtype=torch.bfloat16).to("cuda")
 
     @modal.method()
-    def gerar(self, foto_b64: str, quantidade: int) -> dict:
+    def gerar(self, foto_b64: str, quantidade: int, cenario: str = "classico") -> dict:
         import torch
         from PIL import Image
         ref = Image.open(io.BytesIO(base64.b64decode(foto_b64))).convert("RGB")
         ref = ref.resize((768, 1024))
         saidas = []
         for i in range(quantidade):
-            img = self.pipe(prompt=PROMPT, image=ref, width=768, height=1024,
+            img = self.pipe(prompt=CENARIOS.get(cenario, PROMPT), image=ref, width=768, height=1024,
                             guidance_scale=1.0, num_inference_steps=4,
                             generator=torch.Generator(device="cuda").manual_seed(2000 + i)).images[0]
             buf = io.BytesIO()
@@ -103,7 +121,7 @@ def gerar_pedido(pedido_id: str):
     p["status"] = "gerando"
     pedidos[pedido_id] = p
     try:
-        r = PetNatal().gerar.remote(p["foto_b64"], p["quantidade"])
+        r = PetNatal().gerar.remote(p["foto_b64"], p["quantidade"], p.get("cenario", "classico"))
         cobrados = min(r["container_s"] + 30, TIMEOUT_GPU_S)
         usd = cobrados / 3600 * PRECO_HORA
         gastos["total_usd"] = float(gastos.get("total_usd", 0.0)) + usd
@@ -144,7 +162,7 @@ def web():
     def saude():
         return {"ok": True, "servico": "foto-pet-natal",
                 "preco_brl": PRECO_BRL,
-                "pix_automatico": bool(os.environ.get("MP_ACCESS_TOKEN")),
+                "pix_automatico": bool(os.environ.get("MP_ACCESS_TOKEN")), "cenarios": list(CENARIOS),
                 "gasto_usd": round(float(gastos.get("total_usd", 0.0)), 4),
                 "teto_usd": LIMITE_USD}
 
@@ -161,10 +179,11 @@ def web():
         pid = uuid.uuid4().hex
         p = {"id": pid, "nome": str(corpo.get("nome", "pet"))[:40],
              "quantidade": max(1, min(int(corpo.get("quantidade", 4)), 4)),
+             "cenario": corpo.get("cenario") if corpo.get("cenario") in CENARIOS else "classico",
              "foto_b64": foto, "status": "aguardando_pagamento",
              "criado_em": int(time.time())}
         pedidos[pid] = p
-        resp = {"pedido": pid, "status": p["status"], "preco_brl": PRECO_BRL}
+        resp = {"pedido": pid, "status": p["status"], "preco_brl": PRECO_BRL, "cenario": p["cenario"]}
         token = os.environ.get("MP_ACCESS_TOKEN", "")
         email = str(corpo.get("email", "")).strip()
         if token and "@" in email:
