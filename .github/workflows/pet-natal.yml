@@ -1,0 +1,56 @@
+name: Foto Pet Natal (FLUX.2 klein no Modal)
+
+on:
+  workflow_dispatch:
+    inputs:
+      limite_usd:
+        description: "Teto total do teste (USD)"
+        required: false
+        default: "5"
+  push:
+    paths:
+      - "producao/pet-natal/teste.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pet-natal-modal
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      PET_LIMITE_USD: ${{ inputs.limite_usd || '5' }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar o Modal
+        run: |
+          if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then
+            echo "::error::Faltam os segredos MODAL_TOKEN_ID / MODAL_TOKEN_SECRET"; exit 1; fi
+          pip install -q modal==1.7.0
+      - name: Conferir o modelo no Volume (baixa so na 1a vez)
+        run: modal run scripts/pet_natal_modal.py::baixar
+      - name: Gerar as fotos do pet
+        run: modal run scripts/pet_natal_modal.py::gerar --lote producao/pet-natal/teste.json
+      - name: Gasto real do mes no Modal
+        if: always()
+        run: modal billing report --for "this month" --json || true
+      - name: Salvar no repositorio
+        if: always()
+        run: |
+          git config user.name "nosso-locutor-bot"
+          git config user.email "nosso-locutor-bot@users.noreply.github.com"
+          git add producao/pet-natal/saida || true
+          git diff --cached --quiet && echo "Nada novo" && exit 0
+          git commit -m "pet-natal: fotos do teste"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
