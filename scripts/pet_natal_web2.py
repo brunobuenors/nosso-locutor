@@ -26,11 +26,28 @@ WHATSAPP = "5551998400796"
 
 BASE = (
     "Transform this exact pet into a warm vintage-style Christmas portrait: "
-    "keep the same pet, same face, same fur color and markings, same pose "
-    "and body proportions. Only one pet alone in the scene, no extra animals, "
-    "no people. Photorealistic, sharp focus on the pet's face, no text, "
-    "no watermark. "
+    "keep the same pet, same face, same fur color and markings and body "
+    "proportions, but change the pose and camera angle as described. "
+    "Only one pet alone in the scene, no extra animals, no people. "
+    "The Santa hat sits naturally on top of the head BETWEEN and BEHIND the "
+    "ears: both ears stay fully visible outside the hat, in front of the "
+    "hat brim, never poking or piercing through the hat fabric; floppy ears "
+    "hang down outside the hat. Photorealistic, sharp focus on the pet's "
+    "face, no text, no watermark. "
 )
+# 4 fotos = 4 poses/angulos bem diferentes, mesmo pet e mesmo cenario
+VARIACOES = [
+    "Pose 1: close-up portrait, pet lying down with chin resting on its front "
+    "paws, looking straight into the camera, face filling most of the frame.",
+    "Pose 2: full-body shot from a slight distance, pet sitting upright and "
+    "alert facing the camera, whole body and costume visible, more of the "
+    "Christmas background in frame.",
+    "Pose 3: three-quarter side view, pet in profile looking toward the "
+    "Christmas lights and gifts beside it, head turned away from the camera.",
+    "Pose 4: playful candid moment, pet with head tilted curiously and one "
+    "front paw raised, looking up at falling snow or twinkling lights above, "
+    "low camera angle looking slightly up at the pet.",
+]
 CENARIOS = {
     "classico": BASE + (
         "Dress the pet in a red Santa hat with white fur trim and a red Santa "
@@ -98,9 +115,10 @@ class PetNatal:
         ref = ref.resize((768, 1024))
         saidas = []
         for i in range(quantidade):
-            img = self.pipe(prompt=CENARIOS.get(cenario, PROMPT), image=ref, width=768, height=1024,
+            prompt = CENARIOS.get(cenario, PROMPT) + " " + VARIACOES[i % len(VARIACOES)]
+            img = self.pipe(prompt=prompt, image=ref, width=768, height=1024,
                             guidance_scale=1.0, num_inference_steps=4,
-                            generator=torch.Generator(device="cuda").manual_seed(2000 + i)).images[0]
+                            generator=torch.Generator(device="cuda").manual_seed(2000 + i * 137)).images[0]
             buf = io.BytesIO()
             img.save(buf, "JPEG", quality=92)
             saidas.append(base64.b64encode(buf.getvalue()).decode())
