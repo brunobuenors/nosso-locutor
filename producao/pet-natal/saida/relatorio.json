@@ -1,24 +1,24 @@
 {
   "pipeline": "v4-pet-travado",
   "fotos": [
-    "yorkie-travado-1.jpg",
-    "yorkie-travado-2.jpg"
+    "yorkie-v41-1.jpg",
+    "yorkie-v41-2.jpg"
   ],
   "qa": {
     "verificadas": 0,
     "regeradas": 0,
     "falhas_restantes": [],
     "especie": "cachorro",
-    "erro": "\nSmolVLMVideoProcessor requires the Torchvision library but it was not found in your environment. Check out the instructions on the\ninstallation page: https://pytorch.org/get-started/locally/ and foll",
+    "erro": "Package `num2words` is required to run SmolVLM processor. Install it with `pip install num2words`.",
     "metodos": [
       "travado",
       "travado"
     ],
     "pet_travado": true
   },
-  "container_s": 132.7,
-  "parede_s": 136.9,
-  "usd_estimado_execucao": 0.0407,
-  "gasto_acumulado_usd": 0.1709,
+  "container_s": 140.8,
+  "parede_s": 144.3,
+  "usd_estimado_execucao": 0.0427,
+  "gasto_acumulado_usd": 0.2136,
   "teto_usd": 5.0
 }
