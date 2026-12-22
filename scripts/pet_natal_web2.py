@@ -361,7 +361,9 @@ class PetNatal:
                 min(corte.height, bbox[3] + pad))
         corte = corte.crop(bbox)
         # borda: encolhe 1px (tira halo do fundo) + suaviza
-        a = corte.getchannel("A").filter(ImageFilter.MinFilter(3))
+        a = corte.getchannel("A").point(
+            lambda v: 0 if v < 48 else min(255, int((v - 48) * 1.25)))
+        a = a.filter(ImageFilter.MinFilter(3))
         a = a.filter(ImageFilter.GaussianBlur(0.7))
         corte.putalpha(a)
         return corte
@@ -492,8 +494,8 @@ class PetNatal:
             lambda a: 255 if a > 24 else 0).getbbox()
         if bb:
             gorro = gorro.crop(bb)
-        x = int(cx - gorro.width / 2)
-        y = int(topo + larg * 0.30 - gorro.height)
+        x = int(cx - gorro.width / 2 + lado * larg * 0.16)
+        y = int(topo + larg * 0.42 - gorro.height)
         base = img.convert("RGBA")
         # sombra suave do brim sobre a testa/fundo
         sombra = Image.new("RGBA", img.size, (0, 0, 0, 0))
