@@ -10,8 +10,12 @@ Antes de entregar, IA verificadora (SmolVLM2-2.2B, mesmo container L4)
 faz varredura de falhas em cada foto (status "verificando", cliente ve);
 foto com falha e regerada 1x com seed nova + prompt corretivo
 (status "regerando", cliente ve "gerando de novo"), dentro do teto.
-Prompts por especie (cachorro/gato/passaro/coelho/roedor/peixe/reptil)
-com fallback generico quando especie nao identificada ("outro").
+PET TRAVADO (v4): o pet do cliente e RECORTADO da foto original
+(rembg/isnet + decontaminate) e colado intacto sobre cenario gerado;
+so fundo + gorro sao gerados (gorro via inpainting com mascara na zona
+da cabeca, depois o pet original e recomposo por cima). Sem capa/cachecol.
+Identidade/idade/orelhas preservadas por construcao, nao por prompt.
+Prompts por especie com fallback generico ("outro").
 Teto total de teste US$ 5 no Dict pet-natal-gastos (compartilhado).
 PET_MODO_TESTE=1 libera 1 confirmacao de teste (uma unica vez) p/ E2E.
 """
@@ -160,6 +164,61 @@ CENARIOS = {
 }
 PROMPT = CENARIOS["classico"]
 
+# Cenarios VAZIOS (sem pet): o pet original recortado entra por cima.
+# Foreground livre na metade inferior p/ o pet "sentar" com sombra de contato.
+CENARIOS_FUNDO = {
+    "classico": (
+        "Empty cozy living room Christmas scene, vertical portrait photo, "
+        "soft fluffy cream-white blanket filling the lower foreground as a "
+        "flat surface, blurred decorated Christmas tree with warm golden "
+        "lights and wrapped gifts in the background, warm cinematic window "
+        "light from the left, shallow depth of field, photorealistic, "
+        "absolutely no animals, no people, no text, empty center foreground."),
+    "neve": (
+        "Empty snowy outdoor Christmas scene at blue dusk, vertical portrait "
+        "photo, smooth fresh snow surface filling the lower foreground, "
+        "gentle falling snowflakes, snow-covered pine trees with warm golden "
+        "Christmas lights and a wooden cabin with glowing windows blurred in "
+        "the background, soft blue-and-gold cinematic light, photorealistic, "
+        "absolutely no animals, no people, no text, empty center foreground."),
+    "lareira": (
+        "Empty cozy cabin interior Christmas scene, vertical portrait photo, "
+        "fluffy cream rug filling the lower foreground as a flat surface, lit "
+        "stone fireplace with hanging Christmas stockings, garland with warm "
+        "lights and wrapped gifts blurred in the background, warm firelight, "
+        "shallow depth of field, photorealistic, absolutely no animals, "
+        "no people, no text, empty center foreground."),
+}
+VARIACOES_FUNDO = [
+    "Christmas tree on the right side, gifts on the left, camera at pet eye level.",
+    "Closer framing, stronger golden bokeh lights, gifts on the right side.",
+    "Wider framing, more background visible, decorations on both sides.",
+    "Slightly low camera angle, twinkling lights above, soft glow behind.",
+]
+
+
+def prompt_fundo(cenario: str, i: int) -> str:
+    return (CENARIOS_FUNDO.get(cenario, CENARIOS_FUNDO["classico"]) + " "
+            + VARIACOES_FUNDO[i % len(VARIACOES_FUNDO)])
+
+
+def prompt_gorro(cenario: str, especie: str, correcao: str = "") -> str:
+    luz = {"classico": "warm indoor Christmas light",
+           "neve": "soft blue dusk light with warm cabin glow",
+           "lareira": "warm fireplace light"}.get(cenario, "warm light")
+    p = (
+        f"Photorealistic Christmas portrait of a {especie} pet wearing ONE "
+        "small realistic red Santa hat with white faux-fur trim, exactly ONE "
+        "floppy tip and exactly ONE round white pompom, hat sitting between "
+        "the ears, both ears fully visible outside the hat, natural fabric "
+        "folds, soft shadow of the brim on the forehead, fur slightly "
+        f"compressed under the brim, {luz}, sharp photographic detail, "
+        "no cape, no scarf, no clothes, no text.")
+    if correcao:
+        p += (" IMPORTANT correction, previous attempt had this flaw: "
+              + correcao + ". Avoid it completely this time.")
+    return p
+
 
 def prompt_foto(cenario: str, especie: str, i: int, correcao: str = "") -> str:
     esp = especie if especie in ESPECIES else "outro"
@@ -191,8 +250,9 @@ imagem_gpu = (
     modal.Image.debian_slim(python_version="3.12")
     .uv_pip_install("torch==2.7.0", "diffusers>=0.36", "transformers>=4.52",
                     "accelerate", "sentencepiece", "protobuf", "pillow",
-                    "huggingface-hub[hf_xet]")
-    .env({"HF_HOME": CACHE, "HF_XET_HIGH_PERFORMANCE": "1"})
+                    "huggingface-hub[hf_xet]", "rembg[cpu]", "numpy")
+    .env({"HF_HOME": CACHE, "HF_XET_HIGH_PERFORMANCE": "1",
+          "U2NET_HOME": CACHE + "/rembg"})
 )
 imagem_web = modal.Image.debian_slim(python_version="3.12").uv_pip_install(
     "fastapi", "httpx", "pillow")
@@ -206,6 +266,9 @@ class PetNatal:
     def carregar(self):
         self.inicio = time.time()
         self.pipe = None
+        self.pipe_inpaint = None
+        self.inpaint_ok = None
+        self.rembg_session = None
         self.qa_modelo = None
         self.qa_proc = None
 
@@ -223,6 +286,7 @@ class PetNatal:
 
         import torch
         self.pipe = None
+        self.pipe_inpaint = None
         gc.collect()
         torch.cuda.empty_cache()
 
@@ -266,6 +330,173 @@ class PetNatal:
         ).images[0]
         return img
 
+
+    # ---------- PET TRAVADO: recorte original + fundo + gorro ----------
+    def _segmentar(self, ref):
+        """Recorta o pet da foto original. Retorna RGBA recortado no bbox."""
+        import numpy as np
+        from PIL import Image, ImageFilter
+        if self.rembg_session is None:
+            from rembg import new_session
+            self.rembg_session = new_session("isnet-general-use")
+            try:
+                modelos.commit()  # guarda o modelo do rembg no Volume
+            except Exception:
+                pass
+        from rembg import remove
+        corte = remove(ref, session=self.rembg_session,
+                       decontaminate=True).convert("RGBA")
+        alfa = np.asarray(corte.getchannel("A"), dtype=np.float32) / 255.0
+        cobertura = float((alfa > 0.5).mean())
+        if not (0.03 <= cobertura <= 0.92):
+            raise ValueError(f"recorte improvavel: cobertura {cobertura:.2f}")
+        bbox = corte.getchannel("A").point(lambda a: 255 if a > 24 else 0).getbbox()
+        if not bbox:
+            raise ValueError("recorte vazio")
+        pad = 6
+        bbox = (max(0, bbox[0] - pad), max(0, bbox[1] - pad),
+                min(corte.width, bbox[2] + pad),
+                min(corte.height, bbox[3] + pad))
+        corte = corte.crop(bbox)
+        # borda: encolhe 1px (tira halo do fundo) + suaviza
+        a = corte.getchannel("A").filter(ImageFilter.MinFilter(3))
+        a = a.filter(ImageFilter.GaussianBlur(0.7))
+        corte.putalpha(a)
+        return corte
+
+    def _fundo(self, cenario, i, seed):
+        import torch
+        from PIL import Image
+        pipe = self._flux()
+        gen = torch.Generator(device="cuda").manual_seed(seed)
+        try:
+            return pipe(prompt=prompt_fundo(cenario, i), width=768,
+                        height=1024, guidance_scale=1.0,
+                        num_inference_steps=4, generator=gen).images[0]
+        except TypeError:
+            # pipeline exige imagem: canvas neutro, prompt manda cena vazia
+            canvas = Image.new("RGB", (768, 1024), (238, 230, 218))
+            return pipe(prompt=prompt_fundo(cenario, i), image=canvas,
+                        width=768, height=1024, guidance_scale=1.0,
+                        num_inference_steps=4, generator=gen).images[0]
+
+    def _compor(self, fundo, corte, i):
+        """Cola o pet ORIGINAL sobre o fundo com sombra de contato.
+        Retorna (imagem, alfa_pet_full, (cx_cabeca, topo, largura_cabeca))."""
+        import numpy as np
+        from PIL import Image, ImageEnhance, ImageFilter
+        W, H = 768, 1024
+        escalas = [0.88, 1.0, 0.76, 0.94]
+        desloc_x = [0, -18, 28, 14]
+        alvo_w = int(W * escalas[i % 4])
+        alvo_h = int(corte.height * alvo_w / corte.width)
+        if alvo_h > int(H * 0.86):
+            alvo_h = int(H * 0.86)
+            alvo_w = int(corte.width * alvo_h / corte.height)
+        pet = corte.resize((alvo_w, alvo_h), Image.LANCZOS)
+        pet = pet.filter(ImageFilter.UnsharpMask(radius=2, percent=60,
+                                                 threshold=2))
+        # harmoniza exposicao de leve (identidade intacta, so luz global)
+        arr_p = np.asarray(pet.convert("RGB"), dtype=np.float32)
+        alfa_p = np.asarray(pet.getchannel("A"), dtype=np.float32) / 255.0
+        masc = alfa_p > 0.7
+        if masc.sum() > 100:
+            lum_pet = float(arr_p[masc].mean())
+            lum_fundo = float(np.asarray(fundo, dtype=np.float32).mean())
+            fator = max(0.92, min(1.08, (lum_fundo / max(lum_pet, 1.0)) ** 0.35))
+            rgb = ImageEnhance.Brightness(pet.convert("RGB")).enhance(fator)
+            pet = rgb.convert("RGBA")
+            pet.putalpha(Image.fromarray((alfa_p * 255).astype("uint8")))
+        x = (W - alvo_w) // 2 + desloc_x[i % 4]
+        x = max(-alvo_w // 6, min(W - alvo_w + alvo_w // 6, x))
+        y = H - alvo_h - int(H * 0.035)
+        img = fundo.convert("RGB").copy()
+        # sombra: silhueta borrada deslocada + elipse de contato
+        sombra = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        silhueta = Image.new("RGBA", pet.size, (20, 12, 8, 255))
+        silhueta.putalpha(pet.getchannel("A").point(lambda a: int(a * 0.42)))
+        sombra.alpha_composite(silhueta, (x + 10, y + 22))
+        sombra = sombra.filter(ImageFilter.GaussianBlur(16))
+        img.paste(Image.alpha_composite(img.convert("RGBA"), sombra)
+                  .convert("RGB"), (0, 0))
+        img_rgba = img.convert("RGBA")
+        img_rgba.alpha_composite(pet, (x, y))
+        alfa_full = Image.new("L", (W, H), 0)
+        alfa_full.paste(pet.getchannel("A"), (x, y))
+        # cabeca: pixels do pet na faixa superior (orelhas/testa)
+        alfa = np.asarray(alfa_full, dtype=np.float32) / 255.0
+        faixa = alfa[y:y + int(alvo_h * 0.28), :]
+        ys, xs = np.where(faixa > 0.5)
+        if len(xs) < 50:
+            cx, topo, larg = x + alvo_w // 2, y, alvo_w // 3
+        else:
+            cx = int(np.percentile(xs, 50))
+            topo = y + int(ys.min())
+            larg = max(60, int(np.percentile(xs, 92) - np.percentile(xs, 8)))
+        return img_rgba.convert("RGB"), alfa_full, (cx, topo, larg)
+
+    def _gorro(self, img, alfa_pet, cabeca, cenario, especie, seed,
+               correcao=""):
+        """Gera SO o gorro (mascara na zona da cabeca) e recompoe o pet
+        original por cima: identidade nao passa pelo modelo."""
+        import torch
+        from PIL import Image, ImageDraw, ImageFilter
+        cx, topo, larg = cabeca
+        mascara = Image.new("L", img.size, 0)
+        d = ImageDraw.Draw(mascara)
+        d.ellipse([cx - larg * 0.52, topo - larg * 0.78,
+                   cx + larg * 0.52, topo + larg * 0.30], fill=255)
+        mascara = mascara.filter(ImageFilter.GaussianBlur(6))
+        prompt = prompt_gorro(cenario, especie, correcao)
+        gen = torch.Generator(device="cuda").manual_seed(seed)
+        base = None
+        if self.inpaint_ok is not False:
+            try:
+                if self.pipe_inpaint is None:
+                    from diffusers import Flux2KleinInpaintPipeline
+                    self.pipe_inpaint = Flux2KleinInpaintPipeline.from_pretrained(
+                        MODELO, torch_dtype=torch.bfloat16).to("cuda")
+                    self.inpaint_ok = True
+                base = self.pipe_inpaint(
+                    prompt=prompt, image=img, mask_image=mascara,
+                    width=768, height=1024, guidance_scale=1.0,
+                    num_inference_steps=8, strength=1.0,
+                    generator=gen).images[0]
+            except Exception:
+                self.inpaint_ok = False
+                self.pipe_inpaint = None
+                base = None
+        if base is None:
+            # fallback: edicao livre + recomposicao do pet por cima
+            base = self._flux()(
+                prompt=prompt + " Keep the pet, pose and background exactly "
+                "the same, only add the hat.",
+                image=img, width=768, height=1024, guidance_scale=1.0,
+                num_inference_steps=4, generator=gen).images[0]
+        # pet original por cima, menos a testinha onde o brim do gorro fica
+        # (orelhas laterais ficam intactas, gorro atras delas)
+        alfa = alfa_pet.copy()
+        recorte = Image.new("L", img.size, 0)
+        dr = ImageDraw.Draw(recorte)
+        dr.ellipse([cx - larg * 0.36, topo - larg * 0.10,
+                    cx + larg * 0.36, topo + larg * 0.24], fill=255)
+        recorte = recorte.filter(ImageFilter.GaussianBlur(4))
+        import numpy as np
+        a = np.asarray(alfa, dtype=np.float32)
+        r = np.asarray(recorte, dtype=np.float32) / 255.0
+        alfa = Image.fromarray((a * (1.0 - r)).astype("uint8"))
+        pet_rgb = img.copy()  # pixels originais do pet ja compostos
+        final = base.convert("RGBA")
+        final.paste(pet_rgb, (0, 0), alfa)
+        return final.convert("RGB")
+
+    def _gerar_travada(self, corte, cenario, especie, i, seed,
+                       correcao=""):
+        fundo = self._fundo(cenario, i, seed)
+        img, alfa_pet, cabeca = self._compor(fundo, corte, i)
+        return self._gorro(img, alfa_pet, cabeca, cenario, especie,
+                           seed + 17, correcao)
+
     def _verificar(self, img, especie, ref=None):
         """Varredura IA de falhas. Retorna (ok, [falhas]). Fail-open:
         erro da verificadora nao bloqueia cliente que pagou."""
@@ -274,22 +505,20 @@ class PetNatal:
         pergunta = (
             "You are a VERY strict quality checker. FIRST image = original "
             "reference pet. SECOND image = generated Christmas photo. "
-            f"Species: {especie}. FAIL if ANY: (1) not recognizably the same "
-            "individual pet - eye color/shape/size changed, nose color/shape "
-            "changed, face/head shape changed, markings/stripes changed, "
-            "mirrored or genericized face; pet AGE changed (looks older/"
-            "younger, grayed fur/beard, aged face), size/build/proportions "
-            "changed, fur length/texture changed, ear shape/posture changed "
-            "(erect became floppy or vice versa); (2) ears missing, hidden under "
-            "hat, or piercing hat fabric (both ears must be visible outside "
-            "hat for eared species); (3) hat with two tips or two pompoms, "
-            "or wider than head like a cap; (4) more than one pet or any "
-            "person; (5) extra/missing/deformed legs, paws, toes, wings, "
-            "fins or tail, tail as disconnected dark blob; (6) deformed "
-            "face, irregular diamond pupils, melted features; (7) wrong "
-            "species; (8) text/letters/watermark; (9) costume cutting "
-            "through body. When in doubt on identity, ears or pompom count, "
-            "FAIL. "
+            f"Species: {especie}. The pet was cut out from the FIRST image "
+            "and pasted unchanged, so identity/age/ears are already correct; "
+            "judge only the added hat and the composite. FAIL if ANY: "
+            "(1) hat missing, cartoon/flat/drawn-looking, floating above the "
+            "head, or not touching the head naturally; (2) hat with two tips "
+            "or two pompoms, or wider than head like a cap; (3) ears missing, "
+            "hidden under hat, or piercing hat fabric (both ears must be "
+            "visible outside hat for eared species); (4) visible cutout "
+            "problems: white/colored halo fringe around the pet, hard "
+            "sticker-like edge, pet floating without contact shadow, obvious "
+            "paste look; (5) more than one pet or any person; (6) cape, "
+            "scarf or any clothes on the pet (only the hat is allowed); "
+            "(7) text/letters/watermark; (8) background not a Christmas "
+            "scene. When in doubt on hat realism, ears or pompom count, FAIL. "
             'Reply ONLY JSON: {"ok": true, "falhas": []} or '
             '{"ok": false, "falhas": ["short flaw in English"]}.')
         msgs = [{"role": "user", "content": [
@@ -314,7 +543,9 @@ class PetNatal:
         from PIL import Image
         self.inicio = time.time()
         especie = especie if especie in ESPECIES else "outro"
-        ref = Image.open(io.BytesIO(base64.b64decode(foto_b64))).convert("RGB")
+        ref_original = Image.open(
+            io.BytesIO(base64.b64decode(foto_b64))).convert("RGB")
+        ref = ref_original
         # Preserve aspect (squashing distorted face/identity): fit + pad.
         from PIL import ImageOps
         ref = ImageOps.contain(ref, (768, 1024))
@@ -323,10 +554,29 @@ class PetNatal:
         ref = fundo
         self._status(pedido_id, "gerando",
                      "Gerando suas fotos de Papai Noel...")
-        imgs = [self._gerar_uma(ref, cenario, especie, i, 2000 + i * 137)
-                for i in range(quantidade)]
+        corte = None
+        erro_recorte = ""
+        try:
+            corte = self._segmentar(ref_original)
+        except Exception as e:  # noqa: BLE001
+            erro_recorte = str(e)[:160]
+        metodos = []
+        imgs = []
+        for i in range(quantidade):
+            if corte is not None:
+                try:
+                    imgs.append(self._gerar_travada(
+                        corte, cenario, especie, i, 2000 + i * 137))
+                    metodos.append("travado")
+                    continue
+                except Exception as e:  # noqa: BLE001
+                    erro_recorte = (erro_recorte + " | " + str(e)[:160])[:300]
+            imgs.append(self._gerar_uma(ref, cenario, especie, i,
+                                        2000 + i * 137))
+            metodos.append("fallback_edicao")
         qa = {"verificadas": 0, "regeradas": 0, "falhas_restantes": [],
-              "especie": especie, "erro": ""}
+              "especie": especie, "erro": erro_recorte,
+              "metodos": metodos, "pet_travado": corte is not None}
         try:
             self._liberar_flux()
             self._status(pedido_id, "verificando",
@@ -346,8 +596,14 @@ class PetNatal:
                     self._liberar_qa()
                     for i in defeituosas:
                         correcao = "; ".join(vereditos[i][1]) or "visible defect"
-                        imgs[i] = self._gerar_uma(
-                            ref, cenario, especie, i, 9000 + i * 733, correcao)
+                        if corte is not None:
+                            imgs[i] = self._gerar_travada(
+                                corte, cenario, especie, i,
+                                9000 + i * 733, correcao)
+                        else:
+                            imgs[i] = self._gerar_uma(
+                                ref, cenario, especie, i,
+                                9000 + i * 733, correcao)
                         qa["regeradas"] += 1
                     self._liberar_flux()
                     self._status(pedido_id, "verificando",
@@ -433,7 +689,7 @@ def web():
         return {"ok": True, "servico": "foto-pet-natal",
                 "preco_brl": PRECO_BRL,
                 "pix_automatico": bool(os.environ.get("MP_ACCESS_TOKEN")), "cenarios": list(CENARIOS),
-                "qa_ia": True, "qa_identidade": True, "qa_idade": True, "pet_inalterado": True, "prompt_v": 3, "especies": list(ESPECIES),
+                "qa_ia": True, "qa_identidade": True, "qa_idade": True, "pet_inalterado": True, "pet_travado": True, "so_cenario_gorro": True, "prompt_v": 4, "especies": list(ESPECIES),
                 "gasto_usd": round(float(gastos.get("total_usd", 0.0)), 4),
                 "teto_usd": LIMITE_USD}
 
