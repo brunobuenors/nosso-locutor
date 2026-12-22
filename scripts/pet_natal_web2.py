@@ -208,7 +208,7 @@ def prompt_gorro(cenario: str, especie: str, correcao: str = "") -> str:
            "lareira": "warm fireplace light"}.get(cenario, "warm light")
     p = (
         f"Photorealistic Christmas portrait of a {especie} pet wearing ONE "
-        "small realistic red Santa hat with white faux-fur trim, exactly ONE "
+        "small realistic red Santa hat with white faux-fur trim that FITS the head snugly, brim touching the forehead between the ears, hat no wider than the head, exactly ONE "
         "floppy tip draped down on ONE side only and exactly ONE round white "
         "pompom at the end of that single tip, the other side of the hat has "
         "NO tip and NO pompom, never two pompoms, hat sitting between "
@@ -427,14 +427,14 @@ class PetNatal:
         alfa_full.paste(pet.getchannel("A"), (x, y))
         # cabeca: pixels do pet na faixa superior (orelhas/testa)
         alfa = np.asarray(alfa_full, dtype=np.float32) / 255.0
-        faixa = alfa[y:y + int(alvo_h * 0.28), :]
+        faixa = alfa[y:y + max(24, int(alvo_h * 0.14)), :]
         ys, xs = np.where(faixa > 0.5)
         if len(xs) < 50:
             cx, topo, larg = x + alvo_w // 2, y, alvo_w // 3
         else:
             cx = int(np.percentile(xs, 50))
             topo = y + int(ys.min())
-            larg = max(60, int(np.percentile(xs, 92) - np.percentile(xs, 8)))
+            larg = max(60, int((np.percentile(xs, 95) - np.percentile(xs, 5)) * 1.05))
         return img_rgba.convert("RGB"), alfa_full, (cx, topo, larg)
 
     def _gorro(self, img, alfa_pet, cabeca, cenario, especie, seed,
@@ -449,11 +449,11 @@ class PetNatal:
         # zona ASSIMETRICA: ponta/pompom so de um lado (mascara simetrica
         # gerava 2 pompons); topo centrado, drapeado p/ o lado escolhido
         if lado >= 0:
-            caixa = [cx - larg * 0.34, topo - larg * 0.80,
-                     cx + larg * 0.66, topo + larg * 0.34]
+            caixa = [cx - larg * 0.36, topo - larg * 0.62,
+                     cx + larg * 0.58, topo + larg * 0.22]
         else:
-            caixa = [cx - larg * 0.66, topo - larg * 0.80,
-                     cx + larg * 0.34, topo + larg * 0.34]
+            caixa = [cx - larg * 0.58, topo - larg * 0.62,
+                     cx + larg * 0.36, topo + larg * 0.22]
         d.ellipse(caixa, fill=255)
         mascara = mascara.filter(ImageFilter.GaussianBlur(6))
         prompt = prompt_gorro(cenario, especie, correcao)
@@ -518,7 +518,7 @@ class PetNatal:
             f"Species: {especie}. The pet was cut out from the FIRST image "
             "and pasted unchanged, so identity/age/ears are already correct; "
             "judge only the added hat and the composite. FAIL if ANY: "
-            "(1) hat missing, cartoon/flat/drawn-looking, floating above the "
+            "(1) hat missing, cartoon/flat/drawn-looking, oversized wider than the head, floating above the "
             "head, or not touching the head naturally; (2) hat with two tips "
             "or two pompoms, or wider than head like a cap; (3) ears missing, "
             "hidden under hat, or piercing hat fabric (both ears must be "
