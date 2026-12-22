@@ -439,65 +439,79 @@ class PetNatal:
 
     def _gorro(self, img, alfa_pet, cabeca, cenario, especie, seed,
                correcao="", lado=1):
-        """Gera SO o gorro (mascara na zona da cabeca) e recompoe o pet
-        original por cima: identidade nao passa pelo modelo."""
+        """Gorro realista gerado como asset (foto de produto), recortado e
+        dimensionado EXATAMENTE p/ a cabeca; pet original recomposo por
+        cima (orelhas na frente, brim na testinha). Tamanho/posicao
+        deterministicos - inpaint/edit desenhavam gorro gigante flutuante."""
+        import numpy as np
         import torch
         from PIL import Image, ImageDraw, ImageFilter
         cx, topo, larg = cabeca
-        mascara = Image.new("L", img.size, 0)
-        d = ImageDraw.Draw(mascara)
-        # zona ASSIMETRICA: ponta/pompom so de um lado (mascara simetrica
-        # gerava 2 pompons); topo centrado, drapeado p/ o lado escolhido
-        if lado >= 0:
-            caixa = [cx - larg * 0.36, topo - larg * 0.62,
-                     cx + larg * 0.58, topo + larg * 0.22]
-        else:
-            caixa = [cx - larg * 0.58, topo - larg * 0.62,
-                     cx + larg * 0.36, topo + larg * 0.22]
-        d.ellipse(caixa, fill=255)
-        mascara = mascara.filter(ImageFilter.GaussianBlur(6))
-        prompt = prompt_gorro(cenario, especie, correcao)
+        luz = {"classico": "warm indoor light", "neve": "soft blue dusk light",
+               "lareira": "warm fireplace light"}.get(cenario, "warm light")
+        prompt = (
+            "Professional product photograph of ONE small realistic red Santa "
+            "hat with thick white faux-fur brim, exactly ONE floppy tip draped "
+            "to the right ending in exactly ONE round white pompom, natural "
+            "velvet fabric folds, isolated centered on a solid bright green "
+            f"background, {luz}, photorealistic, sharp detail, no head, "
+            "no person, no animal, no text.")
+        if correcao:
+            prompt += (" IMPORTANT correction, previous attempt had this "
+                       "flaw: " + correcao + ". Avoid it completely.")
         gen = torch.Generator(device="cuda").manual_seed(seed)
-        base = None
-        if self.inpaint_ok is not False:
-            try:
-                if self.pipe_inpaint is None:
-                    from diffusers import Flux2KleinInpaintPipeline
-                    self.pipe_inpaint = Flux2KleinInpaintPipeline.from_pretrained(
-                        MODELO, torch_dtype=torch.bfloat16).to("cuda")
-                    self.inpaint_ok = True
-                base = self.pipe_inpaint(
-                    prompt=prompt, image=img, mask_image=mascara,
-                    width=768, height=1024, guidance_scale=1.0,
-                    num_inference_steps=8, strength=1.0,
-                    generator=gen).images[0]
-            except Exception:
-                self.inpaint_ok = False
-                self.pipe_inpaint = None
-                base = None
-        if base is None:
-            # fallback: edicao livre + recomposicao do pet por cima
-            base = self._flux()(
-                prompt=prompt + " Keep the pet, pose and background exactly "
-                "the same, only add the hat.",
-                image=img, width=768, height=1024, guidance_scale=1.0,
-                num_inference_steps=4, generator=gen).images[0]
-        # pet original por cima, menos a testinha onde o brim do gorro fica
-        # (orelhas laterais ficam intactas, gorro atras delas)
+        try:
+            asset = self._flux()(prompt=prompt, width=768, height=768,
+                                 guidance_scale=1.0, num_inference_steps=4,
+                                 generator=gen).images[0]
+        except TypeError:
+            canvas = Image.new("RGB", (768, 768), (0, 200, 0))
+            asset = self._flux()(prompt=prompt, image=canvas, width=768,
+                                 height=768, guidance_scale=1.0,
+                                 num_inference_steps=4,
+                                 generator=gen).images[0]
+        from rembg import remove
+        if self.rembg_session is None:
+            from rembg import new_session
+            self.rembg_session = new_session("isnet-general-use")
+        gorro = remove(asset, session=self.rembg_session,
+                       decontaminate=True).convert("RGBA")
+        bbox = gorro.getchannel("A").point(
+            lambda a: 255 if a > 24 else 0).getbbox()
+        if not bbox:
+            raise ValueError("asset do gorro vazio")
+        gorro = gorro.crop(bbox)
+        if lado < 0:
+            gorro = gorro.transpose(Image.FLIP_LEFT_RIGHT)
+        alvo_w = int(larg * 1.18)
+        alvo_h = int(gorro.height * alvo_w / gorro.width)
+        gorro = gorro.resize((alvo_w, alvo_h), Image.LANCZOS)
+        gorro = gorro.rotate(5 if lado >= 0 else -5, resample=Image.BICUBIC,
+                             expand=True)
+        x = int(cx - gorro.width / 2)
+        y = int(topo + larg * 0.22 - gorro.height)
+        base = img.convert("RGBA")
+        # sombra suave do brim sobre a testa/fundo
+        sombra = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        ds = ImageDraw.Draw(sombra)
+        ds.ellipse([cx - larg * 0.42, topo + larg * 0.02,
+                    cx + larg * 0.42, topo + larg * 0.30],
+                   fill=(25, 10, 5, 110))
+        sombra = sombra.filter(ImageFilter.GaussianBlur(10))
+        base.alpha_composite(sombra)
+        base.alpha_composite(gorro, (x, y))
+        # pet original por cima, menos a testinha onde o brim fica
         alfa = alfa_pet.copy()
         recorte = Image.new("L", img.size, 0)
         dr = ImageDraw.Draw(recorte)
-        dr.ellipse([cx - larg * 0.36, topo - larg * 0.10,
-                    cx + larg * 0.36, topo + larg * 0.24], fill=255)
+        dr.ellipse([cx - larg * 0.38, topo - larg * 0.06,
+                    cx + larg * 0.38, topo + larg * 0.26], fill=255)
         recorte = recorte.filter(ImageFilter.GaussianBlur(4))
-        import numpy as np
         a = np.asarray(alfa, dtype=np.float32)
         r = np.asarray(recorte, dtype=np.float32) / 255.0
         alfa = Image.fromarray((a * (1.0 - r)).astype("uint8"))
-        pet_rgb = img.copy()  # pixels originais do pet ja compostos
-        final = base.convert("RGBA")
-        final.paste(pet_rgb, (0, 0), alfa)
-        return final.convert("RGB")
+        base.paste(img, (0, 0), alfa)
+        return base.convert("RGB")
 
     def _gerar_travada(self, corte, cenario, especie, i, seed,
                        correcao=""):
