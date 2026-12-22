@@ -209,7 +209,9 @@ def prompt_gorro(cenario: str, especie: str, correcao: str = "") -> str:
     p = (
         f"Photorealistic Christmas portrait of a {especie} pet wearing ONE "
         "small realistic red Santa hat with white faux-fur trim, exactly ONE "
-        "floppy tip and exactly ONE round white pompom, hat sitting between "
+        "floppy tip draped down on ONE side only and exactly ONE round white "
+        "pompom at the end of that single tip, the other side of the hat has "
+        "NO tip and NO pompom, never two pompoms, hat sitting between "
         "the ears, both ears fully visible outside the hat, natural fabric "
         "folds, soft shadow of the brim on the forehead, fur slightly "
         f"compressed under the brim, {luz}, sharp photographic detail, "
@@ -250,7 +252,7 @@ imagem_gpu = (
     modal.Image.debian_slim(python_version="3.12")
     .uv_pip_install("torch==2.7.0", "diffusers>=0.36", "transformers>=4.52",
                     "accelerate", "sentencepiece", "protobuf", "pillow",
-                    "huggingface-hub[hf_xet]", "rembg[cpu]", "numpy")
+                    "huggingface-hub[hf_xet]", "rembg[cpu]", "numpy", "torchvision")
     .env({"HF_HOME": CACHE, "HF_XET_HIGH_PERFORMANCE": "1",
           "U2NET_HOME": CACHE + "/rembg"})
 )
@@ -436,7 +438,7 @@ class PetNatal:
         return img_rgba.convert("RGB"), alfa_full, (cx, topo, larg)
 
     def _gorro(self, img, alfa_pet, cabeca, cenario, especie, seed,
-               correcao=""):
+               correcao="", lado=1):
         """Gera SO o gorro (mascara na zona da cabeca) e recompoe o pet
         original por cima: identidade nao passa pelo modelo."""
         import torch
@@ -444,8 +446,15 @@ class PetNatal:
         cx, topo, larg = cabeca
         mascara = Image.new("L", img.size, 0)
         d = ImageDraw.Draw(mascara)
-        d.ellipse([cx - larg * 0.52, topo - larg * 0.78,
-                   cx + larg * 0.52, topo + larg * 0.30], fill=255)
+        # zona ASSIMETRICA: ponta/pompom so de um lado (mascara simetrica
+        # gerava 2 pompons); topo centrado, drapeado p/ o lado escolhido
+        if lado >= 0:
+            caixa = [cx - larg * 0.34, topo - larg * 0.80,
+                     cx + larg * 0.66, topo + larg * 0.34]
+        else:
+            caixa = [cx - larg * 0.66, topo - larg * 0.80,
+                     cx + larg * 0.34, topo + larg * 0.34]
+        d.ellipse(caixa, fill=255)
         mascara = mascara.filter(ImageFilter.GaussianBlur(6))
         prompt = prompt_gorro(cenario, especie, correcao)
         gen = torch.Generator(device="cuda").manual_seed(seed)
@@ -495,7 +504,8 @@ class PetNatal:
         fundo = self._fundo(cenario, i, seed)
         img, alfa_pet, cabeca = self._compor(fundo, corte, i)
         return self._gorro(img, alfa_pet, cabeca, cenario, especie,
-                           seed + 17, correcao)
+                           seed + 17, correcao,
+                           lado=1 if i % 2 == 0 else -1)
 
     def _verificar(self, img, especie, ref=None):
         """Varredura IA de falhas. Retorna (ok, [falhas]). Fail-open:
