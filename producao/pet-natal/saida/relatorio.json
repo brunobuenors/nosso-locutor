@@ -1,24 +1,24 @@
 {
   "pipeline": "v4-pet-travado",
   "fotos": [
-    "yorkie-v41-1.jpg",
-    "yorkie-v41-2.jpg"
+    "gato-v41-1.jpg",
+    "gato-v41-2.jpg"
   ],
   "qa": {
-    "verificadas": 0,
+    "verificadas": 2,
     "regeradas": 0,
     "falhas_restantes": [],
-    "especie": "cachorro",
-    "erro": "Package `num2words` is required to run SmolVLM processor. Install it with `pip install num2words`.",
+    "especie": "gato",
+    "erro": "",
     "metodos": [
       "travado",
       "travado"
     ],
     "pet_travado": true
   },
-  "container_s": 140.8,
-  "parede_s": 144.3,
-  "usd_estimado_execucao": 0.0427,
-  "gasto_acumulado_usd": 0.2136,
+  "container_s": 166.2,
+  "parede_s": 171.5,
+  "usd_estimado_execucao": 0.0491,
+  "gasto_acumulado_usd": 0.2626,
   "teto_usd": 5.0
 }
