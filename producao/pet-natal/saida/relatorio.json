@@ -1,23 +1,24 @@
 {
-  "modelo": "black-forest-labs/FLUX.2-klein-4B",
-  "licenca": "Apache-2.0",
-  "gpu": "L4",
+  "pipeline": "v4-pet-travado",
   "fotos": [
-    "teste-dachshund-1.jpg",
-    "teste-dachshund-2.jpg",
-    "teste-dachshund-3.jpg",
-    "teste-dachshund-4.jpg"
+    "yorkie-travado-1.jpg",
+    "yorkie-travado-2.jpg"
   ],
-  "tempos_por_foto_s": [
-    9.1,
-    6.8,
-    6.8,
-    6.8
-  ],
-  "container_s": 69.4,
-  "parede_s": 74.0,
-  "usd_estimado_execucao": 0.0249,
-  "usd_por_foto": 0.0062,
-  "gasto_acumulado_usd": 0.0249,
+  "qa": {
+    "verificadas": 0,
+    "regeradas": 0,
+    "falhas_restantes": [],
+    "especie": "cachorro",
+    "erro": "\nSmolVLMVideoProcessor requires the Torchvision library but it was not found in your environment. Check out the instructions on the\ninstallation page: https://pytorch.org/get-started/locally/ and foll",
+    "metodos": [
+      "travado",
+      "travado"
+    ],
+    "pet_travado": true
+  },
+  "container_s": 132.7,
+  "parede_s": 136.9,
+  "usd_estimado_execucao": 0.0407,
+  "gasto_acumulado_usd": 0.1709,
   "teto_usd": 5.0
 }
