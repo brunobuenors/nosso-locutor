@@ -1,8 +1,8 @@
 {
   "pipeline": "v4-pet-travado",
   "fotos": [
-    "gato-v43-1.jpg",
-    "gato-v43-2.jpg"
+    "gato-v44-1.jpg",
+    "gato-v44-2.jpg"
   ],
   "qa": {
     "verificadas": 2,
@@ -16,9 +16,9 @@
     ],
     "pet_travado": true
   },
-  "container_s": 145.5,
-  "parede_s": 151.7,
-  "usd_estimado_execucao": 0.0439,
-  "gasto_acumulado_usd": 0.351,
+  "container_s": 135.0,
+  "parede_s": 140.9,
+  "usd_estimado_execucao": 0.0412,
+  "gasto_acumulado_usd": 0.3922,
   "teto_usd": 5.0
 }
