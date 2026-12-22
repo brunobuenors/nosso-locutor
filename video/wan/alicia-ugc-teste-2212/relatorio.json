@@ -1,0 +1,12 @@
+{
+  "motor": "wan2.2",
+  "cenas": [
+    {
+      "nome": "alicia-ugc-3s",
+      "segundos_gpu": 93.8,
+      "segundos_cobrados": 187.8,
+      "usd": 0.2368
+    }
+  ],
+  "gasto_mes_usd": 0.31
+}
