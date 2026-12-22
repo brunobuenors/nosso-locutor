@@ -390,7 +390,7 @@ class PetNatal:
         import numpy as np
         from PIL import Image, ImageEnhance, ImageFilter
         W, H = 768, 1024
-        escalas = [0.88, 1.0, 0.76, 0.94]
+        escalas = [0.86, 0.94, 0.76, 0.90]
         desloc_x = [0, -18, 28, 14]
         alvo_w = int(W * escalas[i % 4])
         alvo_h = int(corte.height * alvo_w / corte.width)
