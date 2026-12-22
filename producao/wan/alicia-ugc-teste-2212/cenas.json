@@ -1,0 +1,14 @@
+{
+  "saida": "video/wan/alicia-ugc-teste-2212",
+  "cenas": [
+    {
+      "nome": "alicia-ugc-3s",
+      "imagem": "producao/wan/alicia-ugc-teste-2212/ref.jpg",
+      "segundos": 3,
+      "passos": 20,
+      "qualidade": "480p",
+      "seed": 42,
+      "prompt": "Photorealistic vertical UGC video, exact same woman from the reference image, same face, long loose coppery-red wavy hair, light freckles, small gold a pendant, same royal-blue sports outfit and white sneakers, plain beige studio background. She smiles warmly at the camera, raises her right hand and waves naturally, slight gentle body sway, hair moving softly, static camera, full body always in frame, natural realistic motion, no text."
+    }
+  ]
+}
