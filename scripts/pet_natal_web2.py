@@ -252,7 +252,7 @@ imagem_gpu = (
     modal.Image.debian_slim(python_version="3.12")
     .uv_pip_install("torch==2.7.0", "diffusers>=0.36", "transformers>=4.52",
                     "accelerate", "sentencepiece", "protobuf", "pillow",
-                    "huggingface-hub[hf_xet]", "rembg[cpu]", "numpy", "torchvision")
+                    "huggingface-hub[hf_xet]", "rembg[cpu]", "numpy", "torchvision", "num2words")
     .env({"HF_HOME": CACHE, "HF_XET_HIGH_PERFORMANCE": "1",
           "U2NET_HOME": CACHE + "/rembg"})
 )
