@@ -432,7 +432,7 @@ class PetNatal:
         if len(xs) < 50:
             cx, topo, larg = x + alvo_w // 2, y, alvo_w // 3
         else:
-            cx = int(np.percentile(xs, 50))
+            cx = int((np.percentile(xs, 5) + np.percentile(xs, 95)) / 2)
             topo = y + int(ys.min())
             larg = max(60, int((np.percentile(xs, 95) - np.percentile(xs, 5)) * 1.05))
         return img_rgba.convert("RGB"), alfa_full, (cx, topo, larg)
@@ -453,7 +453,7 @@ class PetNatal:
             "Professional product photograph of ONE small realistic red Santa "
             "hat with thick white faux-fur brim, exactly ONE floppy tip draped "
             "to the right ending in exactly ONE round white pompom, natural "
-            "velvet fabric folds, isolated centered on a solid bright green "
+            "velvet fabric folds, isolated centered on a solid neutral gray "
             f"background, {luz}, photorealistic, sharp detail, no head, "
             "no person, no animal, no text.")
         if correcao:
@@ -465,7 +465,7 @@ class PetNatal:
                                  guidance_scale=1.0, num_inference_steps=4,
                                  generator=gen).images[0]
         except TypeError:
-            canvas = Image.new("RGB", (768, 768), (0, 200, 0))
+            canvas = Image.new("RGB", (768, 768), (128, 128, 128))
             asset = self._flux()(prompt=prompt, image=canvas, width=768,
                                  height=768, guidance_scale=1.0,
                                  num_inference_steps=4,
@@ -483,13 +483,17 @@ class PetNatal:
         gorro = gorro.crop(bbox)
         if lado < 0:
             gorro = gorro.transpose(Image.FLIP_LEFT_RIGHT)
-        alvo_w = int(larg * 1.18)
+        alvo_w = int(larg * 1.32)
         alvo_h = int(gorro.height * alvo_w / gorro.width)
         gorro = gorro.resize((alvo_w, alvo_h), Image.LANCZOS)
         gorro = gorro.rotate(5 if lado >= 0 else -5, resample=Image.BICUBIC,
                              expand=True)
+        bb = gorro.getchannel("A").point(
+            lambda a: 255 if a > 24 else 0).getbbox()
+        if bb:
+            gorro = gorro.crop(bb)
         x = int(cx - gorro.width / 2)
-        y = int(topo + larg * 0.22 - gorro.height)
+        y = int(topo + larg * 0.30 - gorro.height)
         base = img.convert("RGBA")
         # sombra suave do brim sobre a testa/fundo
         sombra = Image.new("RGBA", img.size, (0, 0, 0, 0))
