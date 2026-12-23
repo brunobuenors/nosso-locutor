@@ -108,6 +108,20 @@ h1 em{font-style:normal;color:var(--teal2)}
 .map-result small{color:#5a716e;font-size:.82rem}
 .map-result.sel{border-color:var(--terra);background:#fdf1ea}
 .map-result .num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--terra);color:#fff;font-size:.74rem;font-weight:800;margin-right:6px;vertical-align:-5px}
+
+.store-card{position:absolute;left:10px;right:10px;bottom:10px;z-index:8;background:#fff;color:#12312f;border-radius:16px;padding:13px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:none;border:2px solid var(--terra)}
+.store-card.show{display:block;animation:storeUp .25s ease}
+@keyframes storeUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.store-card .sc-tag{font-size:.7rem;font-weight:800;color:var(--terra);letter-spacing:.04em}
+.store-card h3{font-size:1.15rem;margin:1px 0 2px;padding-right:34px}
+.store-card p{font-size:.86rem;color:#5a716e}
+.store-card .sc-close{position:absolute;top:8px;right:8px;width:34px;height:34px;min-height:34px;border-radius:50%;border:2px solid #dce7e2;background:#fff;font-weight:800;color:#12312f}
+.store-card .sc-use{margin-top:9px;width:100%;background:var(--terra);border:2px solid var(--terra);color:#fff;border-radius:12px;padding:11px;font-weight:800}
+.store-card .sc-others{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.store-card .sc-others button{border:2px solid #dce7e2;background:#f4f7f5;color:#12312f;border-radius:999px;padding:6px 11px;font-size:.8rem;font-weight:700;min-height:36px}
+.store-card .sc-others span{font-size:.78rem;color:#5a716e;font-weight:700;width:100%}
+.tap-ripple{position:absolute;z-index:7;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--terra);border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.4);pointer-events:none;animation:tapPulse .8s ease infinite}
+@keyframes tapPulse{0%{transform:scale(.7)}50%{transform:scale(1.25)}100%{transform:scale(.7)}}
 .chipset{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:420px){.chipset{grid-template-columns:1fr}}
 .chip-check{border:2px solid #dce7e2;background:#f4f7f5;color:#33514d;border-radius:14px;padding:8px 11px;font-weight:700;font-size:.85rem;min-height:42px;text-align:left}
@@ -247,7 +261,7 @@ footer{padding:18px 0 34px;color:var(--muted);font-size:.86rem;text-align:center
 
           <div class="map-box">
             <p class="ask">Selecione no mapa, aqui mesmo</p>
-            <p class="hint">Toque em qualquer negócio que aparece no mapa para selecionar. Ou busque pelo nome/endereço, use sua localização ou marque o ponto.</p>
+            <p class="hint">Toque em qualquer loja/negócio que aparece no mapa: abre o cartão dela aqui mesmo pra você confirmar. Ou busque pelo nome, use sua localização ou marque o ponto.</p>
             <div class="map-frame" id="map-frame">
               <div id="biz-map" aria-label="Mapa para selecionar o seu negócio"></div>
               <div class="map-fallback">
@@ -260,6 +274,7 @@ footer{padding:18px 0 34px;color:var(--muted);font-size:.86rem;text-align:center
                 <button type="button" id="zoom-in" aria-label="Aproximar o mapa">+</button>
                 <button type="button" id="zoom-out" aria-label="Afastar o mapa">−</button>
               </div>
+              <div class="store-card" id="store-card" role="dialog" aria-live="polite"></div>
             </div>
             <div class="map-actions">
               <button class="btn" type="button" id="geo-btn">◎ Usar minha localização</button>
@@ -267,7 +282,7 @@ footer{padding:18px 0 34px;color:var(--muted);font-size:.86rem;text-align:center
               <button class="btn alt" type="button" id="mark-btn">Marcar ponto no mapa</button>
             </div>
             <div class="map-results" id="map-results"></div>
-            <p class="note" id="map-status" aria-live="polite">O mapa ajuda a localizar seu negócio e preencher nome, endereço e cidade. Ele não lê fotos, horário nem avaliações do seu Google — a nota é manual, das suas respostas.</p>
+            <p class="note" id="map-status" aria-live="polite">O mapa ajuda a localizar seu negócio e preencher nome, endereço e cidade. Mapa e lojas vêm do OpenStreetMap (não é o Google) e podem faltar negócios que só estão no Google. Ele não lê fotos, horário nem avaliações do seu Google — a nota é manual, das suas respostas.</p>
           </div>
 
           <p class="ask">Avaliação manual: o que o seu negócio já tem hoje?</p>
@@ -590,51 +605,132 @@ function distanciaM(p,q){
   var dLat=(p.lat-q.lat)*111320,dLng=(p.lng-q.lng)*111320*Math.cos(p.lat*Math.PI/180);
   return Math.hypot(dLat,dLng);
 }
-function selecionarPoiTocada(ponto){
-  if(poiTapBusy)return;poiTapBusy=true;
+var categoriaNome={restaurant:'Restaurante',fast_food:'Lanchonete',cafe:'Café',bakery:'Padaria',bar:'Bar',pub:'Bar',supermarket:'Mercado',convenience:'Mercado',clothes:'Loja de roupas',optician:'Ótica',jewelry:'Joalheria / ótica',shoes:'Loja de calçados',pharmacy:'Farmácia',bank:'Banco',hairdresser:'Salão / barbearia',beauty:'Beleza',car_repair:'Oficina',pet:'Pet shop',veterinary:'Veterinário',dentist:'Dentista',clinic:'Clínica',doctors:'Clínica',mobile_phone:'Loja de celular',gift:'Loja de presentes',books:'Livraria',hotel:'Hotel / pousada',fuel:'Posto de combustível'};
+function mostrarCartaoLoja(r,outras){
+  var card=$('store-card');card.innerHTML='';
+  var f=preencher(r,true);
+  var close=el('button','sc-close','✕');close.type='button';close.setAttribute('aria-label','Fechar cartão da loja');
+  close.addEventListener('click',function(){card.classList.remove('show')});
+  card.appendChild(el('div','sc-tag','LOJA SELECIONADA NO MAPA'));
+  card.appendChild(el('h3',null,r.name));
+  var cat=categoriaNome[r.type]||(r.class==='shop'?'Loja':(r.class==='amenity'?'Comércio / serviço':'Negócio local'));
+  card.appendChild(el('p',null,cat+(f.end?' · '+f.end:'')+(f.cid?' · '+f.cid:'')));
+  card.appendChild(el('p',null,'Dados do OpenStreetMap — confira se é essa mesmo.'));
+  var use=el('button','sc-use','Usar esta loja ✓');use.type='button';
+  use.addEventListener('click',function(){
+    preencher(r,true);card.classList.remove('show');
+    setStatus('Selecionado: '+r.name+'. Agora marque o que o negócio já tem e toque em “Ver meu diagnóstico”.');
+    toast('Loja selecionada ✓ '+r.name);
+    $('t-chips').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  card.appendChild(use);card.appendChild(close);
+  if(outras&&outras.length){
+    var box=el('div','sc-others');box.appendChild(el('span',null,'Não é essa? Toque em outra perto daqui:'));
+    outras.slice(0,5).forEach(function(o){
+      var b=el('button',null,o.name);b.type='button';
+      b.addEventListener('click',function(){abrirLoja(o,outras.filter(function(x){return x!==o}))});
+      box.appendChild(b);
+    });
+    card.appendChild(box);
+  }
+  card.classList.add('show');
+}
+function abrirLoja(r,outras){
+  mapResults=[r];selectedIdx=0;$('map-results').innerHTML='';
+  var zoomAtual=mapZoom||16;
+  setMapPlaces([{label:r.name,lat:r.lat,lng:r.lng}],{lat:r.lat,lng:r.lng},Math.max(16,zoomAtual));
+  mostrarCartaoLoja(r,outras||[]);
+  setStatus('Selecionado: '+r.name+'. Confira o cartão no mapa e toque em “Usar esta loja”.');
+  toast('Abriu: '+r.name);
+}
+function cartaoProcurando(x,y){
+  var frame=$('map-frame'),rect=frame.getBoundingClientRect();
+  var old=frame.querySelector('.tap-ripple');if(old)old.remove();
+  var rip=el('div','tap-ripple');rip.style.left=(x-rect.left)+'px';rip.style.top=(y-rect.top)+'px';
+  frame.appendChild(rip);
+  var card=$('store-card');card.innerHTML='';
+  card.appendChild(el('div','sc-tag','TOQUE RECEBIDO'));
+  card.appendChild(el('h3',null,'Procurando a loja aqui…'));
+  card.appendChild(el('p',null,'Um instante — buscando o negócio nesse ponto do mapa.'));
+  card.classList.add('show');
   setStatus('Procurando o negócio tocado no mapa…');
-  var url='https://photon.komoot.io/reverse?lat='+ponto.lat+'&lon='+ponto.lng+'&limit=50&radius=0.3';
-  fetch(url,{headers:{'Accept':'application/json'}}).then(function(res){
-    if(!res.ok)throw new Error('photon falhou');return res.json();
-  }).then(function(data){
-    poiTapBusy=false;
-    var classes=['amenity','shop','tourism','office','craft','healthcare','leisure'];
-    var candidatos=(data.features||[]).map(function(f){
+}
+function cartaoNaoAchou(){
+  var card=$('store-card');card.innerHTML='';
+  var close=el('button','sc-close','✕');close.type='button';
+  close.addEventListener('click',function(){card.classList.remove('show')});
+  card.appendChild(el('div','sc-tag','NÃO ACHEI NESSE PONTO'));
+  card.appendChild(el('h3',null,'Nenhuma loja bem aqui'));
+  card.appendChild(el('p',null,'Toque bem em cima do nome/ícone da loja, aproxime o mapa, ou busque pelo nome abaixo. Lojas só no Google podem não estar neste mapa (OpenStreetMap).'));
+  card.appendChild(close);card.classList.add('show');
+  setStatus('Não achei um negócio bem nesse ponto. Toque no nome/ícone da loja ou busque pelo nome.');
+}
+function selecionarPoiTocada(ponto){
+  var classes=['amenity','shop','tourism','office','craft','healthcare','leisure'];
+  var photon=fetch('https://photon.komoot.io/reverse?lat='+ponto.lat+'&lon='+ponto.lng+'&limit=50&radius=0.5',{headers:{'Accept':'application/json'}})
+    .then(function(res){if(!res.ok)throw new Error('photon');return res.json()})
+    .then(function(data){return (data.features||[]).map(function(f){
       var pr=f.properties||{},c=(f.geometry||{}).coordinates||[];
       return {name:pr.name||'',class:pr.osm_key||'',type:pr.osm_value||'',lat:c[1],lng:c[0],
-        address:{road:pr.street||'',house_number:pr.housenumber||'',suburb:pr.district||'',city:pr.city||''}};
-    }).filter(function(r){return r.name&&classes.indexOf(r.class)>-1&&isFinite(r.lat)&&isFinite(r.lng)});
-    candidatos.sort(function(x,y){return distanciaM(ponto,x)-distanciaM(ponto,y)});
-    var mpp=111320*Math.cos(ponto.lat*Math.PI/180)/ponto.escala;
-    var limite=Math.min(180,Math.max(70,110*mpp));
-    var r=candidatos[0];
-    if(!r||distanciaM(ponto,r)>limite){
-      setStatus('Não achei um negócio bem nesse ponto. Toque no nome/ícone do negócio, busque pelo nome ou marque o ponto no mapa.');
-      return;
-    }
-    mapResults=[r];selectedIdx=0;$('map-results').innerHTML='';
-    var zoomAtual=Math.max(13,Math.min(18,Math.log2(ponto.escala*360/512)));
-    setMapPlaces([{label:r.name,lat:r.lat,lng:r.lng}],{lat:r.lat,lng:r.lng},zoomAtual);
-    var f=preencher(r,true);
-    setStatus('Selecionado: '+r.name+(f.end?' · '+f.end:'')+(f.cid?' · '+f.cid:'')+'. Confira os campos acima, marque o que o negócio já tem e toque em “Ver meu diagnóstico”.');
-    toast('Negócio selecionado no mapa ✓');
-  }).catch(function(){
+        address:{road:pr.street||'',house_number:pr.housenumber||'',suburb:pr.district||pr.locality||'',city:pr.city||''}};
+    })}).catch(function(){return []});
+  var q='[out:json][timeout:12];(nwr(around:160,'+ponto.lat+','+ponto.lng+')[name][~"^(amenity|shop|tourism|office|craft|healthcare|leisure)$"~"."];);out center tags 60;';
+  var overpass=fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(q)})
+    .then(function(res){if(!res.ok)throw new Error('overpass');return res.json()})
+    .then(function(data){return (data.elements||[]).map(function(e){
+      var t=e.tags||{},c=e.center||e;
+      var cls=classes.filter(function(k){return t[k]})[0]||'';
+      return {name:t.name||'',class:cls,type:t[cls]||'',lat:c.lat,lng:c.lon,
+        address:{road:t['addr:street']||'',house_number:t['addr:housenumber']||'',suburb:t['addr:suburb']||t['addr:neighbourhood']||'',city:t['addr:city']||''}};
+    })}).catch(function(){return []});
+  Promise.all([photon,overpass]).then(function(listas){
     poiTapBusy=false;
-    setStatus('Não consegui identificar o negócio tocado agora. Busque pelo nome/endereço ou marque o ponto no mapa.');
+    var vistos={},candidatos=[];
+    listas[0].concat(listas[1]).forEach(function(r){
+      if(!r.name||classes.indexOf(r.class)<0||!isFinite(r.lat)||!isFinite(r.lng))return;
+      var k=r.name.toLowerCase()+'|'+r.lat.toFixed(5)+'|'+r.lng.toFixed(5);
+      if(vistos[k])return;vistos[k]=1;candidatos.push(r);
+    });
+    candidatos.sort(function(x,y){return distanciaM(ponto,x)-distanciaM(ponto,y)});
+    var mpp=ponto.escala?111320*Math.cos(ponto.lat*Math.PI/180)/ponto.escala:2;
+    var limite=Math.min(260,Math.max(120,150*mpp));
+    var perto=candidatos.filter(function(r){return distanciaM(ponto,r)<=limite});
+    if(!perto.length){cartaoNaoAchou();return}
+    abrirLoja(perto[0],perto.slice(1,6));
   });
 }
+function pontoDoToque(clientX,clientY){
+  var p=tapParaLatLng(clientX,clientY);
+  if(p)return p;
+  if(!mapCenter)return null;
+  var rect=$('map-frame').getBoundingClientRect();
+  var dx=clientX-rect.left-rect.width/2,dy=clientY-rect.top-rect.height/2;
+  var world=512*Math.pow(2,mapZoom||13);
+  var cx=(mapCenter.lng+180)/360*world;
+  var sinLat=Math.sin(mapCenter.lat*Math.PI/180);
+  var cy=(0.5-Math.log((1+sinLat)/(1-sinLat))/(4*Math.PI))*world;
+  var x=cx+dx,y=cy+dy,n=Math.PI-2*Math.PI*y/world;
+  return {lat:180/Math.PI*Math.atan(0.5*(Math.exp(n)-Math.exp(-n))),lng:x/world*360-180,escala:world/360};
+}
 (function(){
-  var frame=$('map-frame'),inicio=null;
-  frame.addEventListener('pointerdown',function(e){inicio={x:e.clientX,y:e.clientY,t:Date.now()}});
+  var frame=$('map-frame'),inicio=null,ultimo=0;
+  function tratarToque(x,y,alvo){
+    if(marking)return;
+    if(alvo&&alvo.closest&&alvo.closest('.store-card,.pin,button,a,.maplibregl-ctrl,.mark-overlay'))return;
+    var agora=Date.now();if(agora-ultimo<700)return;ultimo=agora;
+    cartaoProcurando(x,y);
+    var ponto=pontoDoToque(x,y);
+    if(!ponto){cartaoNaoAchou();return}
+    selecionarPoiTocada(ponto);
+  }
+  frame.addEventListener('pointerdown',function(e){inicio={x:e.clientX,y:e.clientY,t:Date.now()}},true);
   frame.addEventListener('pointerup',function(e){
-    if(!inicio||marking)return;
+    if(!inicio)return;
     var dx=e.clientX-inicio.x,dy=e.clientY-inicio.y,dt=Date.now()-inicio.t;inicio=null;
-    if(Math.hypot(dx,dy)>9||dt>600)return;
-    if(e.target.closest&&e.target.closest('.pin,button,a,.maplibregl-ctrl,.mark-overlay'))return;
-    var ponto=tapParaLatLng(e.clientX,e.clientY);
-    if(ponto)selecionarPoiTocada(ponto);
-  });
-  frame.addEventListener('pointercancel',function(){inicio=null});
+    if(Math.hypot(dx,dy)>14||dt>900)return;
+    tratarToque(e.clientX,e.clientY,e.target);
+  },true);
+  frame.addEventListener('click',function(e){tratarToque(e.clientX,e.clientY,e.target)},true);
 })();
 mountBizMap();
 
