@@ -96,6 +96,8 @@ h1 em{font-style:normal;color:var(--teal2)}
 .pin--on{background:var(--teal2);width:36px;height:36px;font-size:1rem}
 .pin.me{background:#1a73e8;border-radius:50%;transform:none}
 .pin.me>*{transform:none}
+.pin.calib{width:2px;height:2px;border:0;box-shadow:none;background:transparent;opacity:0;pointer-events:none}
+#biz-map .maplibregl-marker:has(.pin.calib){pointer-events:none;opacity:0}
 .map-actions{display:flex;flex-wrap:wrap;gap:8px}
 .map-actions .btn{flex:1 1 145px;padding:10px 12px}
 .map-actions .btn.alt{background:#fff;color:#12312f}
@@ -245,7 +247,7 @@ footer{padding:18px 0 34px;color:var(--muted);font-size:.86rem;text-align:center
 
           <div class="map-box">
             <p class="ask">Selecione no mapa, aqui mesmo</p>
-            <p class="hint">Busque pelo nome/endereço e toque no resultado ou no pin. Não achou? Use sua localização ou marque o ponto tocando no mapa.</p>
+            <p class="hint">Toque em qualquer negócio que aparece no mapa para selecionar. Ou busque pelo nome/endereço, use sua localização ou marque o ponto.</p>
             <div class="map-frame" id="map-frame">
               <div id="biz-map" aria-label="Mapa para selecionar o seu negócio"></div>
               <div class="map-fallback">
@@ -371,10 +373,11 @@ function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=c
 
 /* ---------- Mapa integrado (Meta) + busca de lugares + localização ---------- */
 var mapHandle=null,mapPlaces=[],mapResults=[],selectedIdx=null;
-var mapCenter={lat:-27.4278,lng:-48.4608},mapZoom=13,userLoc=null,marking=false,mapBroken=false;
+var mapCenter={lat:-27.4278,lng:-48.4608},mapZoom=13,userLoc=null,marking=false,mapBroken=false,calibAnchor=null,poiTapBusy=false;
 
 function setStatus(t){$('map-status').textContent=t}
 function pinHtml(place,index,selected){
+  if(place.calib)return '<div class="pin calib calib-'+place.calib+'"></div>';
   if(place.me)return '<div class="pin me'+(selected?' pin--on':'')+'"><span>◎</span></div>';
   return '<div class="pin'+(selected?' pin--on':'')+'"><span>'+(index+1)+'</span></div>';
 }
@@ -382,7 +385,11 @@ function mountBizMap(){
   if(mapHandle){try{mapHandle.destroy()}catch(e){} mapHandle=null}
   var box=$('biz-map');box.innerHTML='';
   if(typeof MapHelpers==='undefined'){showMapFallback();return}
-  var opts={places:mapPlaces,baseStyle:'light',marker:pinHtml,
+  calibAnchor=mapCenter||mapPlaces[0]||{lat:-27.4278,lng:-48.4608};
+  var placesComCalib=mapPlaces.concat([
+    {label:'',lat:calibAnchor.lat,lng:calibAnchor.lng,calib:'a'},
+    {label:'',lat:calibAnchor.lat,lng:calibAnchor.lng+0.002,calib:'b'}]);
+  var opts={places:placesComCalib,baseStyle:'light',marker:pinHtml,
     onSelectPlace:function(i){if(i!==null&&mapResults[i])selectResult(i,false)}};
   if(mapPlaces.length!==1||mapCenter){opts.center=mapCenter;opts.zoom=mapZoom}
   mapHandle=MapHelpers.mountMap(box,opts,showMapFallback);
@@ -408,7 +415,7 @@ var categoriaPorTipo={
   supermarket:'Mercado / loja',convenience:'Mercado / loja',clothes:'Mercado / loja',shop:'Mercado / loja',
   hairdresser:'Salão / barbearia',beauty:'Salão / barbearia',
   car_repair:'Oficina / serviços',car:'Oficina / serviços',
-  pet:'Pet shop',veterinary:'Pet shop'
+  pet:'Pet shop',veterinary:'Pet shop',optician:'Mercado / loja',jewelry:'Mercado / loja',shoes:'Mercado / loja',gift:'Mercado / loja',pharmacy:'Outro comércio local',bank:'Outro comércio local',dentist:'Outro comércio local',clinic:'Outro comércio local',doctors:'Outro comércio local'
 };
 function enderecoDe(addr){
   if(!addr)return '';
@@ -427,7 +434,7 @@ function preencher(r,sobrescrever){
   var end=enderecoDe(addr),cid=cidadeDe(addr);
   if(end&&(sobrescrever||!$('t-endereco').value.trim()))$('t-endereco').value=end;
   if(cid&&(sobrescrever||!$('t-cidade').value.trim()))$('t-cidade').value=cid;
-  var cat=categoriaPorTipo[r.type]||(r.class==='shop'?'Mercado / loja':null);
+  var cat=categoriaPorTipo[r.type]||(r.class==='shop'?'Mercado / loja':(ehNegocio?'Outro comércio local':null));
   if(cat)$('t-categoria').value=cat;
   return {end:end,cid:cid};
 }
@@ -561,6 +568,74 @@ $('mark-overlay').addEventListener('click',function(e){
   reverseGeocode(ponto,true);
   toast('Ponto marcado no mapa ✓');
 });
+
+/* Toque em qualquer negócio/POI visível no mapa (rótulo ou ícone) */
+function tapParaLatLng(clientX,clientY){
+  var a=document.querySelector('#biz-map .pin.calib-a'),b=document.querySelector('#biz-map .pin.calib-b');
+  if(!a||!b||!calibAnchor)return null;
+  var ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+  var ax=ra.left+ra.width/2,ay=ra.bottom,bx=rb.left+rb.width/2,by=rb.bottom;
+  var ex=bx-ax,ey=by-ay,dist=Math.hypot(ex,ey);
+  if(dist<4)return null;
+  var ux=ex/dist,uy=ey/dist,escala=dist/0.002; /* px por grau de longitude */
+  var vx=clientX-ax,vy=clientY-ay;
+  var dlng=(vx*ux+vy*uy)/escala;
+  var dmerc=(vx*uy-vy*ux)/escala*Math.PI/180;
+  var latRad=calibAnchor.lat*Math.PI/180;
+  var merc=Math.log(Math.tan(Math.PI/4+latRad/2))+dmerc;
+  var lat=(2*Math.atan(Math.exp(merc))-Math.PI/2)*180/Math.PI;
+  return {lat:lat,lng:calibAnchor.lng+dlng,escala:escala};
+}
+function distanciaM(p,q){
+  var dLat=(p.lat-q.lat)*111320,dLng=(p.lng-q.lng)*111320*Math.cos(p.lat*Math.PI/180);
+  return Math.hypot(dLat,dLng);
+}
+function selecionarPoiTocada(ponto){
+  if(poiTapBusy)return;poiTapBusy=true;
+  setStatus('Procurando o negócio tocado no mapa…');
+  var url='https://photon.komoot.io/reverse?lat='+ponto.lat+'&lon='+ponto.lng+'&limit=50&radius=0.3';
+  fetch(url,{headers:{'Accept':'application/json'}}).then(function(res){
+    if(!res.ok)throw new Error('photon falhou');return res.json();
+  }).then(function(data){
+    poiTapBusy=false;
+    var classes=['amenity','shop','tourism','office','craft','healthcare','leisure'];
+    var candidatos=(data.features||[]).map(function(f){
+      var pr=f.properties||{},c=(f.geometry||{}).coordinates||[];
+      return {name:pr.name||'',class:pr.osm_key||'',type:pr.osm_value||'',lat:c[1],lng:c[0],
+        address:{road:pr.street||'',house_number:pr.housenumber||'',suburb:pr.district||'',city:pr.city||''}};
+    }).filter(function(r){return r.name&&classes.indexOf(r.class)>-1&&isFinite(r.lat)&&isFinite(r.lng)});
+    candidatos.sort(function(x,y){return distanciaM(ponto,x)-distanciaM(ponto,y)});
+    var mpp=111320*Math.cos(ponto.lat*Math.PI/180)/ponto.escala;
+    var limite=Math.min(180,Math.max(70,110*mpp));
+    var r=candidatos[0];
+    if(!r||distanciaM(ponto,r)>limite){
+      setStatus('Não achei um negócio bem nesse ponto. Toque no nome/ícone do negócio, busque pelo nome ou marque o ponto no mapa.');
+      return;
+    }
+    mapResults=[r];selectedIdx=0;$('map-results').innerHTML='';
+    var zoomAtual=Math.max(13,Math.min(18,Math.log2(ponto.escala*360/512)));
+    setMapPlaces([{label:r.name,lat:r.lat,lng:r.lng}],{lat:r.lat,lng:r.lng},zoomAtual);
+    var f=preencher(r,true);
+    setStatus('Selecionado: '+r.name+(f.end?' · '+f.end:'')+(f.cid?' · '+f.cid:'')+'. Confira os campos acima, marque o que o negócio já tem e toque em “Ver meu diagnóstico”.');
+    toast('Negócio selecionado no mapa ✓');
+  }).catch(function(){
+    poiTapBusy=false;
+    setStatus('Não consegui identificar o negócio tocado agora. Busque pelo nome/endereço ou marque o ponto no mapa.');
+  });
+}
+(function(){
+  var frame=$('map-frame'),inicio=null;
+  frame.addEventListener('pointerdown',function(e){inicio={x:e.clientX,y:e.clientY,t:Date.now()}});
+  frame.addEventListener('pointerup',function(e){
+    if(!inicio||marking)return;
+    var dx=e.clientX-inicio.x,dy=e.clientY-inicio.y,dt=Date.now()-inicio.t;inicio=null;
+    if(Math.hypot(dx,dy)>9||dt>600)return;
+    if(e.target.closest&&e.target.closest('.pin,button,a,.maplibregl-ctrl,.mark-overlay'))return;
+    var ponto=tapParaLatLng(e.clientX,e.clientY);
+    if(ponto)selecionarPoiTocada(ponto);
+  });
+  frame.addEventListener('pointercancel',function(){inicio=null});
+})();
 mountBizMap();
 
 /* ---------- Diagnóstico grátis (nota das respostas, avaliação manual) ---------- */
