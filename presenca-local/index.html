@@ -926,10 +926,10 @@ function overpassName(nome,centro){
  var flex=flexPattern(nome);
  var toks=normKey(nome).split(' ').filter(Boolean);
  var ultimo=toks.length?flexPattern(toks[toks.length-1]):flex;
- var q='[out:json][timeout:25];(nwr(around:15000,'+centro.lat+','+centro.lng+')[name~"'+flex+'",i];'
+ var q='[out:json][timeout:8];(nwr(around:15000,'+centro.lat+','+centro.lng+')[name~"'+flex+'",i];'
       +'nwr(around:7000,'+centro.lat+','+centro.lng+')[name~"'+ultimo+'",i];);out center tags 40;';
  var hosts=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
- function attempt(i){return fetchT(hosts[i],{method:'POST',body:'data='+encodeURIComponent(q)},7000)
+ function attempt(i){return fetchT(hosts[i],{method:'POST',body:'data='+encodeURIComponent(q)},3500)
   .then(function(r){if(!r.ok)throw new Error('op');return r.json()})
   .catch(function(e){if(i+1<hosts.length)return attempt(i+1);throw e})}
  return attempt(0).then(function(d){return (d.elements||[]).map(function(e){
@@ -942,7 +942,7 @@ function overpassName(nome,centro){
 }
 function photonName(q,centro){
  var url='https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&limit=10&lat='+centro.lat+'&lon='+centro.lng;
- return fetchT(url,{},6000).then(function(r){if(!r.ok)throw new Error('photon');return r.json()}).then(function(d){
+ return fetchT(url,{},2500).then(function(r){if(!r.ok)throw new Error('photon '+r.status);return r.json()}).then(function(d){
   return (d.features||[]).map(function(f){
    var pr=f.properties||{},c=(f.geometry||{}).coordinates||[];
    if(!pr.name||!isFinite(c[1]))return null;
@@ -956,7 +956,7 @@ function photonName(q,centro){
 }
 function nominatimName(q,centro){
  var url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=10&addressdetails=1&extratags=1&q='+encodeURIComponent(q);
- return fetchT(url,{},6000).then(function(r){if(!r.ok)throw new Error('nominatim');return r.json()}).then(function(d){
+ return fetchT(url,{},3000).then(function(r){if(!r.ok)throw new Error('nominatim '+r.status);return r.json()}).then(function(d){
   return (d||[]).map(function(it){
    var ex=it.extratags||{},ad=it.address||{};
    var nome=it.name||(it.display_name||'').split(',')[0];
@@ -971,10 +971,24 @@ function nominatimName(q,centro){
   }).filter(function(b){return b&&isFinite(b.lat)});
  });
 }
+function nominatimLocal(local){
+ var q=/florian/i.test(normTxt(local))?local:(local+', Florianópolis');
+ return fetchT('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&q='+encodeURIComponent(q),{},2500)
+  .then(function(r){if(!r.ok)throw new Error('nominatim-local '+r.status);return r.json()}).then(function(d){
+   var best=null,bd=1e18;
+   (d||[]).forEach(function(it){
+    var p={lat:parseFloat(it.lat),lng:parseFloat(it.lon)};
+    if(!isFinite(p.lat))return;
+    var dd=distM({lat:-27.59,lng:-48.55},p);
+    if(dd<bd){bd=dd;best=p}
+   });
+   return best;
+  }).catch(function(e){console.warn('[PresencaLocal] localizar Nominatim falhou',e&&e.message);return null});
+}
 function photonLocal(local){
  var q=/florian/i.test(normTxt(local))?local:(local+', Florianópolis');
- return fetchT('https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&limit=5&lat=-27.59&lon=-48.55',{},5000)
-  .then(function(r){return r.json()}).then(function(d){
+ return fetchT('https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&limit=5&lat=-27.59&lon=-48.55',{},2500)
+  .then(function(r){if(!r.ok)throw new Error('photon-local '+r.status);return r.json()}).then(function(d){
    var best=null,bd=1e18;
    (d.features||[]).forEach(function(f){
     var c=f.geometry.coordinates,p={lat:c[1],lng:c[0]};
@@ -982,7 +996,7 @@ function photonLocal(local){
     if(dd<bd){bd=dd;best=p}
    });
    return best;
-  }).catch(function(){return null});
+  }).catch(function(e){console.warn('[PresencaLocal] localizar Photon falhou',e&&e.message);return null});
 }
 function scoreMeu(b,nome,centro){
  b.dist=distM(centro,b);
@@ -1050,63 +1064,91 @@ var meuSeq=0,meuCancelFn=null;
 function buscarMeu(){
  var nome=$('meu-nome').value.trim(),local=$('meu-local').value.trim()||'Florianópolis';
  if(!nome){toast('Coloque o nome do negócio');$('meu-nome').focus();return}
- var seq=++meuSeq,finished=false;
+ var seq=++meuSeq,concluido=false;
  var btn=$('meu-buscar'),cancelBtn=$('meu-cancelar');
- btn.disabled=true;btn.textContent='Buscando… (máx. 8s)';
+ btn.disabled=true;btn.textContent='Buscando…'; /* busca-v2 concluir-unico */
  cancelBtn.style.display='block';
  $('meu-cands').innerHTML='';$('meu-result').innerHTML='';meuBiz=null;
  meuStatus('Procurando “'+nome+'” em '+local+' (mapa público, várias grafias)…');
- function finish(){finished=true;btn.disabled=false;btn.textContent='Buscar meu negócio';cancelBtn.style.display='none';meuCancelFn=null}
- function fallback(centro,msg){
-  if(finished||seq!==meuSeq)return;finish();abortMeu();
-  meuStatus(msg);
-  manualMeu(nome,local,centro||scanCenter);
- }
- meuCancelFn=function(){fallback(scanCenter,'Busca cancelada. Confirme manualmente e rode o teste.')};
- // Deadline duro: 8s no total, nunca "Buscando…" infinito
- var deadline=setTimeout(function(){
-  fallback(scanCenter,'Mapa demorou demais — sem travar: confirme manualmente e rode o teste.');
- },8000);
- photonLocal(local).then(function(centro){
-  if(finished||seq!==meuSeq)return;
-  centro=centro||{lat:-27.4375,lng:-48.3950};
-  scanCenter=centro;scanLabel=local;mountBizMap();
-  var vars=nomeVariantes(nome,local);
-  var jobs=[];
-  vars.slice(0,5).forEach(function(v){jobs.push(photonName(v,centro))});
-  [nome+' '+local,vars[1]+' '+local,vars[vars.length-1]].forEach(function(v){jobs.push(nominatimName(v,centro))});
-  jobs.push(overpassName(nome,centro));
-  var partes=[];
-  var settled=jobs.map(function(j){return j.then(function(x){partes.push(x||[])},function(){partes.push([])})});
-  // Espera todas OU 7s (o que vier primeiro) e usa o que já chegou
-  var espera=new Promise(function(res){setTimeout(res,7000)});
-  return Promise.race([Promise.all(settled),espera]).then(function(){
-   if(finished||seq!==meuSeq)return;
-   clearTimeout(deadline);finish();abortMeu();
-   var list=[];
-   partes.forEach(function(p){list=list.concat(p)});
-   list=dedupeMeu(list);
-   list.forEach(function(b){b.score=scoreMeu(b,nome,centro)});
-   list=list.filter(function(b){return b.score>=40})
-     .sort(function(a,b){return b.score-a.score||a.dist-b.dist});
-   if(!list.length){
-    meuStatus('Não achamos “'+nome+'” no mapa público — pode existir só no Google. Nada inventado: confirme abaixo e rode o teste.');
-    manualMeu(nome,local,centro);return;
-   }
-   meuStatus(list.length===1?'Achamos 1 resultado. Confirme abaixo.':'Achamos '+list.length+' parecidos. Toque no seu:');
-   list.slice(0,6).forEach(function(b){
-    var c=el('button','meu-cand');c.type='button';
-    c.appendChild(el('b',null,'📍 '+b.name));
-    c.appendChild(el('small',null,(b.category||'')+(b.address?' · '+b.address:'')+' · '+fmtDist(b.dist)));
-    c.addEventListener('click',function(){mostrarMeu(b,false)});
-    $('meu-cands').appendChild(c);
-   });
-   candManual(nome,local,'Nenhum desses é o meu — confirmar manual',centro);
+ // Centro provisório imediato: nada espera a localização para começar
+ var centro=/ingleses/i.test(normTxt(local))?{lat:-27.4375,lng:-48.3950}:{lat:-27.59,lng:-48.55};
+ scanCenter=centro;scanLabel=local;mountBizMap();
+ var partes=[],erros=[],primariasPendentes=0,timer=null;
+ // ÚNICA saída da busca (idempotente): libera botão, aborta pendentes,
+ // mostra parciais já chegados ou cai no manual. Nunca descarta parcial.
+ function concluir(motivo){
+  if(concluido||seq!==meuSeq)return;
+  concluido=true;
+  if(timer)clearTimeout(timer);
+  abortMeu();
+  btn.disabled=false;btn.textContent='Buscar meu negócio';
+  cancelBtn.style.display='none';meuCancelFn=null;
+  var list=[];
+  partes.forEach(function(p){list=list.concat(p)});
+  list=dedupeMeu(list);
+  list.forEach(function(b){b.score=scoreMeu(b,nome,centro)});
+  list=list.filter(function(b){return b.score>=40})
+    .sort(function(a,b){return b.score-a.score||a.dist-b.dist});
+  var notaErro=erros.length?' ('+erros.length+' fonte(s) do mapa falharam: '+erros.join(', ')+')':'';
+  console.info('[PresencaLocal] busca concluída:',motivo,'| candidatos:',list.length,'| erros:',erros.join(',')||'nenhum');
+  if(!list.length){
+   meuStatus('Não achamos “'+nome+'” no mapa público — pode existir só no Google. Nada inventado: confirme abaixo e rode o teste.'+notaErro);
+   manualMeu(nome,local,centro);return;
+  }
+  meuStatus((list.length===1?'Achamos 1 resultado. Confirme abaixo.':'Achamos '+list.length+' parecidos. Toque no seu:')+notaErro);
+  list.slice(0,6).forEach(function(b){
+   var c=el('button','meu-cand');c.type='button';
+   c.appendChild(el('b',null,'📍 '+b.name));
+   c.appendChild(el('small',null,(b.category||'')+(b.address?' · '+b.address:'')+' · '+fmtDist(b.dist)));
+   c.addEventListener('click',function(){mostrarMeu(b,false)});
+   $('meu-cands').appendChild(c);
   });
- }).catch(function(){
-  clearTimeout(deadline);
-  fallback(scanCenter,'Busca no mapa falhou agora. Confirme manualmente e rode o teste.');
- });
+  candManual(nome,local,'Nenhum desses é o meu — confirmar manual',centro);
+ }
+ meuCancelFn=function(){concluir('cancelado pelo cliente')};
+ // Teto duro curto: 3,5s e conclui com o que já chegou (parcial ou manual)
+ timer=setTimeout(function(){concluir('teto de 3,5s')},3500);
+ function acompanhar(promessa,fonte,primaria){
+  if(primaria)primariasPendentes++;
+  promessa.then(function(x){
+   if(concluido||seq!==meuSeq)return;
+   partes.push(x||[]);
+   // Achou exato: conclui já, sem esperar o resto
+   var exato=(x||[]).some(function(b){return scoreMeu(b,nome,centro)>=90});
+   if(exato){concluir('resultado exato de '+fonte);return}
+  },function(e){
+   if(concluido||seq!==meuSeq)return;
+   var msg=fonte+((e&&e.name==='AbortError')?' (tempo esgotado)':'');
+   erros.push(msg);
+   console.warn('[PresencaLocal] fonte falhou:',msg,e&&e.message);
+  }).then(function(){
+   if(!primaria||concluido||seq!==meuSeq)return;
+   primariasPendentes--;
+   // Nominatim+Photon responderam: não espera Overpass (CORS/lento)
+   if(primariasPendentes<=0)concluir('fontes principais responderam');
+  });
+ }
+ // Localizar em paralelo, sem bloquear: Nominatim primeiro, Photon reserva.
+ // Quem responder primeiro refina o centro (usado na pontuação ao concluir).
+ var centroRefinado=false;
+ function refinarCentro(p,fonte){
+  if(!p||centroRefinado||concluido||seq!==meuSeq)return;
+  centroRefinado=true;centro=p;scanCenter=p;mountBizMap();
+  console.info('[PresencaLocal] centro refinado via',fonte);
+ }
+ acompanharLocal(nominatimLocal(local),'Nominatim');
+ acompanharLocal(photonLocal(local),'Photon');
+ function acompanharLocal(promessa,fonte){
+  promessa.then(function(p){refinarCentro(p,fonte)},function(){});
+ }
+ // Buscas por nome disparam já, com o centro provisório
+ var vars=nomeVariantes(nome,local);
+ acompanhar(nominatimName(nome+' '+local,centro),'Nominatim',true);
+ if(vars[1]&&vars[1]!==nome)acompanhar(nominatimName(vars[1]+' '+local,centro),'Nominatim',true);
+ acompanhar(photonName(nome+' '+local,centro),'Photon',true);
+ if(vars[2]&&vars[2]!==nome)acompanhar(photonName(vars[2],centro),'Photon',true);
+ // Overpass é bônus: entra se chegar a tempo, nunca segura a conclusão
+ acompanhar(overpassName(nome,centro),'Overpass',false);
 }
 $('meu-cancelar').addEventListener('click',function(){if(meuCancelFn)meuCancelFn()});
 $('meu-buscar').addEventListener('click',buscarMeu);
