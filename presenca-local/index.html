@@ -885,55 +885,155 @@ setTimeout(function(){if(mapBroken)return;var c=document.querySelector('#biz-map
 var meuBiz=null;
 function meuStatus(t){$('meu-status').textContent=t}
 function normTxt(t){return (t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function normKey(t){return normTxt(t).replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ')}
+function compactKey(t){return normKey(t).replace(/ /g,'')}
+function nomeVariantes(nome,local){
+ var toks=normKey(nome).split(' ').filter(Boolean);
+ var semPont=nome.replace(/[.,;:'"()\-_\/]+/g,' ').replace(/\s+/g,' ').trim();
+ var juntas=[],buf='';
+ toks.forEach(function(t){if(t.length===1){buf+=t}else{if(buf){juntas.push(buf);buf=''}juntas.push(t)}});
+ if(buf)juntas.push(buf);
+ var ultimo=toks.length?toks[toks.length-1]:'';
+ var lista=[nome,semPont,toks.join(' '),juntas.join(' '),
+   semPont+' '+local,nome+' '+local,
+   ultimo+' '+local,ultimo+' '+local+' Florianópolis'];
+ var seen={},out=[];
+ lista.forEach(function(v){var k=normKey(v);if(k&&!seen[k]){seen[k]=1;out.push(v.trim())}});
+ return out;
+}
+function accentClass(ch){
+ var m={a:'[aáàâã]',e:'[eéèê]',i:'[iíìî]',o:'[oóòôõ]',u:'[uúùû]',c:'[cç]',n:'[nñ]'};
+ return m[ch]||ch.replace(/[.*+?^${}()|[\]\\"]/g,'\\$&');
+}
+function flexPattern(nome){
+ return normKey(nome).split(' ').filter(Boolean).map(function(tok){
+  return tok.split('').map(accentClass).join('');
+ }).join('[^a-z0-9]*');
+}
+var CAT_OSM={restaurant:'Restaurante',fast_food:'Lanchonete',cafe:'Café',bakery:'Padaria',bar:'Bar',pub:'Bar',jewelry:'Joalheria',jewellery:'Joalheria',clothes:'Loja de roupas',optician:'Ótica',hairdresser:'Salão / barbearia',beauty:'Beleza',car_repair:'Oficina',pet:'Pet shop',supermarket:'Mercado',convenience:'Mercado',pharmacy:'Farmácia',hotel:'Hotel / pousada'};
+function catOsm(t){return CAT_OSM[t.amenity]||CAT_OSM[t.shop]||CAT_OSM[t.tourism]||CAT_OSM[t.leisure]||'Negócio local'}
 function overpassName(nome,centro){
- var esc=nome.replace(/[.*+?^${}()|[\]\\"]/g,'\\$&');
- var q='[out:json][timeout:25];nwr(around:12000,'+centro.lat+','+centro.lng+')[name~"'+esc+'",i];out center tags 20;';
+ var flex=flexPattern(nome);
+ var toks=normKey(nome).split(' ').filter(Boolean);
+ var ultimo=toks.length?flexPattern(toks[toks.length-1]):flex;
+ var q='[out:json][timeout:25];(nwr(around:15000,'+centro.lat+','+centro.lng+')[name~"'+flex+'",i];'
+      +'nwr(around:7000,'+centro.lat+','+centro.lng+')[name~"'+ultimo+'",i];);out center tags 40;';
  var hosts=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
  function attempt(i){return fetch(hosts[i],{method:'POST',body:'data='+encodeURIComponent(q)})
   .then(function(r){if(!r.ok)throw new Error('op');return r.json()})
   .catch(function(e){if(i+1<hosts.length)return attempt(i+1);throw e})}
  return attempt(0).then(function(d){return (d.elements||[]).map(function(e){
   var c=e.center||e,t=e.tags||{};
-  var b=normalizeBiz({tags:t,lat:c.lat,lng:c.lon,osmId:e.type+'/'+e.id});
-  b.category=t.amenity?({restaurant:'Restaurante',fast_food:'Lanchonete',cafe:'Café',bakery:'Padaria',bar:'Bar',pub:'Bar'}[t.amenity]||t.amenity):'Negócio local';
+  var b=normalizeBiz({tags:t,lat:c.lat,lng:c.lon,osmId:(e.type||'').charAt(0)+'/'+e.id});
+  b.category=catOsm(t);
   b.instagram=t['contact:instagram']||'';
   return b;
  }).filter(function(b){return b.name&&isFinite(b.lat)})});
 }
+function photonName(q,centro){
+ var url='https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&limit=10&lat='+centro.lat+'&lon='+centro.lng;
+ return fetch(url).then(function(r){if(!r.ok)throw new Error('photon');return r.json()}).then(function(d){
+  return (d.features||[]).map(function(f){
+   var pr=f.properties||{},c=(f.geometry||{}).coordinates||[];
+   if(!pr.name||!isFinite(c[1]))return null;
+   var t={};t[pr.osm_key||'amenity']=pr.osm_value||'';
+   return {name:pr.name,lat:c[1],lng:c[0],
+    osmId:pr.osm_id?((pr.osm_type||'').charAt(0).toLowerCase()+'/'+pr.osm_id):'',
+    category:catOsm(t),cuisine:'',phone:'',whatsapp:'',site:'',hours:'',instagram:'',
+    address:[[pr.street,pr.housenumber].filter(Boolean).join(', '),pr.district||pr.locality||'',pr.city||''].filter(Boolean).join(' — ')};
+  }).filter(Boolean);
+ });
+}
+function nominatimName(q,centro){
+ var url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=10&addressdetails=1&extratags=1&q='+encodeURIComponent(q);
+ return fetch(url).then(function(r){if(!r.ok)throw new Error('nominatim');return r.json()}).then(function(d){
+  return (d||[]).map(function(it){
+   var ex=it.extratags||{},ad=it.address||{};
+   var nome=it.name||(it.display_name||'').split(',')[0];
+   if(!nome)return null;
+   var t={};t[it.class||'amenity']=it.type||'';
+   return {name:nome,lat:parseFloat(it.lat),lng:parseFloat(it.lon),
+    osmId:it.osm_id?((it.osm_type||'').charAt(0)+'/'+it.osm_id):'',
+    category:catOsm(t),cuisine:'',
+    phone:ex.phone||ex['contact:phone']||'',whatsapp:ex['contact:whatsapp']||'',
+    site:ex.website||ex['contact:website']||'',hours:ex.opening_hours||'',instagram:ex['contact:instagram']||'',
+    address:[[ad.road,ad.house_number].filter(Boolean).join(', '),ad.suburb||ad.neighbourhood||'',ad.city||ad.town||''].filter(Boolean).join(' — ')};
+  }).filter(function(b){return b&&isFinite(b.lat)});
+ });
+}
 function photonLocal(local){
- return fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(local)+'&limit=1&lat=-27.59&lon=-48.55')
+ var q=/florian/i.test(normTxt(local))?local:(local+', Florianópolis');
+ return fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&limit=5&lat=-27.59&lon=-48.55')
   .then(function(r){return r.json()}).then(function(d){
-   var f=(d.features||[])[0];if(!f)return null;
-   var c=f.geometry.coordinates;return {lat:c[1],lng:c[0]};
+   var best=null,bd=1e18;
+   (d.features||[]).forEach(function(f){
+    var c=f.geometry.coordinates,p={lat:c[1],lng:c[0]};
+    var dd=distM({lat:-27.59,lng:-48.55},p);
+    if(dd<bd){bd=dd;best=p}
+   });
+   return best;
   }).catch(function(){return null});
+}
+function scoreMeu(b,nome,centro){
+ b.dist=distM(centro,b);
+ if(b.dist>20000)return -1;
+ var alvo=normKey(nome),bn=normKey(b.name),toks=alvo.split(' ').filter(Boolean);
+ var s=0;
+ if(bn===alvo)s=100;
+ else if(compactKey(b.name)===compactKey(nome))s=96;
+ else if(toks.every(function(t){return bn.split(' ').indexOf(t)>=0}))s=84;
+ else if(bn.indexOf(toks[toks.length-1])>=0&&(compactKey(b.name).indexOf(toks.slice(0,-1).join(''))===0||toks.slice(0,-1).every(function(t){return t.length>1&&bn.split(' ').indexOf(t)>=0})))s=72;
+ else if(bn.indexOf(toks[toks.length-1])>=0)s=45;
+ if(!s)return -1;
+ return s-Math.min(20,b.dist/1000);
+}
+function riqueza(b){return [b.address,b.phone,b.site,b.hours,b.whatsapp].filter(Boolean).length}
+function dedupeMeu(list){
+ var seen={},out=[];
+ list.forEach(function(b){
+  var k=b.osmId||(normKey(b.name)+'|'+b.lat.toFixed(3)+'|'+b.lng.toFixed(3));
+  var k2=normKey(b.name)+'|'+b.lat.toFixed(3)+'|'+b.lng.toFixed(3);
+  var ex=seen[k]||seen[k2];
+  if(ex){
+   ['address','phone','site','hours','whatsapp','cuisine','instagram','osmId'].forEach(function(f){if(!ex[f]&&b[f])ex[f]=b[f]});
+   ex.poucas=riqueza(ex)<2;return;
+  }
+  b.poucas=riqueza(b)<2;
+  seen[k]=b;seen[k2]=b;out.push(b);
+ });
+ return out;
 }
 function mostrarMeu(b,manual){
  meuBiz=b;
- if(b.lat){scanCenter={lat:b.lat,lng:b.lng};scanLabel=b.name;scanResults=[b];visibleResults=[b];b.num=1;selectedKey=bizKey(b);mountBizMap()}
+ if(manual){
+  scanCenter=b.centro||scanCenter;scanLabel=b.regiao||b.name;
+  scanResults=[];visibleResults=[];selectedKey=null;mountBizMap();
+ }else if(b.lat){scanCenter={lat:b.lat,lng:b.lng};scanLabel=b.name;scanResults=[b];visibleResults=[b];b.num=1;selectedKey=bizKey(b);mountBizMap()}
  var box=$('meu-result');box.innerHTML='';
  var card=el('div','meu-card');
- card.appendChild(el('p','hint',manual?'Confirmado por você (não achamos no mapa público):':'Achamos esse — é o seu negócio?'));
+ card.appendChild(el('p','hint',manual?'Não achamos no mapa público — pode existir só no Google. Confira nome e região (sem inventar endereço/telefone):':'Achamos esse — é o seu negócio?'));
  card.appendChild(el('h3',null,b.name));
  card.appendChild(el('p','biz-meta',(b.category||'')+(b.cuisine?' · '+b.cuisine:'')));
  if(b.address)card.appendChild(el('p','biz-meta','📍 '+b.address));
+ if(manual&&b.regiao)card.appendChild(el('p','biz-meta','📍 Região informada: '+b.regiao+' (mapa mostra a região, não o ponto exato)'));
  if(b.phone)card.appendChild(el('p','biz-meta','📞 '+b.phone));
  if(b.hours)card.appendChild(el('p','biz-meta','🕒 '+b.hours));
  if(b.site)card.appendChild(el('p','biz-meta','🌐 '+b.site.replace(/^https?:\/\//,'')));
  var bd=el('div','badges');badgesFor(b).forEach(function(x){bd.appendChild(el('span','badge-op '+x[1],x[0]))});card.appendChild(bd);
- var btn=el('button','scan-btn','▶ Rodar teste grátis');btn.type='button';btn.style.marginTop='14px';
+ var btn=el('button','scan-btn',manual?'✓ Confirmar manual e rodar teste':'▶ Rodar teste grátis');btn.type='button';btn.style.marginTop='14px';
  btn.addEventListener('click',rodarTesteMeu);card.appendChild(btn);
  box.appendChild(card);
- meuStatus(manual?'Confirmado manualmente. Agora rode o teste.':'Confira o pin no mapa e rode o teste.');
+ meuStatus(manual?'É esse mesmo? Confirme e rode o teste — o diagnóstico completo confere o perfil real no Google.':'Confira o pin no mapa e rode o teste.');
  card.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-function manualMeu(nome,local){
- mostrarMeu({name:nome,address:local,category:'Negócio local',phone:'',site:'',hours:'',cuisine:'',whatsapp:'',poucas:true,manual:true},true);
+function manualMeu(nome,local,centro){
+ mostrarMeu({name:nome,address:'',regiao:local,centro:centro||scanCenter,category:'Negócio local',phone:'',site:'',hours:'',cuisine:'',whatsapp:'',poucas:true,manual:true},true);
 }
-function candManual(nome,local,texto){
+function candManual(nome,local,texto,centro){
  var c=el('button','meu-cand');c.type='button';
  c.appendChild(el('b',null,texto));
  c.appendChild(el('small',null,nome+' · '+local));
- c.addEventListener('click',function(){manualMeu(nome,local)});
+ c.addEventListener('click',function(){manualMeu(nome,local,centro)});
  $('meu-cands').appendChild(c);
 }
 function buscarMeu(){
@@ -941,35 +1041,42 @@ function buscarMeu(){
  if(!nome){toast('Coloque o nome do negócio');$('meu-nome').focus();return}
  var btn=$('meu-buscar');btn.disabled=true;btn.textContent='Buscando…';
  $('meu-cands').innerHTML='';$('meu-result').innerHTML='';meuBiz=null;
- meuStatus('Procurando “'+nome+'” em '+local+'…');
+ meuStatus('Procurando “'+nome+'” em '+local+' (mapa público, várias grafias)…');
  photonLocal(local).then(function(centro){
-  centro=centro||scanCenter;
+  centro=centro||{lat:-27.4375,lng:-48.3950};
   scanCenter=centro;scanLabel=local;mountBizMap();
-  return overpassName(nome,centro);
- }).then(function(list){
-  btn.disabled=false;btn.textContent='Buscar meu negócio';
-  var alvo=normTxt(nome);
-  list.sort(function(a,b){
-   var ea=normTxt(a.name)===alvo?0:1,eb=normTxt(b.name)===alvo?0:1;
-   return ea-eb||a.dist-b.dist;
+  var vars=nomeVariantes(nome,local);
+  var jobs=[];
+  vars.slice(0,5).forEach(function(v){jobs.push(photonName(v,centro))});
+  [nome+' '+local,vars[1]+' '+local,vars[vars.length-1]].forEach(function(v){jobs.push(nominatimName(v,centro))});
+  jobs.push(overpassName(nome,centro));
+  var settled=jobs.map(function(j){return j.then(function(x){return x||[]},function(){return[]})});
+  return Promise.all(settled).then(function(partes){
+   var list=[];
+   partes.forEach(function(p){list=list.concat(p)});
+   list=dedupeMeu(list);
+   list.forEach(function(b){b.score=scoreMeu(b,nome,centro)});
+   list=list.filter(function(b){return b.score>=40})
+     .sort(function(a,b){return b.score-a.score||a.dist-b.dist});
+   btn.disabled=false;btn.textContent='Buscar meu negócio';
+   if(!list.length){
+    meuStatus('Não achamos “'+nome+'” no mapa público — pode existir só no Google. Nada inventado: confirme abaixo e rode o teste.');
+    manualMeu(nome,local,centro);return;
+   }
+   meuStatus(list.length===1?'Achamos 1 resultado. Confirme abaixo.':'Achamos '+list.length+' parecidos. Toque no seu:');
+   list.slice(0,6).forEach(function(b){
+    var c=el('button','meu-cand');c.type='button';
+    c.appendChild(el('b',null,'📍 '+b.name));
+    c.appendChild(el('small',null,(b.category||'')+(b.address?' · '+b.address:'')+' · '+fmtDist(b.dist)));
+    c.addEventListener('click',function(){mostrarMeu(b,false)});
+    $('meu-cands').appendChild(c);
+   });
+   candManual(nome,local,'Nenhum desses é o meu — confirmar manual',centro);
   });
-  if(!list.length){
-   meuStatus('Não achamos no mapa público — pode existir só no Google. Confirme manualmente, sem inventar dado.');
-   candManual(nome,local,'É o meu negócio, confirmar manual');return;
-  }
-  meuStatus(list.length===1?'Achamos 1 resultado. Confirme abaixo.':'Achamos '+list.length+' parecidos. Toque no seu:');
-  list.slice(0,6).forEach(function(b){
-   var c=el('button','meu-cand');c.type='button';
-   c.appendChild(el('b',null,'📍 '+b.name));
-   c.appendChild(el('small',null,(b.category||'')+(b.address?' · '+b.address:'')+' · '+fmtDist(b.dist)));
-   c.addEventListener('click',function(){mostrarMeu(b,false)});
-   $('meu-cands').appendChild(c);
-  });
-  candManual(nome,local,'Nenhum desses é o meu — confirmar manual');
  }).catch(function(){
   btn.disabled=false;btn.textContent='Buscar meu negócio';
-  meuStatus('Busca falhou agora. Confirme manualmente ou tente de novo.');
-  candManual(nome,local,'Confirmar manualmente');
+  meuStatus('Busca no mapa falhou agora. Confirme manualmente e rode o teste.');
+  manualMeu(nome,local,scanCenter);
  });
 }
 $('meu-buscar').addEventListener('click',buscarMeu);
