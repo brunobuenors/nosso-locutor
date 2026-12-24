@@ -329,6 +329,7 @@ footer{padding:18px 0 34px;color:var(--muted);font-size:.86rem;text-align:center
           <label>Nome do seu negócio<input id="meu-nome" type="text" placeholder="Ex.: Fratta Forneria Napoletana" autocomplete="organization"></label>
           <label>Bairro / cidade<input id="meu-local" type="text" value="Ingleses, Florianópolis" placeholder="Ex.: Ingleses, Florianópolis"></label>
           <button class="scan-btn" type="button" id="meu-buscar" style="margin-top:14px">Buscar meu negócio</button>
+          <button class="scan-btn" type="button" id="meu-cancelar" style="margin-top:8px;display:none;background:#fff;color:#0b3d3a;border:2px solid #0b3d3a">Cancelar busca e confirmar manual</button>
           <p class="source-note" id="meu-status" aria-live="polite">Buscamos no mapa público OpenStreetMap (não é o Google). Se não aparecer, você confirma manualmente — sem inventar dado.</p>
           <div class="meu-cands" id="meu-cands"></div>
           <div id="meu-result"></div>
@@ -829,7 +830,7 @@ function normalizeBiz(raw){
 }
 function overpassScan(){
  var types=CAT[scanCat].types.join('|');
- var q='[out:json][timeout:25];(nwr(around:'+Math.round(scanRadius*1000)+','+scanCenter.lat+','+scanCenter.lng+')[name][amenity~"^('+types+')$"];);out center tags 200;';
+ var q='[out:json][timeout:8];(nwr(around:'+Math.round(scanRadius*1000)+','+scanCenter.lat+','+scanCenter.lng+')[name][amenity~"^('+types+')$"];);out center tags 200;';
  var hosts=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
  function attempt(i){
   return fetch(hosts[i],{method:'POST',body:'data='+encodeURIComponent(q)})
@@ -912,6 +913,15 @@ function flexPattern(nome){
 }
 var CAT_OSM={restaurant:'Restaurante',fast_food:'Lanchonete',cafe:'Café',bakery:'Padaria',bar:'Bar',pub:'Bar',jewelry:'Joalheria',jewellery:'Joalheria',clothes:'Loja de roupas',optician:'Ótica',hairdresser:'Salão / barbearia',beauty:'Beleza',car_repair:'Oficina',pet:'Pet shop',supermarket:'Mercado',convenience:'Mercado',pharmacy:'Farmácia',hotel:'Hotel / pousada'};
 function catOsm(t){return CAT_OSM[t.amenity]||CAT_OSM[t.shop]||CAT_OSM[t.tourism]||CAT_OSM[t.leisure]||'Negócio local'}
+var meuControllers=[];
+function fetchT(url,opts,ms){
+ opts=opts||{};ms=ms||7000;
+ var ctrl=('AbortController' in window)?new AbortController():null;
+ if(ctrl){opts.signal=ctrl.signal;meuControllers.push(ctrl)}
+ var timer=setTimeout(function(){if(ctrl)try{ctrl.abort()}catch(e){}},ms);
+ return fetch(url,opts).then(function(r){clearTimeout(timer);return r},function(e){clearTimeout(timer);throw e});
+}
+function abortMeu(){meuControllers.forEach(function(c){try{c.abort()}catch(e){}});meuControllers=[]}
 function overpassName(nome,centro){
  var flex=flexPattern(nome);
  var toks=normKey(nome).split(' ').filter(Boolean);
@@ -919,7 +929,7 @@ function overpassName(nome,centro){
  var q='[out:json][timeout:25];(nwr(around:15000,'+centro.lat+','+centro.lng+')[name~"'+flex+'",i];'
       +'nwr(around:7000,'+centro.lat+','+centro.lng+')[name~"'+ultimo+'",i];);out center tags 40;';
  var hosts=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
- function attempt(i){return fetch(hosts[i],{method:'POST',body:'data='+encodeURIComponent(q)})
+ function attempt(i){return fetchT(hosts[i],{method:'POST',body:'data='+encodeURIComponent(q)},7000)
   .then(function(r){if(!r.ok)throw new Error('op');return r.json()})
   .catch(function(e){if(i+1<hosts.length)return attempt(i+1);throw e})}
  return attempt(0).then(function(d){return (d.elements||[]).map(function(e){
@@ -932,7 +942,7 @@ function overpassName(nome,centro){
 }
 function photonName(q,centro){
  var url='https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&limit=10&lat='+centro.lat+'&lon='+centro.lng;
- return fetch(url).then(function(r){if(!r.ok)throw new Error('photon');return r.json()}).then(function(d){
+ return fetchT(url,{},6000).then(function(r){if(!r.ok)throw new Error('photon');return r.json()}).then(function(d){
   return (d.features||[]).map(function(f){
    var pr=f.properties||{},c=(f.geometry||{}).coordinates||[];
    if(!pr.name||!isFinite(c[1]))return null;
@@ -946,7 +956,7 @@ function photonName(q,centro){
 }
 function nominatimName(q,centro){
  var url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=10&addressdetails=1&extratags=1&q='+encodeURIComponent(q);
- return fetch(url).then(function(r){if(!r.ok)throw new Error('nominatim');return r.json()}).then(function(d){
+ return fetchT(url,{},6000).then(function(r){if(!r.ok)throw new Error('nominatim');return r.json()}).then(function(d){
   return (d||[]).map(function(it){
    var ex=it.extratags||{},ad=it.address||{};
    var nome=it.name||(it.display_name||'').split(',')[0];
@@ -963,7 +973,7 @@ function nominatimName(q,centro){
 }
 function photonLocal(local){
  var q=/florian/i.test(normTxt(local))?local:(local+', Florianópolis');
- return fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&limit=5&lat=-27.59&lon=-48.55')
+ return fetchT('https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&limit=5&lat=-27.59&lon=-48.55',{},5000)
   .then(function(r){return r.json()}).then(function(d){
    var best=null,bd=1e18;
    (d.features||[]).forEach(function(f){
@@ -1036,13 +1046,29 @@ function candManual(nome,local,texto,centro){
  c.addEventListener('click',function(){manualMeu(nome,local,centro)});
  $('meu-cands').appendChild(c);
 }
+var meuSeq=0,meuCancelFn=null;
 function buscarMeu(){
  var nome=$('meu-nome').value.trim(),local=$('meu-local').value.trim()||'Florianópolis';
  if(!nome){toast('Coloque o nome do negócio');$('meu-nome').focus();return}
- var btn=$('meu-buscar');btn.disabled=true;btn.textContent='Buscando…';
+ var seq=++meuSeq,finished=false;
+ var btn=$('meu-buscar'),cancelBtn=$('meu-cancelar');
+ btn.disabled=true;btn.textContent='Buscando… (máx. 8s)';
+ cancelBtn.style.display='block';
  $('meu-cands').innerHTML='';$('meu-result').innerHTML='';meuBiz=null;
  meuStatus('Procurando “'+nome+'” em '+local+' (mapa público, várias grafias)…');
+ function finish(){finished=true;btn.disabled=false;btn.textContent='Buscar meu negócio';cancelBtn.style.display='none';meuCancelFn=null}
+ function fallback(centro,msg){
+  if(finished||seq!==meuSeq)return;finish();abortMeu();
+  meuStatus(msg);
+  manualMeu(nome,local,centro||scanCenter);
+ }
+ meuCancelFn=function(){fallback(scanCenter,'Busca cancelada. Confirme manualmente e rode o teste.')};
+ // Deadline duro: 8s no total, nunca "Buscando…" infinito
+ var deadline=setTimeout(function(){
+  fallback(scanCenter,'Mapa demorou demais — sem travar: confirme manualmente e rode o teste.');
+ },8000);
  photonLocal(local).then(function(centro){
+  if(finished||seq!==meuSeq)return;
   centro=centro||{lat:-27.4375,lng:-48.3950};
   scanCenter=centro;scanLabel=local;mountBizMap();
   var vars=nomeVariantes(nome,local);
@@ -1050,15 +1076,19 @@ function buscarMeu(){
   vars.slice(0,5).forEach(function(v){jobs.push(photonName(v,centro))});
   [nome+' '+local,vars[1]+' '+local,vars[vars.length-1]].forEach(function(v){jobs.push(nominatimName(v,centro))});
   jobs.push(overpassName(nome,centro));
-  var settled=jobs.map(function(j){return j.then(function(x){return x||[]},function(){return[]})});
-  return Promise.all(settled).then(function(partes){
+  var partes=[];
+  var settled=jobs.map(function(j){return j.then(function(x){partes.push(x||[])},function(){partes.push([])})});
+  // Espera todas OU 7s (o que vier primeiro) e usa o que já chegou
+  var espera=new Promise(function(res){setTimeout(res,7000)});
+  return Promise.race([Promise.all(settled),espera]).then(function(){
+   if(finished||seq!==meuSeq)return;
+   clearTimeout(deadline);finish();abortMeu();
    var list=[];
    partes.forEach(function(p){list=list.concat(p)});
    list=dedupeMeu(list);
    list.forEach(function(b){b.score=scoreMeu(b,nome,centro)});
    list=list.filter(function(b){return b.score>=40})
      .sort(function(a,b){return b.score-a.score||a.dist-b.dist});
-   btn.disabled=false;btn.textContent='Buscar meu negócio';
    if(!list.length){
     meuStatus('Não achamos “'+nome+'” no mapa público — pode existir só no Google. Nada inventado: confirme abaixo e rode o teste.');
     manualMeu(nome,local,centro);return;
@@ -1074,11 +1104,11 @@ function buscarMeu(){
    candManual(nome,local,'Nenhum desses é o meu — confirmar manual',centro);
   });
  }).catch(function(){
-  btn.disabled=false;btn.textContent='Buscar meu negócio';
-  meuStatus('Busca no mapa falhou agora. Confirme manualmente e rode o teste.');
-  manualMeu(nome,local,scanCenter);
+  clearTimeout(deadline);
+  fallback(scanCenter,'Busca no mapa falhou agora. Confirme manualmente e rode o teste.');
  });
 }
+$('meu-cancelar').addEventListener('click',function(){if(meuCancelFn)meuCancelFn()});
 $('meu-buscar').addEventListener('click',buscarMeu);
 $('meu-nome').addEventListener('keydown',function(e){if(e.key==='Enter')buscarMeu()});
 function rodarTesteMeu(){
