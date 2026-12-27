@@ -1,0 +1,12 @@
+{
+  "motor": "MiniMax H3",
+  "cenas": [
+    {
+      "nome": "5-amarelo-mini",
+      "segundos_gpu": 197.7,
+      "segundos_cobrados": 306.1,
+      "usd": 0.386
+    }
+  ],
+  "gasto_mes_usd": 0.77
+}
