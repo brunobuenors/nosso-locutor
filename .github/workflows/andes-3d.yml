@@ -1,32 +1,30 @@
-name: Andes 3D no Modal (teto US$ 1,20)
+name: Andes 3D no GitHub (gratis)
 on:
   push:
     branches: ["claude/andes-3d"]
 permissions:
   contents: read
-concurrency:
-  group: andes-3d
-  cancel-in-progress: false
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    env:
-      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
-      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
-      PYTHONUNBUFFERED: "1"
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
-      - run: pip install -q modal==1.7.0
-      - name: Gasto antes
-        run: modal billing report --for "this month" --json | python -c "import json,sys;d=json.load(sys.stdin);i=d if isinstance(d,list) else d.get('items',d.get('data',[]));t=sum(float(x.get('cost') or 0) for x in i);print('GASTO US\$ %.2f SOBRA US\$ %.2f'%(t,30-t));sys.exit(30-t<1.5)"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libgl1 libegl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxfixes3 libxxf86vm1 fonts-dejavu-core >/dev/null
+          pip install -q bpy==5.3.1 numpy
       - name: Render
-        run: cd producao/arquivo-real/andes3d && modal run modal_andes.py
+        run: |
+          mkdir -p saida
+          QS=$(python -c "print(','.join(str(q) for q in range(${{ matrix.n }},408,20)))")
+          python producao/arquivo-real/andes3d/cena.py 1080 1920 20 $QS $PWD/saida 2>&1 | grep -E '^Q|rror|td '
+          ls saida | wc -l
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: quadros, path: producao/arquivo-real/andes3d/saida, retention-days: 3, compression-level: 0 }
-      - name: Gasto depois
-        if: always()
-        run: modal billing report --for "this month" --json | python -c "import json,sys;d=json.load(sys.stdin);i=d if isinstance(d,list) else d.get('items',d.get('data',[]));t=sum(float(x.get('cost') or 0) for x in i);print('GASTO US\$ %.2f SOBRA US\$ %.2f'%(t,30-t))"
+        with: { name: "q${{ matrix.n }}", path: saida, retention-days: 3, compression-level: 0 }
