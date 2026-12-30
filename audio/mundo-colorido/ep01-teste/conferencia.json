@@ -15,7 +15,7 @@
     "nota": 0.0,
     "fim_ok": false,
     "ok": false,
-    "ouvido": "Açim!"
+    "ouvido": "ACHIN"
   },
   "l3b": {
     "nota": 0.0,
@@ -40,5 +40,65 @@
     "fim_ok": true,
     "ok": true,
     "ouvido": "Vocês venceram o dia!"
+  },
+  "n1": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Corre, Leo! Faz a pipa voar!"
+  },
+  "n2": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Já sei, a fofuca pode ajudar."
+  },
+  "n3a": {
+    "nota": 0.75,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "Pirra com a gente!"
+  },
+  "n3b": {
+    "nota": 0.62,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "1, 2, 3, todo mundo de uma vez."
+  },
+  "n4a": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Atchim!"
+  },
+  "n4b": {
+    "nota": 0.4,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "Ah! Atchim!"
+  },
+  "f1": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Eu quero a minha mamãe."
+  },
+  "f2a": {
+    "nota": 0.33,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "Ah, a Qing."
+  },
+  "f2b": {
+    "nota": 0.57,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "Ah, ah, achin'"
+  },
+  "f3": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Mamãe, você voltou."
   }
 }
