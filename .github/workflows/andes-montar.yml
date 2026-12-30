@@ -1,0 +1,24 @@
+name: Andes 3D montar (temporario)
+on:
+  push:
+    branches: ["claude/andes-3d-montar"]
+    paths: [".github/workflows/andes-montar.yml"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { run-id: 52855399149, github-token: "${{ github.token }}", pattern: "q*", path: f, merge-multiple: true }
+      - run: |
+          ls f | wc -l; for i in $(seq 0 407); do [ -s f/$(printf %04d $i).png ] || echo FALTA $i; done
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          mkdir -p entrega
+          ffmpeg -v error -framerate 24 -i f/%04d.png -c:v libx264 -preset slow -crf 9 -pix_fmt yuv444p entrega/bruto.mp4
+          ls -la entrega; rm -rf f
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git add -f entrega && git commit -qm "Andes 3D bruto (temporario)" && git push -q origin HEAD:claude/andes-3d-montar
