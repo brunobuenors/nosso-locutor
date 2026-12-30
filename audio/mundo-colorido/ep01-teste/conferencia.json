@@ -6,22 +6,22 @@
     "ouvido": "Lá vou eu. Corre, corre, corre."
   },
   "l2": {
-    "nota": 0.67,
+    "nota": 0.75,
     "fim_ok": true,
     "ok": false,
-    "ouvido": "Qual é? Cadê a pipa?"
+    "ouvido": "Que? Cadê a pipa?"
   },
   "l3a": {
     "nota": 0.0,
     "fim_ok": false,
     "ok": false,
-    "ouvido": "Achim!"
+    "ouvido": "ACHIN"
   },
   "l3b": {
-    "nota": 0.24,
-    "fim_ok": true,
+    "nota": 0.0,
+    "fim_ok": false,
     "ok": false,
-    "ouvido": "A, A, A, A, A, A, A, A, A, A, A, A, A, HIN!"
+    "ouvido": "Ah! Achim!"
   },
   "l4": {
     "nota": 1.0,
