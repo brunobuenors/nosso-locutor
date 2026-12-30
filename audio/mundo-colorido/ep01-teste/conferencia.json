@@ -54,16 +54,16 @@
     "ouvido": "Já sei, a fofuca pode ajudar."
   },
   "n3a": {
-    "nota": 0.75,
+    "nota": 1.0,
     "fim_ok": true,
-    "ok": false,
-    "ouvido": "Pirra com a gente!"
+    "ok": true,
+    "ouvido": "Espirra com a gente!"
   },
   "n3b": {
-    "nota": 0.62,
+    "nota": 1.0,
     "fim_ok": true,
-    "ok": false,
-    "ouvido": "1, 2, 3, todo mundo de uma vez."
+    "ok": true,
+    "ouvido": "Um, dois, três, todo mundo de uma vez."
   },
   "n4a": {
     "nota": 1.0,
@@ -72,10 +72,10 @@
     "ouvido": "Atchim!"
   },
   "n4b": {
-    "nota": 0.4,
-    "fim_ok": true,
+    "nota": 0.0,
+    "fim_ok": false,
     "ok": false,
-    "ouvido": "Ah! Atchim!"
+    "ouvido": "Ah, ah, ah..."
   },
   "f1": {
     "nota": 1.0,
@@ -84,16 +84,16 @@
     "ouvido": "Eu quero a minha mamãe."
   },
   "f2a": {
-    "nota": 0.33,
-    "fim_ok": true,
+    "nota": 0.0,
+    "fim_ok": false,
     "ok": false,
-    "ouvido": "Ah, a Qing."
+    "ouvido": "Ah, ating."
   },
   "f2b": {
-    "nota": 0.57,
+    "nota": 0.5,
     "fim_ok": true,
     "ok": false,
-    "ouvido": "Ah, ah, achin'"
+    "ouvido": "Ah ah ah ah ah ah ah ahbled"
   },
   "f3": {
     "nota": 1.0,
