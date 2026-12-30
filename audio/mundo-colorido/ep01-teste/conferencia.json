@@ -1,0 +1,44 @@
+{
+  "l1": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Lá vou eu. Corre, corre, corre."
+  },
+  "l2": {
+    "nota": 0.67,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "Qual é? Cadê a pipa?"
+  },
+  "l3a": {
+    "nota": 0.0,
+    "fim_ok": false,
+    "ok": false,
+    "ouvido": "Achim!"
+  },
+  "l3b": {
+    "nota": 0.24,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "A, A, A, A, A, A, A, A, A, A, A, A, A, HIN!"
+  },
+  "l4": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Olha, ela subiu."
+  },
+  "s1": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Oi, gente! Eu voltei!"
+  },
+  "s2": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Vocês venceram o dia!"
+  }
+}
