@@ -1,0 +1,37 @@
+{
+ "saida": "audio/mundo-colorido/ep01-teste",
+ "referencia": "vozes/juca.wav",
+ "exaggeration": 0.75,
+ "cfg": 0.4,
+ "temperature": 0.6,
+ "falas": [
+  {
+   "id": "l1",
+   "texto": "Lá vou eu! Corre, corre, corre!"
+  },
+  {
+   "id": "l2",
+   "texto": "Ué! Cadê a pipa?"
+  },
+  {
+   "id": "l3a",
+   "texto": "Atchim!"
+  },
+  {
+   "id": "l3b",
+   "texto": "A, a, atchim!"
+  },
+  {
+   "id": "l4",
+   "texto": "Olha! Ela subiu!"
+  },
+  {
+   "id": "s1",
+   "texto": "Oi, gente! Eu voltei!"
+  },
+  {
+   "id": "s2",
+   "texto": "Vocês venceram o dia!"
+  }
+ ]
+}

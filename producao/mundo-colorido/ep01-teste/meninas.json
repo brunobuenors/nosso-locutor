@@ -1,0 +1,49 @@
+{
+ "saida": "audio/mundo-colorido/ep01-teste",
+ "referencia": "vozes/alicia.wav",
+ "exaggeration": 0.75,
+ "cfg": 0.4,
+ "temperature": 0.6,
+ "falas": [
+  {
+   "id": "n1",
+   "texto": "Corre, Léo! Faz a pipa voar!"
+  },
+  {
+   "id": "n2",
+   "texto": "Já sei! A Fofuca pode ajudar!"
+  },
+  {
+   "id": "n3a",
+   "texto": "Espirra com a gente?"
+  },
+  {
+   "id": "n3b",
+   "texto": "Um, dois, três, todo mundo de uma vez!"
+  },
+  {
+   "id": "n4a",
+   "texto": "Atchim!"
+  },
+  {
+   "id": "n4b",
+   "texto": "A, a, atchim!"
+  },
+  {
+   "id": "f1",
+   "texto": "Eu quero a minha mamãe."
+  },
+  {
+   "id": "f2a",
+   "texto": "A, a, atchim!"
+  },
+  {
+   "id": "f2b",
+   "texto": "Ah... ah... ah... atchim!"
+  },
+  {
+   "id": "f3",
+   "texto": "Mamãe! Você voltou!"
+  }
+ ]
+}
