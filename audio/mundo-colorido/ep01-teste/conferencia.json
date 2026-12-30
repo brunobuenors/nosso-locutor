@@ -72,10 +72,10 @@
     "ouvido": "Atchim!"
   },
   "n4b": {
-    "nota": 0.0,
-    "fim_ok": false,
+    "nota": 0.4,
+    "fim_ok": true,
     "ok": false,
-    "ouvido": "Ah, ah, ah..."
+    "ouvido": "Ah! Atchim!"
   },
   "f1": {
     "nota": 1.0,
@@ -84,16 +84,16 @@
     "ouvido": "Eu quero a minha mamãe."
   },
   "f2a": {
-    "nota": 0.0,
+    "nota": 0.25,
     "fim_ok": false,
     "ok": false,
-    "ouvido": "Ah, ating."
+    "ouvido": "A-R-T-I-N"
   },
   "f2b": {
-    "nota": 0.5,
+    "nota": 0.86,
     "fim_ok": true,
-    "ok": false,
-    "ouvido": "Ah ah ah ah ah ah ah ahbled"
+    "ok": true,
+    "ouvido": "ah, ah, ah..."
   },
   "f3": {
     "nota": 1.0,
