@@ -1,0 +1,43 @@
+name: Teste de pronuncia (temporario)
+on:
+  push:
+    branches: ["claude/pronuncia"]
+permissions:
+  contents: write
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,99]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/cache/restore@v4
+        with: { path: ~/.cache/huggingface, key: chatterbox-mtl-whisper-v1 }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts requests
+      - env: { LOCUTOR_KEY: "${{ secrets.LOCUTOR_KEY }}" }
+        run: openssl enc -d -aes-256-cbc -pbkdf2 -in vozes/narrador.wav.enc -out vozes/narrador.wav -pass env:LOCUTOR_KEY
+      - run: |
+          if [ ${{ matrix.n }} = 99 ]; then python scripts/varrer_pronuncia.py; else python scripts/teste_pronuncia.py ${{ matrix.n }} 18; fi
+          rm -f vozes/narrador.wav
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "p${{ matrix.n }}", path: saida, retention-days: 3 }
+  juntar:
+    needs: teste
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "p*", path: resultado, merge-multiple: true }
+      - run: |
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git add -f resultado && git commit -qm "Teste de pronúncia: resultado (temporário)" && git push -q origin HEAD:claude/pronuncia-resultado
