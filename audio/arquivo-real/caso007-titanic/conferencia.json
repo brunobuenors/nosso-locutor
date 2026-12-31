@@ -142,5 +142,33 @@
     "ok": true,
     "som_errado": [],
     "ouvido": "Depois disso, a regra mudou, tinha que ter bote para todo mundo."
+  },
+  "t08r": {
+    "nota": 0.78,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "E tinha outro problema, os botes eram só 20, com um lugar para 1178 pessoas, quase metade ia ficar de fora."
+  },
+  "t08s": {
+    "nota": 0.8,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "E tinha outro problema, os botes eram só 20, com lugar para 1178 pessoas, quase metade ia ficar de fora."
+  },
+  "t10p": {
+    "nota": 0.71,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "E o primeiro bote, com 65 lugares, desceu com só 28 pessoas."
+  },
+  "t10q": {
+    "nota": 0.71,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "E o primeiro bote, com 65 lugares, desceu com só 28 pessoas."
   }
 }
