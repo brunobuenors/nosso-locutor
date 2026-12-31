@@ -6,10 +6,10 @@
     "ouvido": "O maior navio do mundo bateu em um iceberg. Duas horas e quarenta minutos depois, ele sumiu no mar."
   },
   "t02": {
-    "nota": 0.71,
+    "nota": 0.76,
     "fim_ok": true,
     "ok": false,
-    "ouvido": "Abril de 1912, o Titanic faz a primeira viagem da Inglaterra para Nova Iorque, com cerca de 2.200 pessoas."
+    "ouvido": "Abril de 1912. O Titanic faz a primeira viagem da Inglaterra para Nova York, com cerca de 2.200 pessoas."
   },
   "t03": {
     "nota": 0.94,
@@ -42,10 +42,10 @@
     "ouvido": "A partir dali, a fundar era só questão de tempo."
   },
   "t08": {
-    "nota": 0.71,
+    "nota": 0.73,
     "fim_ok": true,
     "ok": false,
-    "ouvido": "E tinha outro problema. Os 20 bots só tinham um lugar para 1.178 pessoas. Quase metade ia ficar de fora."
+    "ouvido": "E tinha outro problema? Os 20 bots só tinham lugar para 1.178 pessoas. Quase metade ia ficar de fora."
   },
   "t09": {
     "nota": 0.91,
@@ -75,7 +75,7 @@
     "nota": 0.84,
     "fim_ok": true,
     "ok": false,
-    "ouvido": "O socorro só chegou mais de uma hora depois. Cerca de 700 pessoas foram salvas, mais ou menos 1.500 morreram."
+    "ouvido": "O socorro só chegou mais de uma hora depois. Cerca de 700 pessoas foram salvas. Mais ou menos 1.500 morreram."
   },
   "t14": {
     "nota": 1.0,
@@ -87,7 +87,7 @@
     "nota": 0.61,
     "fim_ok": true,
     "ok": false,
-    "ouvido": "O Titanic só foi encontrado em 1985 a 3.800 metros de profundidade."
+    "ouvido": "O Titanic só foi encontrado em 1985, a 3.800 metros de profundidade."
   },
   "t16": {
     "nota": 0.77,
