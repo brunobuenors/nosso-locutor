@@ -130,5 +130,42 @@
     "fim_ok": true,
     "ok": true,
     "ouvido": "O voo da chapecoense precisa esperar, dando voltas no ar."
+  },
+  "c12p": {
+    "nota": 0.82,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [
+      "comissão"
+    ],
+    "ouvido": "71 pessoas morreram, jogadores, comissão técnica, jornalistas, convidados e tripulantes."
+  },
+  "c12q": {
+    "nota": 0.82,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "71 pessoas morreram, jogadores, comissão técnica, jornalistas, convidados e tripulantes."
+  },
+  "c12r": {
+    "nota": 0.92,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "70 e uma pessoas morreram, jogadores, comissão técnica, jornalistas, convidados e tripulantes."
+  },
+  "c12s": {
+    "nota": 0.82,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "71 pessoas morreram, jogadores, comissão técnica, jornalistas, convidados e tripulantes."
+  },
+  "c12t": {
+    "nota": 0.82,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "71 pessoas morreram, jogadores, comissão técnica, jornalistas, convidados e tripulantes."
   }
 }
