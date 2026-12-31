@@ -94,5 +94,41 @@
     "fim_ok": true,
     "ok": true,
     "ouvido": "e nos siga para mais histórias."
+  },
+  "c02p": {
+    "nota": 0.85,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "O time da Chapecóin se viaja da Bolívia para Medellín, na Colômbia, para disputar a final da Copa Sul-Americana."
+  },
+  "c07p": {
+    "nota": 0.86,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "O voo da Chapecoense precisa esperar dando voltas no ar."
+  },
+  "c02q": {
+    "nota": 0.95,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "O time da Chapecoense viaja da Bolívia para Medellín, na Colômbia, para disputar a final da Copa Sul-Americana."
+  },
+  "c07q": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "O voo da Chapecoense precisa esperar, dando voltas no ar."
+  },
+  "c02r": {
+    "nota": 0.89,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "O time da Chapequense viaja da Bolívia para Medellín, na Colômbia, para disputar a final da Copa Sul-Americana."
+  },
+  "c07r": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "O voo da chapecoense precisa esperar, dando voltas no ar."
   }
 }
