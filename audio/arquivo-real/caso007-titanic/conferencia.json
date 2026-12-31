@@ -1,0 +1,104 @@
+{
+  "t01": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "O maior navio do mundo bateu em um iceberg. Duas horas e quarenta minutos depois, ele sumiu no mar."
+  },
+  "t02": {
+    "nota": 0.71,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "Abril de 1912. O Titanic faz a primeira viagem da Inglaterra para Nova Iorque, com cerca de 2.200 pessoas."
+  },
+  "t03": {
+    "nota": 0.94,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "No dia 14, ele recebe seis avisos de gelo pelo rádio, mesmo assim segue quase na velocidade máxima."
+  },
+  "t04": {
+    "nota": 0.88,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "11.40 da noite. O vigia vê o iceberg bem na frente. O navio tenta desviar, mas não dá tempo."
+  },
+  "t05": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "O gelo raspa a lateral, abaixo da linha da água."
+  },
+  "t06": {
+    "nota": 0.93,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "O casco era dividido em 16 partes. Ele aguentava quatro alagadas. O gelo abriu seis."
+  },
+  "t07": {
+    "nota": 0.84,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "A partir dali, a fundar era só questão de tempo."
+  },
+  "t08": {
+    "nota": 0.71,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "e tinha outro problema. Os 20 bots só tinham um lugar para 1.178 pessoas, quase metade ia ficar de fora."
+  },
+  "t09": {
+    "nota": 0.91,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "O mais absurdo, e isso era permitido. A regra dos bots era antiga, feita para navios bem menores."
+  },
+  "t10": {
+    "nota": 0.71,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "E o primeiro bote, com 65 lugares, desceu com só 28 pessoas."
+  },
+  "t11": {
+    "nota": 0.95,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "O navio que estava por perto não ouviu o pedido de socorro. O operador do rádio tinha ido dormir."
+  },
+  "t12": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Às duas e vinte da madrugada, o Titanic se parte em dois e desaparece. A água estava a dois graus abaixo de zero."
+  },
+  "t13": {
+    "nota": 0.84,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "O socorro só chegou mais de uma hora depois. Cerca de 700 pessoas foram salvas, mais ou menos 1.500 morreram."
+  },
+  "t14": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Depois disso, a regra mudou. Tinha que ter bote para todo mundo."
+  },
+  "t15": {
+    "nota": 0.61,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "O Titanic só foi encontrado em 1985 a 3.800 metros de profundidade."
+  },
+  "t16": {
+    "nota": 0.77,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "E, em 2023, um submarino desceu para ver o navio e não voltou."
+  },
+  "t17": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "e nos siga para mais histórias."
+  }
+}
