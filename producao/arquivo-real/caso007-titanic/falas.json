@@ -1,0 +1,76 @@
+{
+  "saida": "audio/arquivo-real/caso007-titanic",
+  "exaggeration": 0.3,
+  "cfg": 0.3,
+  "temperature": 0.5,
+  "falas": [
+    {
+      "id": "t01",
+      "texto": "O maior navio do mundo bateu em um iceberg. Duas horas e quarenta minutos depois, ele sumiu no mar."
+    },
+    {
+      "id": "t02",
+      "texto": "Abril de mil novecentos e doze. O Titanic faz a primeira viagem, da Inglaterra para Nova York, com cerca de duas mil e duzentas pessoas."
+    },
+    {
+      "id": "t03",
+      "texto": "No dia catorze, ele recebe seis avisos de gelo pelo rádio. Mesmo assim, segue quase na velocidade máxima."
+    },
+    {
+      "id": "t04",
+      "texto": "Onze e quarenta da noite. O vigia vê o iceberg bem na frente. O navio tenta desviar, mas não dá tempo."
+    },
+    {
+      "id": "t05",
+      "texto": "O gelo raspa a lateral, abaixo da linha da água."
+    },
+    {
+      "id": "t06",
+      "texto": "O casco era dividido em dezesseis partes. Ele aguentava quatro alagadas. O gelo abriu seis."
+    },
+    {
+      "id": "t07",
+      "texto": "A partir dali, afundar era só questão de tempo."
+    },
+    {
+      "id": "t08",
+      "texto": "E tinha outro problema: os vinte botes só tinham lugar para mil cento e setenta e oito pessoas. Quase metade ia ficar de fora."
+    },
+    {
+      "id": "t09",
+      "texto": "O mais absurdo: isso era permitido. A regra dos botes era antiga, feita para navios bem menores."
+    },
+    {
+      "id": "t10",
+      "texto": "E o primeiro bote, com sessenta e cinco lugares, desceu com só vinte e oito pessoas."
+    },
+    {
+      "id": "t11",
+      "texto": "Um navio que estava por perto não ouviu o pedido de socorro. O operador do rádio tinha ido dormir."
+    },
+    {
+      "id": "t12",
+      "texto": "Às duas e vinte da madrugada, o Titanic se parte em dois e desaparece. A água estava a dois graus abaixo de zero."
+    },
+    {
+      "id": "t13",
+      "texto": "O socorro só chegou mais de uma hora depois. Cerca de setecentas pessoas foram salvas. Mais ou menos mil e quinhentas morreram."
+    },
+    {
+      "id": "t14",
+      "texto": "Depois disso, a regra mudou: tinha que ter bote para todo mundo."
+    },
+    {
+      "id": "t15",
+      "texto": "O Titanic só foi encontrado em mil novecentos e oitenta e cinco, a três mil e oitocentos metros de profundidade."
+    },
+    {
+      "id": "t16",
+      "texto": "E, em dois mil e vinte e três, um submarino desceu para ver o navio. E não voltou."
+    },
+    {
+      "id": "t17",
+      "texto": "E nos siga para mais histórias."
+    }
+  ]
+}
