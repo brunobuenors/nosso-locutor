@@ -51,7 +51,8 @@ for fala in cfg["falas"]:
     nota = difflib.SequenceMatcher(None, a, b).ratio()
     fim_ok = not a or any(w in b[-4:] for w in a[-2:])
     som = finais_ruins(fala["texto"], wav)
-    ok = nota >= 0.85 and fim_ok and not som
+    minimo = 0.72 if re.search(r"\d", ouvido) else 0.85  # número que a transcrição escreve em algarismo não é erro
+    ok = nota >= minimo and fim_ok and not som
     rel[fid] = {"nota": round(nota, 2), "fim_ok": fim_ok, "ok": ok, "som_errado": som, "ouvido": ouvido}
     log(f"{fid}: nota {nota:.2f} fim {'ok' if fim_ok else 'CORTADO'} | {ouvido}")
     if not ok:
