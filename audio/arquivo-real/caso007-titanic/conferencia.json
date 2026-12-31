@@ -9,7 +9,7 @@
     "nota": 0.71,
     "fim_ok": true,
     "ok": false,
-    "ouvido": "Abril de 1912. O Titanic faz a primeira viagem da Inglaterra para Nova Iorque, com cerca de 2.200 pessoas."
+    "ouvido": "Abril de 1912, o Titanic faz a primeira viagem da Inglaterra para Nova Iorque, com cerca de 2.200 pessoas."
   },
   "t03": {
     "nota": 0.94,
@@ -45,7 +45,7 @@
     "nota": 0.71,
     "fim_ok": true,
     "ok": false,
-    "ouvido": "e tinha outro problema. Os 20 bots só tinham um lugar para 1.178 pessoas, quase metade ia ficar de fora."
+    "ouvido": "E tinha outro problema. Os 20 bots só tinham um lugar para 1.178 pessoas. Quase metade ia ficar de fora."
   },
   "t09": {
     "nota": 0.91,
@@ -93,7 +93,7 @@
     "nota": 0.77,
     "fim_ok": true,
     "ok": false,
-    "ouvido": "E, em 2023, um submarino desceu para ver o navio e não voltou."
+    "ouvido": "E em 2023, um submarino desceu para ver o navio e não voltou."
   },
   "t17": {
     "nota": 1.0,
