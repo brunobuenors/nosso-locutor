@@ -100,5 +100,47 @@
     "fim_ok": true,
     "ok": true,
     "ouvido": "e nos siga para mais histórias."
+  },
+  "t08p": {
+    "nota": 0.73,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "E tinha outro problema. Os 20 bots só tinham lugar para 1.178 pessoas. Quase metade ia ficar de fora."
+  },
+  "t08q": {
+    "nota": 0.73,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "E tinha outro problema. Os bintbots só tinham um lugar para 1.178 pessoas. Quase metade ia ficar de fora."
+  },
+  "t09p": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O mais absurdo, isso era permitido. A regra dos botes era antiga, feita para navios bem menores."
+  },
+  "t09q": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "o mais absurdo. Isso era permitido. A regra dos botes era antiga, feita para navios bem menores."
+  },
+  "t14p": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Depois disso, a regra mudou, tinha que ter bote para todo mundo."
+  },
+  "t14q": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Depois disso, a regra mudou, tinha que ter bote para todo mundo."
   }
 }
