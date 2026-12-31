@@ -102,18 +102,18 @@
     "ouvido": "e nos siga para mais histórias."
   },
   "t08p": {
-    "nota": 0.73,
+    "nota": 0.76,
     "fim_ok": true,
-    "ok": false,
+    "ok": true,
     "som_errado": [],
-    "ouvido": "E tinha outro problema. Os 20 bots só tinham lugar para 1.178 pessoas. Quase metade ia ficar de fora."
+    "ouvido": "E tinha outro problema, os 20 botes só tinham um lugar para 1.178 pessoas. Quase metade ia ficar de fora."
   },
   "t08q": {
-    "nota": 0.73,
+    "nota": 0.71,
     "fim_ok": true,
     "ok": false,
     "som_errado": [],
-    "ouvido": "E tinha outro problema. Os bintbots só tinham um lugar para 1.178 pessoas. Quase metade ia ficar de fora."
+    "ouvido": "E tinha outro problema. Os 20 bots só tinham um lugar para 1.178 pessoas. Quase metade ia ficar de fora."
   },
   "t09p": {
     "nota": 1.0,
