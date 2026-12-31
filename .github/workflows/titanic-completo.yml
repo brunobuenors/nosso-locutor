@@ -1,0 +1,46 @@
+name: Titanic video completo (temporario)
+on:
+  push:
+    branches: ["claude/titanic-completo"]
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libgl1 libegl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxfixes3 libxxf86vm1 fonts-dejavu-core >/dev/null
+          pip install -q bpy==5.3.1 numpy
+      - name: Render
+        run: |
+          mkdir -p saida
+          P=producao/arquivo-real/titanic3d
+          G=$(python -c "import json;T=json.load(open('$P/tempos.json'));q=[i for i in range(2940) if any(a-1e-6<=i/24<b-1e-6 for _,a,b in T)];print(','.join(map(str,q[${{ matrix.n }}::20])))")
+          python $P/cena7.py 864 1536 16 $G $PWD/saida 2>&1 | grep -E '^Q|rror|ERRO|line' || true
+          ls saida | wc -l
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "q${{ matrix.n }}", path: saida, retention-days: 3, compression-level: 0 }
+  montar:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "q*", path: f, merge-multiple: true }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python3 producao/arquivo-real/titanic3d/juntar.py
+          ls -la entrega
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git add -f entrega && git commit -qm "Titanic: cenas renderizadas (temporario)" && git push -q origin HEAD:claude/titanic-completo-cenas
