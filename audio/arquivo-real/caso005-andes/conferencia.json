@@ -1,0 +1,80 @@
+{
+  "c01": {
+    "nota": 0.64,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "45 pessoas caíram nos Andes. 72 dias depois, só 16 estavam vivas."
+  },
+  "c02": {
+    "nota": 0.76,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "13 de outubro de 1972. Um time de RUB do Uruguai viaja para jogar no Chile com amigos e familiares."
+  },
+  "c03": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "No meio das nuvens, o copiloto acha que já cruzou a cordilheira e começa a descer, mas as montanhas ainda estavam ali."
+  },
+  "c04": {
+    "nota": 0.87,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "O avião perde a cauda e as duas asas. O que sobra é desliza pela geleira, até parar a mais de 3.600 metros de altitude."
+  },
+  "c05": {
+    "nota": 0.88,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "De noite, faz 30 graus negativos. A comida é quase nada, uns chocolate, geleia e vinho."
+  },
+  "c06": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Depois de oito dias, as buscas são encerradas. Eles ouvem a notícia por um radinho. Agora, estão sozinhos."
+  },
+  "c07": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Sem nada para comer na neve, tomam a decisão mais difícil da vida se alimentar dos corpos dos amigos que morreram. Foi uma decisão do grupo para continuar vivo."
+  },
+  "c08": {
+    "nota": 0.91,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Então, numa noite, uma avalanche solterra o avião. Mais oito morrem!"
+  },
+  "c09": {
+    "nota": 0.95,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Em dezembro, parrado e canessa, resolvem buscar ajuda a pé. São 10 dias de caminhada pela Cordilheira, sem equipamento de montanha."
+  },
+  "c10": {
+    "nota": 0.95,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Até que, do outro lado de um rio, aparece um homem a cavalo, é Sergio Catalan. Ele leu bilhete dos dois e cavalga horas para chamar socorro."
+  },
+  "c11": {
+    "nota": 0.67,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "Nos dias 22 e 23 de dezembro, os helicópteros chegam."
+  },
+  "c12": {
+    "nota": 0.57,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "45 embarcaram, 16 voltaram para casa."
+  },
+  "c13": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "e nos siga para mais histórias."
+  }
+}
