@@ -134,14 +134,14 @@
   "c12p": {
     "nota": 0.82,
     "fim_ok": true,
-    "ok": false,
+    "ok": true,
     "som_errado": [],
-    "ouvido": "71 pessoas morreram, jogadores, comissão técnica, jornalistas, convidados e tripulantes."
+    "ouvido": "71 pessoas morreram jogadores, comissão técnica, jornalistas, convidados e tripulantes."
   },
   "c12q": {
     "nota": 0.82,
     "fim_ok": true,
-    "ok": false,
+    "ok": true,
     "som_errado": [],
     "ouvido": "71 pessoas morreram, jogadores, comissão técnica, jornalistas, convidados e tripulantes."
   },
@@ -155,7 +155,7 @@
   "c12s": {
     "nota": 0.82,
     "fim_ok": true,
-    "ok": false,
+    "ok": true,
     "som_errado": [],
     "ouvido": "71 pessoas morreram, jogadores, comissão técnica, jornalistas, convidados e tripulantes."
   },
@@ -163,7 +163,9 @@
     "nota": 0.82,
     "fim_ok": true,
     "ok": false,
-    "som_errado": [],
+    "som_errado": [
+      "comissão"
+    ],
     "ouvido": "71 pessoas morreram, jogadores, comissão técnica, jornalistas, convidados e tripulantes."
   }
 }
