@@ -1,0 +1,60 @@
+{
+  "saida": "audio/arquivo-real/caso005-andes",
+  "exaggeration": 0.3,
+  "cfg": 0.3,
+  "temperature": 0.5,
+  "falas": [
+    {
+      "id": "c01",
+      "texto": "Quarenta e cinco pessoas caíram nos Andes. Setenta e dois dias depois, só dezesseis estavam vivas."
+    },
+    {
+      "id": "c02",
+      "texto": "Treze de outubro de mil novecentos e setenta e dois. Um time de rúgbi do Uruguai viaja para jogar no Chile, com amigos e familiares."
+    },
+    {
+      "id": "c03",
+      "texto": "No meio das nuvens, o copiloto acha que já cruzou a cordilheira e começa a descer. Mas as montanhas ainda estavam ali."
+    },
+    {
+      "id": "c04",
+      "texto": "O avião perde a cauda e as duas asas. O que sobra desliza pela geleira, até parar a mais de três mil e seiscentos metros de altitude."
+    },
+    {
+      "id": "c05",
+      "texto": "De noite, faz trinta graus negativos. A comida é quase nada: uns chocolates, geleia e vinho."
+    },
+    {
+      "id": "c06",
+      "texto": "Depois de oito dias, as buscas são encerradas. Eles ouvem a notícia por um radinho. Agora, estão sozinhos."
+    },
+    {
+      "id": "c07",
+      "texto": "Sem nada para comer na neve, tomam a decisão mais difícil da vida: se alimentar dos corpos dos amigos que morreram. Foi uma decisão do grupo, para continuar vivo."
+    },
+    {
+      "id": "c08",
+      "texto": "Então, numa noite, uma avalanche soterra o avião. Mais oito morrem."
+    },
+    {
+      "id": "c09",
+      "texto": "Em dezembro, Parrado e Canessa resolvem buscar ajuda a pé. São dez dias de caminhada pela cordilheira, sem equipamento de montanha."
+    },
+    {
+      "id": "c10",
+      "texto": "Até que, do outro lado de um rio, aparece um homem a cavalo. É Sergio Catalán. Ele lê o bilhete dos dois e cavalga horas para chamar socorro."
+    },
+    {
+      "id": "c11",
+      "texto": "Nos dias vinte e dois e vinte e três de dezembro, os helicópteros chegam."
+    },
+    {
+      "id": "c12",
+      "texto": "Quarenta e cinco embarcaram. Dezesseis voltaram para casa."
+    },
+    {
+      "id": "c13",
+      "texto": "E nos siga para mais histórias."
+    }
+  ]
+}
