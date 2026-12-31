@@ -18,10 +18,10 @@
     "ouvido": "No meio das nuvens, o copiloto acha que já cruzou a cordilheira e começa a descer, mas as montanhas ainda estavam ali."
   },
   "c04": {
-    "nota": 0.87,
+    "nota": 0.85,
     "fim_ok": true,
-    "ok": true,
-    "ouvido": "O avião perde a cauda e as duas asas. O que sobra é desliza pela geleira, até parar a mais de 3.600 metros de altitude."
+    "ok": false,
+    "ouvido": "O avião perde a calda e as duas asas, o que sobra desliza pela geleira até parar a mais de 3.600 metros de altitude."
   },
   "c05": {
     "nota": 0.88,
@@ -76,5 +76,11 @@
     "fim_ok": true,
     "ok": true,
     "ouvido": "e nos siga para mais histórias."
+  },
+  "c02b": {
+    "nota": 0.8,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "Um time de rugby, duro guai viaja para jogar no Chile, com amigos e familiares."
   }
 }
