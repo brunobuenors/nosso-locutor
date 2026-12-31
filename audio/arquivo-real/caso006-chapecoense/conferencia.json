@@ -1,0 +1,98 @@
+{
+  "c01": {
+    "nota": 0.81,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "77 pessoas voavam para a maior final da história de um cubi. Só seis sobreviveram."
+  },
+  "c02": {
+    "nota": 0.73,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "28 de novembro de 2016, a Chapequense voa da Bolívia para Medellín, na Colômbia, para disputar a final da Copa Sul-Americana."
+  },
+  "c03": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Mas o avião tinha um problema desde a decolagem, o combustível."
+  },
+  "c04": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "eram cerca de nove toneladas no tanque. Pelas regras, precisava de mais de onze e meia."
+  },
+  "c05": {
+    "nota": 0.84,
+    "fim_ok": false,
+    "ok": false,
+    "ouvido": "Ou seja, só dava para chegar se nada descerrado."
+  },
+  "c06": {
+    "nota": 0.96,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Cerca de 40 minutos antes da queda, acende o alerta de pouco combustível. A tripulação não pousa para abastecer nem avisa o controle."
+  },
+  "c07": {
+    "nota": 0.9,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Perto de Medellin, outro avião, com suspeita de vazamento, recebe prioridade. O voo da Chapequense precisa esperar dando voltas no ar."
+  },
+  "c08": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Quando os pilotos declaram emergência, já é tarde. Em poucos minutos, os quatro motores param."
+  },
+  "c09": {
+    "nota": 0.9,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "No escuro, o avião plana sem força, até bater no alto de uma montanha a cerca de 18 km da pista."
+  },
+  "c10": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Ele não pegou fogo. Os tanques estavam vazios."
+  },
+  "c11": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "Com neblina, o resgate atravessa a madrugada. O último sobrevivente, o zagueiro neto, é encontrado mais de sete horas depois."
+  },
+  "c12": {
+    "nota": 0.82,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "71 pessoas morreram, jogadores, comissão técnica, jornalistas, convidados e tripulantes."
+  },
+  "c13": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "O relatório final apontou decisões erradas da empresa e da tripulação. O acidente poderia ter sido evitado."
+  },
+  "c14": {
+    "nota": 0.93,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "O adversário, o Atlético Nacional, pediu que o título fosse da Chapequense, e assim foi."
+  },
+  "c15": {
+    "nota": 0.75,
+    "fim_ok": true,
+    "ok": false,
+    "ouvido": "71 vidas que o futebol não esquece."
+  },
+  "c16": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "ouvido": "e nos siga para mais histórias."
+  }
+}
