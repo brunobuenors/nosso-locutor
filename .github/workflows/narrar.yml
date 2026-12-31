@@ -36,7 +36,7 @@ jobs:
           key: chatterbox-mtl-whisper-v1
       - name: Instalar o locutor
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q chatterbox-tts requests faster-whisper
       - name: Abrir as vozes (criptografadas)

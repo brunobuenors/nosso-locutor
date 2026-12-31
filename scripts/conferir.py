@@ -6,6 +6,26 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from util import ROOT, git_salvar, log
 from faster_whisper import WhisperModel
+try:  # escuta som por som: pega erro que a transcrição "corrige" sozinha (ex.: comissão -> "comissêi")
+    import fonemas; fonemas.ipa("teste")
+except Exception:
+    fonemas = None
+
+def finais_ruins(texto, wav):
+    """palavras terminadas em ão/ões em que o som final saiu trocado"""
+    if fonemas is None:
+        return []
+    try:
+        h = fonemas.norma("".join(fonemas.ouvir(wav))); o = []; pos = 0
+        for p in re.findall(r"[\wÀ-ÿ-]+", texto):
+            r = fonemas.norma(fonemas.ipa(p))
+            if len(r) < 4: continue
+            i0 = max(0, pos - 6); jan = h[i0:pos + len(r) + 26]; k, i, j = fonemas.alinhar(r, jan)
+            if k / len(r) < .5: pos = i0 + j
+            if p.lower().endswith("ão") and len(p) > 4 and k / len(r) < .5 and not set("".join(jan[max(i, j - 3):j + 1])) & set("aoɔ"): o.append(p)
+        return o
+    except Exception as e:
+        log(f"aviso: checagem de som falhou ({e})"); return []
 
 cfg = json.loads((ROOT / sys.argv[1]).read_text(encoding="utf-8"))
 saida = ROOT / cfg["saida"]
@@ -30,8 +50,9 @@ for fala in cfg["falas"]:
     a, b = norm(fala["texto"]), norm(ouvido)
     nota = difflib.SequenceMatcher(None, a, b).ratio()
     fim_ok = not a or any(w in b[-4:] for w in a[-2:])
-    ok = nota >= 0.85 and fim_ok
-    rel[fid] = {"nota": round(nota, 2), "fim_ok": fim_ok, "ok": ok, "ouvido": ouvido}
+    som = finais_ruins(fala["texto"], wav)
+    ok = nota >= 0.85 and fim_ok and not som
+    rel[fid] = {"nota": round(nota, 2), "fim_ok": fim_ok, "ok": ok, "som_errado": som, "ouvido": ouvido}
     log(f"{fid}: nota {nota:.2f} fim {'ok' if fim_ok else 'CORTADO'} | {ouvido}")
     if not ok:
         ruins.append(fid)

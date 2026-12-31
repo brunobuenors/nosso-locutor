@@ -33,7 +33,7 @@ for fala in cfg["falas"]:
     texto = re.sub(r"\[[^\]]*\]", " ", fala["texto"])  # remove marcações tipo [pausa]
     texto = re.sub(r"\s+", " ", texto).strip()
     for palavra, som in {**PRONUNCIA, **cfg.get("pronuncia", {})}.items():
-        texto = re.sub(rf"\b{palavra}\b", som, texto)
+        texto = re.sub(rf"\b{palavra}\b", lambda m: som[:1].upper() + som[1:] if m.group(0)[:1].isupper() else som, texto, flags=re.I)
     t0 = time.time()
     wav = model.generate(texto, language_id=cfg.get("idioma", "pt"), audio_prompt_path=str(ROOT / VOZES[fala["voz"]]) if fala.get("voz") else ref,
                          exaggeration=fala.get("exaggeration", cfg.get("exaggeration", 0.5)),
