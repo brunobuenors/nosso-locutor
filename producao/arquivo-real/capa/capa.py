@@ -12,11 +12,11 @@ def gera(d,num,linhas,local,abrir=True):
     p=f'''<circle cx="540" cy="760" r="420" fill="url(#glow)" opacity="0.5"/>
 <g filter="url(#sh)"><path d="M150,330 h260 l40,50 h480 a20,20 0 0 1 20,20 v900 a20,20 0 0 1 -20,20 h-780 a20,20 0 0 1 -20,-20 v-950 a20,20 0 0 1 20,-20 z" fill="#b8925a"/>
 <rect x="130" y="390" width="820" height="930" rx="20" fill="#d9b77c"/></g>
-<rect x="200" y="470" width="680" height="120" rx="8" fill="#f4ecd8"/>{t(544,558,"ARQUIVO REAL",72,"#1b2433",FT,"letter-spacing='8'")}
-{t(543,700,"CASO Nº "+num,46,"#3b2f1c",FM,"font-weight='bold' letter-spacing='3'")}
+<rect x="200" y="470" width="680" height="120" rx="8" fill="#f4ecd8"/>{t(538,558,"ARQUIVO REAL",72,"#1b2433",FT,"letter-spacing='8'")}
+{t(540,700,"CASO Nº "+num,46,"#3b2f1c",FM,"font-weight='bold' letter-spacing='3'")}
 <line x1="260" y1="735" x2="820" y2="735" stroke="#3b2f1c" stroke-width="3" stroke-dasharray="10 8"/>
 {t(540,850,linhas[0],tam)}{t(540,950,linhas[1],tam)}
-{t(542,1040,local,42,"#3b2f1c",FM,"font-weight='bold' letter-spacing='1'")}'''
+{t(540,1040,local,42,"#3b2f1c",FM,"font-weight='bold' letter-spacing='1'")}'''
     c='''<g transform="translate(540,1190) rotate(-8)" opacity="0.93"><rect x="-372" y="-76" width="744" height="140" rx="12" fill="#0b1220" fill-opacity="0.35" stroke="#d62828" stroke-width="11"/>'''+t(0,23,"CONFIDENCIAL",80,"#d62828",FB,"textLength='660' lengthAdjust='spacingAndGlyphs'")+'</g>'
     # capa do post: pasta ampliada e centralizada (grade do perfil corta em 3:4, y 240-1680); na abertura do video fica mais alta por causa da legenda
     K=1.2;post=f'<g transform="translate({540-540*K},{960-825*K}) scale({K})">{p+c}</g>'
