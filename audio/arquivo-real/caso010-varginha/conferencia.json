@@ -7,11 +7,11 @@
     "ouvido": "Três jovens voltam para casa. No meio do caminho, elas veem uma coisa agachada perto do muro e saem correndo."
   },
   "s02": {
-    "nota": 0.57,
+    "nota": 0.48,
     "fim_ok": true,
     "ok": false,
     "som_errado": [],
-    "ouvido": "20 de janeiro de 1996, Varginha Minas Gerais."
+    "ouvido": "20 de janeiro de 1996. Barginha Minas Gerais."
   },
   "s03": {
     "nota": 0.94,
@@ -56,11 +56,11 @@
     "ouvido": "Caso encerrado, não para todo mundo. Um pesquisador do caso diz que elas conheciam aquele homem."
   },
   "s09": {
-    "nota": 0.57,
-    "fim_ok": false,
-    "ok": false,
+    "nota": 0.92,
+    "fim_ok": true,
+    "ok": true,
     "som_errado": [],
-    "ouvido": "31 anos depois, Varginia tem até um memorial duet."
+    "ouvido": "Trinta e um anos depois, Varginha tem até um memorial do Eti..."
   },
   "s10": {
     "nota": 1.0,
