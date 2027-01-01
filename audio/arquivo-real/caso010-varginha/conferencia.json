@@ -56,11 +56,11 @@
     "ouvido": "Caso encerrado, não para todo mundo. Um pesquisador do caso diz que elas conheciam aquele homem."
   },
   "s09": {
-    "nota": 0.83,
+    "nota": 0.82,
     "fim_ok": true,
-    "ok": false,
+    "ok": true,
     "som_errado": [],
-    "ouvido": "Trinta e um anos depois, Barginha tem até o memorial do ET."
+    "ouvido": "31 anos depois, Varginha tem até um memorial do ET."
   },
   "s10": {
     "nota": 1.0,
