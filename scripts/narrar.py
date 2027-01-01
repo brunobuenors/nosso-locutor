@@ -12,7 +12,7 @@ from util import git_salvar, log  # noqa: E402
 
 cfg = json.loads((ROOT / sys.argv[1]).read_text(encoding="utf-8"))
 saida = ROOT / cfg["saida"]; saida.mkdir(parents=True, exist_ok=True)
-VOZES = {n: f"vozes/{n}.wav" for n in ("narrador", "juca", "cida", "juca-antiga")}  # descriptografadas na hora pelo workflow
+VOZES = {n: f"vozes/{n}.wav" for n in ("narrador", "juca", "cida", "juca-antiga", "alicia")}  # descriptografadas na hora pelo workflow
 ref = str(ROOT / cfg.get("referencia", VOZES["narrador"]))
 PRONUNCIA = json.loads((ROOT / "producao" / "pronuncia.json").read_text(encoding="utf-8")) if (ROOT / "producao" / "pronuncia.json").exists() else {}
 so = set(filter(None, (os.environ.get("SOMENTE") or "").replace(" ", "").split(",")))

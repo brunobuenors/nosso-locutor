@@ -1,13 +1,13 @@
 {"saida":"audio/frutalandia/qualquer-coisa","exaggeration":0.7,"cfg":0.45,"temperature":0.7,
 "falas":[
 {"id":"q01","voz":"juca","texto":"Amor, quer comer o quê?"},
-{"id":"q02","voz":"cida","texto":"Ah... qualquer coisa."},
+{"id":"q02","voz":"alicia","texto":"Ah... qualquer coisa."},
 {"id":"q03","voz":"juca","texto":"Uma pizza, então?"},
-{"id":"q04","voz":"cida","texto":"Ai, pizza não."},
+{"id":"q04","voz":"alicia","texto":"Ai, pizza não."},
 {"id":"q05","voz":"juca","texto":"Hambúrguer, pode ser?"},
-{"id":"q06","voz":"cida","texto":"Hambúrguer de novo?"},
+{"id":"q06","voz":"alicia","texto":"Hambúrguer de novo?"},
 {"id":"q07","voz":"juca","texto":"Comida japonesa?"},
-{"id":"q08","voz":"cida","texto":"Hoje não."},
+{"id":"q08","voz":"alicia","texto":"Hoje não."},
 {"id":"q09","voz":"juca","texto":"Então me fala, o que você quer?"},
-{"id":"q10","voz":"cida","exaggeration":0.9,"texto":"Já falei! Qualquer coisa!"}
+{"id":"q10","voz":"alicia","exaggeration":0.9,"texto":"Já falei! Qualquer coisa!"}
 ]}
