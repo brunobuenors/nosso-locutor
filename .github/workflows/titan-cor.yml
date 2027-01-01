@@ -1,0 +1,37 @@
+name: Titan cor (temporario)
+on:
+  push:
+    branches: ["claude/titan-cor"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  cor:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { n: [surf,desc,pov,press,expl,mesa1,lam,tela1,tela2,apaga,busca,robo,mesa2,proa,fim] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "r*", path: f, merge-multiple: true, run-id: "53084770798", github-token: "${{ github.token }}" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy scipy imageio
+          python producao/arquivo-real/titan3d/cor.py ${{ matrix.n }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "g-${{ matrix.n }}", path: entrega, retention-days: 7 }
+  juntar:
+    needs: cor
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "g-*", path: entrega, merge-multiple: true }
+      - run: |
+          cat entrega/*.txt; ls -la entrega
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git checkout -q --orphan rs && git rm -rfq --cached . && git add -f entrega && git commit -qm "Titan: cenas com cor" && git push -q -f origin rs:claude/titan-cor-saida
