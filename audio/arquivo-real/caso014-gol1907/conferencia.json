@@ -7,11 +7,11 @@
     "ouvido": "Dois aviões, a mesma altitude, em sentidos opostos, e o sistema que evitaria a batida não funcionou."
   },
   "s02": {
-    "nota": 0.56,
+    "nota": 0.5,
     "fim_ok": true,
     "ok": false,
     "som_errado": [],
-    "ouvido": "29 de setembro de 2006, voo 1907, da Gol, saindo de Manaus."
+    "ouvido": "29 de setembro de 2006. Vou 1907, da gol saindo de Manaus."
   },
   "s03": {
     "nota": 0.5,
@@ -56,13 +56,11 @@
     "ouvido": "O jato consegue pousar. O avião da Gol, não. Ninguém sobreviveu."
   },
   "s09": {
-    "nota": 1.0,
+    "nota": 0.92,
     "fim_ok": true,
-    "ok": false,
-    "som_errado": [
-      "investigação"
-    ],
-    "ouvido": "A investigação do Senado apontou sete falhas humanas, de pilotos e de controladores."
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "A investigação do Senado apontou 7 falhas humanas, de pilotos e de controladores."
   },
   "s10": {
     "nota": 0.95,
