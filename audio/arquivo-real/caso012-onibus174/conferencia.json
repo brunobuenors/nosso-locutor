@@ -1,0 +1,100 @@
+{
+  "s01": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O Brasil inteiro viu ao vivo e ninguém conseguiu impedir."
+  },
+  "s02": {
+    "nota": 0.7,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "12 de junho de 2000 Dias dos Namorados, Rio de Janeiro."
+  },
+  "s03": {
+    "nota": 0.71,
+    "fim_ok": false,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "2 e 20 da tarde. Um homem armado faz reféns no ônibus da linha 174."
+  },
+  "s04": {
+    "nota": 0.92,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "A polícia cerca. As câmeras chegam, lá dentro, cerca de 10 pessoas."
+  },
+  "s05": {
+    "nota": 0.95,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "No vidro, uma refém é obrigada a escrever com batom, uma ameaça de morte, com hora marcada, 6 da tarde."
+  },
+  "s06": {
+    "nota": 0.86,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "As horas passam."
+  },
+  "s07": {
+    "nota": 0.81,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Ele desce do ônibus. Na frente, como escudo, leva a Jeisa. Professora, 20 anos."
+  },
+  "s08": {
+    "nota": 0.89,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O policial atira e erra o alvo. Giza é atingida. O sequestrador também atira nela. Ela não resiste."
+  },
+  "s09": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Ele foi levado com vida e morreu asfixiado dentro do carro da polícia."
+  },
+  "s10": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Aquele homem, quando menino, tinha sobrevivido a chacina da Candelária."
+  },
+  "s11": {
+    "nota": 0.67,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "Em 2002, os policiais foram absolvidos."
+  },
+  "s12": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "duas mortes e uma pergunta em que momento dava para mudar esse final."
+  },
+  "s13": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "E você, o que acha que deu errado?"
+  },
+  "s14": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Deixe aqui o seu comentário e nos siga para mais vídeos."
+  }
+}
