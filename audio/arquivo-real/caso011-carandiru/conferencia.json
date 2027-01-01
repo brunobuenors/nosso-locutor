@@ -1,0 +1,86 @@
+{
+  "s01": {
+    "nota": 0.8,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Tudo começou com uma briga entre dois presos. Hora depois, 111 homens estavam mortos."
+  },
+  "s02": {
+    "nota": 0.69,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "2 de outubro de 1992, São Paulo, casa de detenção, o Carandiru."
+  },
+  "s03": {
+    "nota": 0.86,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "A briga virou rebelião, no pavilhão 9."
+  },
+  "s04": {
+    "nota": 0.83,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Por volta das 13h30 da tarde, a tropa de choque entra."
+  },
+  "s05": {
+    "nota": 0.88,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Mais de 300 policiais, corredores escuros, celas pequenas."
+  },
+  "s06": {
+    "nota": 0.82,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Quando o silêncio voltou, eram 111 presos mortos, nenhum policial."
+  },
+  "s07": {
+    "nota": 0.75,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "84 deles ainda nem tinham sido condenados."
+  },
+  "s08": {
+    "nota": 0.77,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Mais de 20 anos depois, 74 policiais foram condenados. Nenhum ficou preso."
+  },
+  "s09": {
+    "nota": 0.59,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "Em 2022, veio o indulto. Em 2024, a justiça extinguiu as penas."
+  },
+  "s10": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Os pavilhões foram demolidos. Hoje, naquele lugar, existe um parque."
+  },
+  "s11": {
+    "nota": 0.71,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "111. Você já conhecia essa história?"
+  },
+  "s12": {
+    "nota": 0.14,
+    "fim_ok": false,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "E nos siga para mais histórias."
+  }
+}
