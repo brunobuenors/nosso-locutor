@@ -7,7 +7,7 @@ DEFS='''<defs><radialGradient id="mesa" cx="50%" cy="40%" r="75%"><stop offset="
 <radialGradient id="glow"><stop offset="0%" stop-color="#e8fdff" stop-opacity="0.95"/><stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/></radialGradient></defs>'''
 def t(x,y,s,size,col="#1b2433",font=FB,extra=""):return f'<text x="{x}" y="{y}" text-anchor="middle" font-family="{font}" font-size="{size}" fill="{col}" {extra}>{s}</text>'
 def sv(b,bg=True):return f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920">{DEFS}'+('<rect width="1080" height="1920" fill="url(#mesa)"/>' if bg else '')+b+'</svg>'
-def gera(d,num,linhas,local):
+def gera(d,num,linhas,local,abrir=True):
     os.makedirs(d,exist_ok=True);tam=min([80]+[int(720/(len(l)*.74)) for l in linhas])
     p=f'''<circle cx="540" cy="760" r="420" fill="url(#glow)" opacity="0.5"/>
 <g filter="url(#sh)"><path d="M150,330 h260 l40,50 h480 a20,20 0 0 1 20,20 v900 a20,20 0 0 1 -20,20 h-780 a20,20 0 0 1 -20,-20 v-950 a20,20 0 0 1 20,-20 z" fill="#b8925a"/>
@@ -18,9 +18,11 @@ def gera(d,num,linhas,local):
 {t(540,850,linhas[0],tam)}{t(540,950,linhas[1],tam)}
 {t(542,1040,local,42,"#3b2f1c",FM,"font-weight='bold' letter-spacing='1'")}'''
     c='''<g transform="translate(540,1190) rotate(-8)" opacity="0.93"><rect x="-372" y="-76" width="744" height="140" rx="12" fill="#0b1220" fill-opacity="0.35" stroke="#d62828" stroke-width="11"/>'''+t(0,23,"CONFIDENCIAL",80,"#d62828",FB,"textLength='660' lengthAdjust='spacingAndGlyphs'")+'</g>'
-    for n,b,bg in(('capa',p+c,True),('pasta',p,True),('carimbo',c,False)):
+    # capa do post: pasta ampliada e centralizada (grade do perfil corta em 3:4, y 240-1680); na abertura do video fica mais alta por causa da legenda
+    K=1.2;post=f'<g transform="translate({540-540*K},{960-825*K}) scale({K})">{p+c}</g>'
+    for n,b,bg in(('capa',post,True),('pasta',p,True),('carimbo',c,False)):
         open(f'{d}/{n}.svg','w').write(sv(b,bg));subprocess.run(['rsvg-convert','-w','1080','-h','1920',f'{d}/{n}.svg','-o',f'{d}/{n}.png'],check=True)
-    video(d)
+    if abrir:video(d)
 def video(d,D=2.4,T0=.38):
     """abertura.mov: pasta com zoom leve, carimbo bate em T0, fusao no fim (alfa)"""
     from PIL import Image
