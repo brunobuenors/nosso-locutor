@@ -11,7 +11,7 @@
     "fim_ok": true,
     "ok": false,
     "som_errado": [],
-    "ouvido": "2 de outubro de 1992, São Paulo, casa de detenção, o Carandiru."
+    "ouvido": "2 de outubro de 1992, São Paulo, Casa de Detenção, o Carandiru."
   },
   "s03": {
     "nota": 0.86,
@@ -77,10 +77,10 @@
     "ouvido": "111. Você já conhecia essa história?"
   },
   "s12": {
-    "nota": 0.14,
-    "fim_ok": false,
-    "ok": false,
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
     "som_errado": [],
-    "ouvido": "E nos siga para mais histórias."
+    "ouvido": "E você, o que acha, foi feita justiça?"
   }
 }
