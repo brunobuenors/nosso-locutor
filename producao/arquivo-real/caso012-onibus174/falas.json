@@ -1,0 +1,60 @@
+{
+ "saida": "audio/arquivo-real/caso012-onibus174",
+ "exaggeration": 0.3,
+ "cfg": 0.3,
+ "temperature": 0.5,
+ "falas": [
+  {
+   "id": "s01",
+   "texto": "O Brasil inteiro viu, ao vivo. E ninguém conseguiu impedir."
+  },
+  {
+   "id": "s02",
+   "texto": "Doze de junho de dois mil. Dia dos Namorados. Rio de Janeiro."
+  },
+  {
+   "id": "s03",
+   "texto": "Duas e vinte da tarde. Um homem armado faz reféns no ônibus da linha cento e setenta e quatro."
+  },
+  {
+   "id": "s04",
+   "texto": "A polícia cerca. As câmeras chegam. Lá dentro, cerca de dez pessoas."
+  },
+  {
+   "id": "s05",
+   "texto": "No vidro, uma refém é obrigada a escrever, com batom, uma ameaça de morte. Com hora marcada: seis da tarde."
+  },
+  {
+   "id": "s06",
+   "texto": "As horas passam. Escurece."
+  },
+  {
+   "id": "s07",
+   "texto": "Ele desce do ônibus. Na frente, como escudo, leva Geísa. Professora. Vinte anos."
+  },
+  {
+   "id": "s08",
+   "texto": "Um policial atira, e erra o alvo. Geísa é atingida. O sequestrador também atira nela. Ela não resiste."
+  },
+  {
+   "id": "s09",
+   "texto": "Ele foi levado com vida. E morreu asfixiado, dentro do carro da polícia."
+  },
+  {
+   "id": "s10",
+   "texto": "Aquele homem, quando menino, tinha sobrevivido à chacina da Candelária."
+  },
+  {
+   "id": "s11",
+   "texto": "Em dois mil e dois, os policiais foram absolvidos."
+  },
+  {
+   "id": "s12",
+   "texto": "Duas mortes. E uma pergunta: em que momento dava para mudar esse final?"
+  },
+  {
+   "id": "s13",
+   "texto": "E nos siga para mais histórias."
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "saida": "audio/arquivo-real/caso013-kiss",
+ "exaggeration": 0.3,
+ "cfg": 0.3,
+ "temperature": 0.5,
+ "falas": [
+  {
+   "id": "s01",
+   "texto": "Eram jovens, numa festa de universidade. Em poucos minutos, a saída sumiu na fumaça."
+  },
+  {
+   "id": "s02",
+   "texto": "Vinte e sete de janeiro de dois mil e treze. Santa Maria, Rio Grande do Sul. Boate Kiss."
+  },
+  {
+   "id": "s03",
+   "texto": "Por volta das três da manhã, a banda acende um artefato pirotécnico no palco. As faíscas chegam ao teto."
+  },
+  {
+   "id": "s04",
+   "texto": "O teto tinha espuma. E a espuma, queimando, soltou uma fumaça tóxica."
+  },
+  {
+   "id": "s05",
+   "texto": "Só havia uma porta de saída. Muita gente não conseguiu chegar até ela."
+  },
+  {
+   "id": "s06",
+   "texto": "Duzentas e quarenta e duas pessoas morreram. Mais de seiscentas ficaram feridas."
+  },
+  {
+   "id": "s07",
+   "texto": "Do lado de fora, famílias ligavam, sem parar, para os filhos."
+  },
+  {
+   "id": "s08",
+   "texto": "Quatro pessoas foram condenadas. Em dois mil e vinte e cinco, o Supremo manteve as condenações."
+  },
+  {
+   "id": "s09",
+   "texto": "Depois da Kiss, o Brasil criou uma lei mais dura contra incêndio em casas de festa."
+  },
+  {
+   "id": "s10",
+   "texto": "Quando entrar em um lugar fechado, olhe onde fica a saída. Esse gesto pode salvar a sua vida."
+  },
+  {
+   "id": "s11",
+   "texto": "Pelos duzentos e quarenta e dois."
+  },
+  {
+   "id": "s12",
+   "texto": "E nos siga para mais histórias."
+  }
+ ]
+}

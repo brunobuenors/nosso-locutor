@@ -1,0 +1,56 @@
+{
+ "saida": "audio/arquivo-real/caso011-carandiru",
+ "exaggeration": 0.3,
+ "cfg": 0.3,
+ "temperature": 0.5,
+ "falas": [
+  {
+   "id": "s01",
+   "texto": "Tudo começou com uma briga entre dois presos. Horas depois, cento e onze homens estavam mortos."
+  },
+  {
+   "id": "s02",
+   "texto": "Dois de outubro de mil novecentos e noventa e dois. São Paulo. Casa de Detenção, o Carandiru."
+  },
+  {
+   "id": "s03",
+   "texto": "A briga virou rebelião, no Pavilhão Nove."
+  },
+  {
+   "id": "s04",
+   "texto": "Por volta das três e meia da tarde, a tropa de choque entra."
+  },
+  {
+   "id": "s05",
+   "texto": "Mais de trezentos policiais. Corredores escuros. Celas pequenas."
+  },
+  {
+   "id": "s06",
+   "texto": "Quando o silêncio voltou, eram cento e onze presos mortos. Nenhum policial."
+  },
+  {
+   "id": "s07",
+   "texto": "Oitenta e quatro deles ainda nem tinham sido condenados."
+  },
+  {
+   "id": "s08",
+   "texto": "Mais de vinte anos depois, setenta e quatro policiais foram condenados. Nenhum ficou preso."
+  },
+  {
+   "id": "s09",
+   "texto": "Em dois mil e vinte e dois, veio o indulto. Em dois mil e vinte e quatro, a Justiça extinguiu as penas."
+  },
+  {
+   "id": "s10",
+   "texto": "Os pavilhões foram demolidos. Hoje, naquele lugar, existe um parque."
+  },
+  {
+   "id": "s11",
+   "texto": "Cento e onze. Você já conhecia essa história?"
+  },
+  {
+   "id": "s12",
+   "texto": "E nos siga para mais histórias."
+  }
+ ]
+}
