@@ -1,0 +1,93 @@
+{
+  "s01": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Era inverno em Tóquio, a neve caía e todo mundo corria para casa, menos ele."
+  },
+  "s02": {
+    "nota": 0.96,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O nome dele era Hattco. Todo dia, ele levava o dono até a estação de trem, e no fim da tarde, voltava para buscar."
+  },
+  "s03": {
+    "nota": 0.93,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O dono era o professor Ugenon. Eles ficaram juntos por pouco mais de um ano."
+  },
+  "s04": {
+    "nota": 0.67,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "21 de maio de 1925. O professor passou mal no trabalho e morreu."
+  },
+  "s05": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Naquela tarde, o trem chegou, as pessoas saíram, ele não."
+  },
+  "s06": {
+    "nota": 0.91,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Haticou voltou no dia seguinte, e no outro, e no outro."
+  },
+  "s07": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Deram a ele novas casas. Ele fugia e voltava para a estação."
+  },
+  "s08": {
+    "nota": 0.94,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Veio o verão, vieram as folhas secas, veio a neve, de novo, por quase 10 anos."
+  },
+  "s09": {
+    "nota": 0.76,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Em 1934, fizeram uma estátua dele e ele estava lá na inauguração."
+  },
+  "s10": {
+    "nota": 0.94,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "No ano seguinte, Ratco foi encontrado sem vida, numa rua perto da estação. Ele esperou até o fim."
+  },
+  "s11": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Hoje, a estátua continua em frente à estação e virou ponto de encontro."
+  },
+  "s12": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "E você já teve um amigo assim?"
+  },
+  "s13": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Deixe aqui o seu comentário e nos siga para mais vídeos."
+  }
+}
