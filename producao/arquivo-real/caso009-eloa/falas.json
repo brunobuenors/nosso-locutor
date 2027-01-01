@@ -1,0 +1,64 @@
+{
+ "saida": "audio/arquivo-real/caso009-eloa",
+ "exaggeration": 0.3,
+ "cfg": 0.3,
+ "temperature": 0.5,
+ "falas": [
+  {
+   "id": "s01",
+   "texto": "Uma menina de quinze anos fazia um trabalho de escola em casa. Cinco dias depois, o Brasil inteiro sabia o nome dela."
+  },
+  {
+   "id": "s02",
+   "texto": "Treze de outubro de dois mil e oito. Santo André, São Paulo."
+  },
+  {
+   "id": "s03",
+   "texto": "Eloá estava com três amigos, quando o ex-namorado entrou armado. Ele não aceitava o fim."
+  },
+  {
+   "id": "s04",
+   "texto": "Na primeira noite, ele soltou os dois meninos. Ficaram Eloá e a amiga, Nayara."
+  },
+  {
+   "id": "s05",
+   "texto": "Lá fora, chegaram a polícia e as câmeras."
+  },
+  {
+   "id": "s06",
+   "texto": "No terceiro dia, um programa de TV ligou para o apartamento, ao vivo."
+  },
+  {
+   "id": "s07",
+   "texto": "O criminoso falou para o país, enquanto a polícia tentava negociar."
+  },
+  {
+   "id": "s08",
+   "texto": "Nayara já tinha sido libertada. Mas, no quarto dia, ela voltou para ajudar a amiga. E ficou presa de novo."
+  },
+  {
+   "id": "s09",
+   "texto": "Sexta-feira, seis da tarde. Cem horas de sequestro. A polícia invade. Ele atira nas duas."
+  },
+  {
+   "id": "s10",
+   "texto": "Nayara sobreviveu. Eloá, não."
+  },
+  {
+   "id": "s11",
+   "texto": "Ele foi condenado a noventa e oito anos. Depois, a pena caiu para trinta e nove."
+  },
+  {
+   "id": "s12",
+   "texto": "Ficou uma pergunta: quem estava ali para salvar, e quem estava ali para assistir?"
+  },
+  {
+   "id": "s13",
+   "texto": "Se alguém não aceita o fim e ameaça você, ligue cento e oitenta. Em perigo, um nove zero."
+  },
+  {
+   "id": "s14",
+   "texto": "E nos siga para mais histórias."
+  }
+ ]
+}
