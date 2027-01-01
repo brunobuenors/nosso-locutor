@@ -23,7 +23,7 @@ jobs:
         run: |
           mkdir -p saida
           P=producao/arquivo-real/titanic3d
-          G=$(python -c "import json;T=json.load(open('$P/tempos.json'));q=[i for i in range(2940) if any(a-1e-6<=i/24<b-1e-6 for _,a,b in T)];print(','.join(map(str,q[${{ matrix.n }}::20])))")
+          G=$(python -c "import json;T=json.load(open('$P/tempos.json'));q=[i for i in range(2940) if any(a-1e-6<=i/24<b-1e-6 for m_,a,b in T if m_ in ('raspa','botes','todos'))];print(','.join(map(str,q[${{ matrix.n }}::20])))")
           python $P/cena7.py 864 1536 16 $G $PWD/saida 2>&1 | grep -E '^Q|rror|ERRO|line' || true
           ls saida | wc -l
       - if: always()

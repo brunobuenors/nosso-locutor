@@ -115,7 +115,7 @@ def navio(tipo='t',mt=None,so_frente=False,superes=True):
                 tubo((a[0],a[1],a[2]+.55),(b[0],b[1],b[2]+.55),.045,.045,m['bc'],A,6);tubo((a[0],a[1],a[2]+1.05),(b[0],b[1],b[2]+1.05),.055,.055,m['bc'],A,6);tubo(a,(a[0],a[1],a[2]+1.05),.05,.05,m['bc'],A,6)
         J['botes']=[]
         for l in(-1,1):
-            for y,k in((56,0),(45.5,0),(35,0),(24.5,0),(-22,0),(-32.5,1),(-43,1),(-53.5,1)):
+            for y,k in((45.5,0),(35,0),(24.5,0),(-22,0),(-32.5,1),(-43,1),(-53.5,1)):
                 o=bote_obj();o.parent=PP[k];o.location=(l*13.1,y,20.4);J['botes'].append(o)
                 for d in(-3.4,3.4):tubo((l*12.2,y+d,19.6),(l*12.5,y+d,22.6),.10,.09,m['bc'],PP[k],8);tubo((l*12.5,y+d,22.6),(l*13.6,y+d,23.0),.09,.07,m['bc'],PP[k],8)
     if not so_frente and not mt:

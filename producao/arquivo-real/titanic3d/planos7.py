@@ -3,6 +3,10 @@ sol.hide_render=False
 def neve_mar(cp,u):
     g_=np.random.default_rng(77);n=3000;p=g_.uniform(-1,1,(n,3))*[46,46,24]+[15,170,18]+np.array([.25*u,.1*u,-.22*u]);d=np.linalg.norm(p-cp,axis=1);s_=g_.uniform(.012,.035,n);k_=d>7
     return pontos(p[k_],s_[k_],NVM,'nv')
+def GX():
+    # encosta o gelo no casco sem atravessar: ponto mais proximo fica a 0,5 m da borda
+    if 'gx' not in D:D['gx']=14.6-min(v.co.x for v in D['ice'].data.vertices if v.co.z+2>-1)
+    return D['gx']
 def lascas(u,y):
     g_=np.random.default_rng(8);n=420;t0=g_.uniform(.6,3.2,n);w=u-t0;k_=(w>0)&(w<2.2);p=np.stack([g_.uniform(12.5,15.5,n)-g_.uniform(.5,3.2,n)*w,g_.uniform(104,132,n)+0*w+(y*0),g_.uniform(18,27,n)-4.9*w*w],1);yy=p[:,1]+0;p[:,2]=np.maximum(p[:,2],14.35);p=p[k_]
     if len(p)<1:return None
@@ -51,7 +55,7 @@ def cena(n,u,d):
     if n=='desvia':
         amb(**{**NT,'expo':1.5,'sun':.6,'srot':(52,0,150)});J=D['nav'];yw=.05+.17*sm;p=Vector((-10-4*k,-70+11*u*1.6,0));navp(J,p,yw);luzes(J,1);D['espM'].inputs['Location'].default_value=(0,u*8,0);D['ice'].location=(33,118,0);cam.lens=27;c_=Vector((105-10*k,285-12*k,96-6*k));return olhar(c_,(14,62+8*k,8),0)
     if n=='raspa':
-        amb(**{**NT,'expo':1.55,'sun':.75,'srot':(60,0,-60)});J=D['nav'];y=11*u;navp(J,(0,y,0));luzes(J,.8);D['ice'].location=(39,118+4,2);D['espM'].inputs['Location'].default_value=(0,u*5.5,0)
+        amb(**{**NT,'expo':1.55,'sun':.75,'srot':(60,0,-60)});J=D['nav'];y=11*u;navp(J,(0,y,0));luzes(J,.8);D['ice'].location=(GX(),118+4,2);D['espM'].inputs['Location'].default_value=(0,u*5.5,0)
         tr=float(ss(.7,1.2,u))*(1-float(ss(3.0,4.2,u)));cam.lens=24;c_=Vector((3.5,y+99,17.1))+mao(u,1.0)+tremor(u,.10*tr,.6);al=Vector((22+3*k,y+113-13*k,15.5+3*k));EF.append(lambda cp,ca:lascas(u,y));return olhar(c_,al,.03*math.sin(u*2.3)*(1+tr))
     if n=='raiox':
         amb(**{**BREU,'expo':.35});J=D['rxn'];tr=-.075*float(ss(7.2,11.3,u));J['raiz'].rotation_euler=(tr,0,0);J['raiz'].location=(0,0,0);cam.lens=30
