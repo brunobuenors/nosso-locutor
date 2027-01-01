@@ -4,7 +4,7 @@
     "fim_ok": true,
     "ok": true,
     "som_errado": [],
-    "ouvido": "Amor, quer comer o quê?"
+    "ouvido": "Amor, você quer comer o quê?"
   },
   "q02": {
     "nota": 1.0,
@@ -28,11 +28,11 @@
     "ouvido": "Ai, pizza, não!"
   },
   "q05": {
-    "nota": 0.67,
+    "nota": 1.0,
     "fim_ok": true,
-    "ok": false,
+    "ok": true,
     "som_errado": [],
-    "ouvido": "Hamborguer, pode ser!"
+    "ouvido": "Um hambúrguer pode ser."
   },
   "q06": {
     "nota": 1.0,
