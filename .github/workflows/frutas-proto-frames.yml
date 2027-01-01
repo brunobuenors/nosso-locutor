@@ -1,0 +1,64 @@
+name: Frutalandia Blender frames-guia (3 frames)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: frutas-proto-frames
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar Modal e conferir gasto do mes
+        run: |
+          if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then
+            echo "::error::Faltam segredos MODAL"; exit 1; fi
+          pip install -q modal==1.7.0
+          modal billing report --for "this month" --json > gasto_antes.json
+          python - <<'PYEOF'
+          import json,sys
+          d=json.load(open("gasto_antes.json"))
+          itens=d if isinstance(d,list) else d.get("items",d.get("data",[]))
+          total=sum(float(i.get("cost") or 0) for i in itens)
+          print(f"GASTO_ANTES_MES US$ {total:.2f} SOBRA_EST_CREDITO30 US$ {30-total:.2f}")
+          if total>29.0:
+              print("::error::Gasto do mes acima de US$29, frames nao cabem no credito. Abortando.")
+              sys.exit(1)
+          PYEOF
+      - name: Renderizar 3 frames-guia no Modal (Eevee, timeout duro 900s)
+        run: modal run scripts/frutas_proto_frames.py
+      - name: Gasto depois
+        if: always()
+        run: |
+          modal billing report --for "this month" --json > gasto_depois.json || exit 0
+          python - <<'PYEOF'
+          import json
+          def total(f):
+              d=json.load(open(f)); itens=d if isinstance(d,list) else d.get("items",d.get("data",[]))
+              return sum(float(i.get("cost") or 0) for i in itens)
+          a,d=total("gasto_antes.json"),total("gasto_depois.json")
+          print(f"GASTO_DEPOIS_MES US$ {d:.2f} CUSTO_FRAMES_BILLING US$ {d-a:.2f} SOBRA_EST US$ {30-d:.2f}")
+          PYEOF
+      - name: Salvar frames no repositorio
+        if: always()
+        run: |
+          git config user.name "nosso-locutor-bot"
+          git config user.email "nosso-locutor-bot@users.noreply.github.com"
+          git add -A video || true
+          git diff --cached --quiet && echo "Nada novo" && exit 0
+          git commit -m "frutalandia: frames-guia prototipo blender"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
