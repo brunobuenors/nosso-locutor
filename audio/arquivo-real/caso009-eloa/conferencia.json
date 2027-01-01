@@ -70,11 +70,11 @@
     "ouvido": "Nayara sobreviveu. Eloá, não."
   },
   "s11": {
-    "nota": 0.71,
+    "nota": 0.59,
     "fim_ok": false,
     "ok": false,
     "som_errado": [],
-    "ouvido": "Ele foi condenado a 98 anos. Depois, a pena caiu para 39."
+    "ouvido": "Ele foi condenado a 98 anos. Depois, apenas caiu para 39."
   },
   "s12": {
     "nota": 1.0,
@@ -84,11 +84,11 @@
     "ouvido": "Ficou uma pergunta, quem estava ali para salvar e quem estava ali para assistir?"
   },
   "s13": {
-    "nota": 0.69,
+    "nota": 0.76,
     "fim_ok": false,
     "ok": false,
     "som_errado": [],
-    "ouvido": "Se alguém não aceita o fim e ameaça você, ligue 180 em perigo 1-9-0. Buu!"
+    "ouvido": "Se alguém não aceita o fim e ameaça você, ligue 180. Em perigo, um 9-0."
   },
   "s14": {
     "nota": 1.0,
