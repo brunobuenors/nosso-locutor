@@ -1,0 +1,60 @@
+{
+ "saida": "audio/arquivo-real/caso014-gol1907",
+ "exaggeration": 0.3,
+ "cfg": 0.3,
+ "temperature": 0.5,
+ "falas": [
+  {
+   "id": "s01",
+   "texto": "Dois aviões. A mesma altitude. Em sentidos opostos. E o sistema que evitaria a batida não funcionou."
+  },
+  {
+   "id": "s02",
+   "texto": "Vinte e nove de setembro de dois mil e seis. Voo mil novecentos e sete, da Gol, saindo de Manaus."
+  },
+  {
+   "id": "s03",
+   "texto": "Cento e cinquenta e quatro pessoas a bordo."
+  },
+  {
+   "id": "s04",
+   "texto": "No sentido contrário, vem um jato executivo, o Legacy, a caminho dos Estados Unidos."
+  },
+  {
+   "id": "s05",
+   "texto": "O jato leva um aparelho chamado transponder. É ele que mostra a altitude ao controle, e ajuda a evitar colisões. Naquele dia, ele parou de transmitir, por quase uma hora."
+  },
+  {
+   "id": "s06",
+   "texto": "Em terra, o controle não corrige a altitude."
+  },
+  {
+   "id": "s07",
+   "texto": "Sobre a floresta amazônica, a asa do jato corta a asa do Boeing."
+  },
+  {
+   "id": "s08",
+   "texto": "O jato consegue pousar. O avião da Gol, não. Ninguém sobreviveu."
+  },
+  {
+   "id": "s09",
+   "texto": "A investigação do Senado apontou sete falhas humanas. De pilotos, e de controladores."
+  },
+  {
+   "id": "s10",
+   "texto": "Os dois pilotos do jato foram condenados a três anos, em regime aberto. Dez anos depois, ainda não tinham cumprido a pena."
+  },
+  {
+   "id": "s11",
+   "texto": "Cento e cinquenta e quatro vidas. E uma corrente de erros."
+  },
+  {
+   "id": "s12",
+   "texto": "E você, o que acha? Qual foi o erro mais grave?"
+  },
+  {
+   "id": "s13",
+   "texto": "Deixe aqui o seu comentário, e nos siga para mais vídeos."
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "saida": "audio/arquivo-real/caso015-voepass2283",
+ "exaggeration": 0.3,
+ "cfg": 0.3,
+ "temperature": 0.5,
+ "falas": [
+  {
+   "id": "s01",
+   "texto": "O Brasil viu, pelo celular, um avião cair girando. Mas os avisos tinham começado bem antes."
+  },
+  {
+   "id": "s02",
+   "texto": "Nove de agosto de dois mil e vinte e quatro. Voo da Voepass, de Cascavel para Guarulhos."
+  },
+  {
+   "id": "s03",
+   "texto": "Sessenta e duas pessoas a bordo."
+  },
+  {
+   "id": "s04",
+   "texto": "Lá em cima, o frio é intenso. O gelo começa a grudar nas asas."
+  },
+  {
+   "id": "s05",
+   "texto": "O sistema que tira o gelo falha, logo no começo do voo. Mesmo assim, o avião mantém a rota."
+  },
+  {
+   "id": "s06",
+   "texto": "Com gelo, a asa perde a força que segura o avião no ar. E a velocidade vai caindo."
+  },
+  {
+   "id": "s07",
+   "texto": "Na cabine, oito alertas. Segundo o relatório, foram ignorados."
+  },
+  {
+   "id": "s08",
+   "texto": "O avião perde sustentação, e cai em Vinhedo, no interior de São Paulo. Ninguém sobreviveu."
+  },
+  {
+   "id": "s09",
+   "texto": "Em dois mil e vinte e seis, saiu o relatório final. E ele não aponta um culpado só."
+  },
+  {
+   "id": "s10",
+   "texto": "Falhas dos pilotos. Falhas de manutenção. Uma empresa com segurança frágil. E uma fiscalização que não foi suficiente."
+  },
+  {
+   "id": "s11",
+   "texto": "Naquele dia, o avião decolou com dez itens sem funcionar."
+  },
+  {
+   "id": "s12",
+   "texto": "E você, tem medo de voar? O que faria, se soubesse disso antes?"
+  },
+  {
+   "id": "s13",
+   "texto": "Deixe aqui o seu comentário, e nos siga para mais vídeos."
+  }
+ ]
+}
