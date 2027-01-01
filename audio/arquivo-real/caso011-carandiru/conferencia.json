@@ -21,11 +21,11 @@
     "ouvido": "A briga virou rebelião, no pavilhão 9."
   },
   "s04": {
-    "nota": 0.83,
+    "nota": 0.82,
     "fim_ok": true,
     "ok": true,
     "som_errado": [],
-    "ouvido": "Por volta das 13h30 da tarde, a tropa de choque entra."
+    "ouvido": "Por volta das 15 e 30, a tropa de choque entra."
   },
   "s05": {
     "nota": 0.88,
@@ -82,5 +82,12 @@
     "ok": true,
     "som_errado": [],
     "ouvido": "E você, o que acha, foi feita justiça?"
+  },
+  "s13": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Deixe aqui o seu comentário e nos siga para mais vídeos."
   }
 }
