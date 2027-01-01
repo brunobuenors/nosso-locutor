@@ -1,0 +1,60 @@
+name: kiss completo (temporario)
+on:
+  push:
+    branches: ["claude/kiss-completo"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: { n: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libgl1 libegl1 libxkbcommon0 libsm6 libxi6 libxrender1 libxfixes3 libxxf86vm1 >/dev/null
+          pip install -q bpy==5.3.1 numpy
+          mkdir -p saida
+          timeout 320m python producao/arquivo-real/kiss-3d/cena.py 648 1152 32 $(python -c "print(','.join(map(str,__import__('json').load(open('producao/arquivo-real/kiss-3d/quadros.json'))[${{ matrix.n }}::18])))") $GITHUB_WORKSPACE/saida 2>&1 | grep -E '^Q|rror|ERRO|line' || true
+          ls saida | wc -l
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "r${{ matrix.n }}", path: saida, retention-days: 7 }
+  cor:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { n: [festa,fachada,palco,teto,fumaca,lanternas,celulares,stf,lei,olhe,flores,placa,fim] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "r*", path: f, merge-multiple: true, run-id: 53176060430, github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "r*", path: f, merge-multiple: true }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy scipy imageio
+          python producao/arquivo-real/kiss-3d/cor.py ${{ matrix.n }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "g-${{ matrix.n }}", path: entrega, retention-days: 7 }
+  juntar:
+    needs: cor
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "g-*", path: entrega, merge-multiple: true }
+      - run: |
+          cat entrega/*.txt
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git checkout -q --orphan rs && git rm -rfq --cached . && git add -f entrega && git commit -qm "Caso 009: cenas" && git push -q -f origin rs:claude/kiss-completo-cenas
