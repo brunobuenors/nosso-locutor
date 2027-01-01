@@ -1,0 +1,60 @@
+{
+ "saida": "audio/arquivo-real/caso016-hachiko",
+ "exaggeration": 0.35,
+ "cfg": 0.3,
+ "temperature": 0.5,
+ "falas": [
+  {
+   "id": "s01",
+   "texto": "Era inverno em Tóquio. A neve caía, e todo mundo corria para casa. Menos ele."
+  },
+  {
+   "id": "s02",
+   "texto": "O nome dele era Hachiko. Todo dia, ele levava o dono até a estação de trem. E, no fim da tarde, voltava para buscar."
+  },
+  {
+   "id": "s03",
+   "texto": "O dono era o professor Ueno. Eles ficaram juntos por pouco mais de um ano."
+  },
+  {
+   "id": "s04",
+   "texto": "Vinte e um de maio de mil novecentos e vinte e cinco. O professor passou mal no trabalho, e morreu."
+  },
+  {
+   "id": "s05",
+   "texto": "Naquela tarde, o trem chegou. As pessoas saíram. Ele não."
+  },
+  {
+   "id": "s06",
+   "texto": "Hachiko voltou no dia seguinte. E no outro. E no outro."
+  },
+  {
+   "id": "s07",
+   "texto": "Deram a ele novas casas. Ele fugia, e voltava para a estação."
+  },
+  {
+   "id": "s08",
+   "texto": "Veio o verão. Vieram as folhas secas. Veio a neve, de novo. Por quase dez anos."
+  },
+  {
+   "id": "s09",
+   "texto": "Em mil novecentos e trinta e quatro, fizeram uma estátua dele. E ele estava lá, na inauguração."
+  },
+  {
+   "id": "s10",
+   "texto": "No ano seguinte, Hachiko foi encontrado sem vida, numa rua perto da estação. Ele esperou até o fim."
+  },
+  {
+   "id": "s11",
+   "texto": "Hoje, a estátua continua em frente à estação. E virou ponto de encontro."
+  },
+  {
+   "id": "s12",
+   "texto": "E você, já teve um amigo assim?"
+  },
+  {
+   "id": "s13",
+   "texto": "Deixe aqui o seu comentário, e nos siga para mais vídeos."
+  }
+ ]
+}
