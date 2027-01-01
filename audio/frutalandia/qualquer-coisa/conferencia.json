@@ -1,0 +1,72 @@
+{
+  "q01": {
+    "nota": 0.8,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "Amor, quero comer o quê?"
+  },
+  "q02": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Ah, qualquer coisa."
+  },
+  "q03": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Uma pizza, então."
+  },
+  "q04": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Ai, pizza, não!"
+  },
+  "q05": {
+    "nota": 0.5,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "Eu vou ver, pode ser?"
+  },
+  "q06": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Hambúrguer de novo?"
+  },
+  "q07": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Comida japonesa?"
+  },
+  "q08": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Hoje não."
+  },
+  "q09": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Então me fala, o que você quer?"
+  },
+  "q10": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Já falei! Qualquer coisa!"
+  }
+}
