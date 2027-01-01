@@ -7,11 +7,11 @@
     "ouvido": "eram jovens, numa festa de universidade, em poucos minutos, a saída sumiu na fumaça."
   },
   "s02": {
-    "nota": 0.65,
+    "nota": 0.71,
     "fim_ok": true,
     "ok": false,
     "som_errado": [],
-    "ouvido": "27 de janeiro de 2013, Santa Maria Rio Grande do Sul, Boate-Quiz."
+    "ouvido": "27 de janeiro de 2013. Santa Maria, Rio Grande do Sul. Boate Kiss."
   },
   "s03": {
     "nota": 0.95,
@@ -56,11 +56,11 @@
     "ouvido": "Quatro pessoas foram condenadas. Em 2025, o Supremo manteve as condenações."
   },
   "s09": {
-    "nota": 0.94,
+    "nota": 0.9,
     "fim_ok": true,
     "ok": true,
     "som_errado": [],
-    "ouvido": "Depois da quiz, o Brasil criou uma lei mais dura contra incêndio em casas de festa."
+    "ouvido": "Depois daqui, o Brasil criou uma lei mais dura contra incêndio em casas de festa."
   },
   "s10": {
     "nota": 1.0,
