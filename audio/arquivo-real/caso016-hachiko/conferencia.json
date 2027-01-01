@@ -11,14 +11,14 @@
     "fim_ok": true,
     "ok": true,
     "som_errado": [],
-    "ouvido": "O nome dele era Hattco. Todo dia, ele levava o dono até a estação de trem e no fim da tarde, voltava para buscar."
+    "ouvido": "O nome dele era Rático. Todo dia, ele levava o dono até a estação de trem, e no fim da tarde, voltava para buscar."
   },
   "s03": {
-    "nota": 0.93,
+    "nota": 1.0,
     "fim_ok": true,
     "ok": true,
     "som_errado": [],
-    "ouvido": "O dono era o professor Ukenu. Eles ficaram juntos por pouco mais de um ano."
+    "ouvido": "O dono era professor na universidade, eles ficaram juntos por pouco mais de um ano."
   },
   "s04": {
     "nota": 0.67,
@@ -35,11 +35,11 @@
     "ouvido": "Naquela tarde, o trem chegou, as pessoas saíram, ele não."
   },
   "s06": {
-    "nota": 1.0,
+    "nota": 0.89,
     "fim_ok": true,
     "ok": true,
     "som_errado": [],
-    "ouvido": "e ele voltou no dia seguinte, e no outro, e no outro."
+    "ouvido": "E ele voltou no dia seguinte, e no outro, e no outro, e no ou..."
   },
   "s07": {
     "nota": 1.0,
@@ -63,11 +63,11 @@
     "ouvido": "Em 1934, fizeram uma estátua dele e ele estava lá na inauguração."
   },
   "s10": {
-    "nota": 0.94,
+    "nota": 1.0,
     "fim_ok": true,
     "ok": true,
     "som_errado": [],
-    "ouvido": "No ano seguinte, Hattco foi encontrado sem vida, numa rua perto da estação. Ele esperou até o fim."
+    "ouvido": "No ano seguinte, ele foi encontrado sem vida, numa rua perto da estação. Esperou até o fim."
   },
   "s11": {
     "nota": 1.0,
