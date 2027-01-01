@@ -1,0 +1,79 @@
+{
+  "s01": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Três jovens voltam para casa. No meio do caminho, elas veem uma coisa agachada perto do muro e saem correndo."
+  },
+  "s02": {
+    "nota": 0.57,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "20 de janeiro de 1996, Varginha Minas Gerais."
+  },
+  "s03": {
+    "nota": 0.94,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Elas contaram que não era a gente, nem bicho."
+  },
+  "s04": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "A história correu a cidade, depois o Brasil, depois o mundo."
+  },
+  "s05": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Aí vieram os boatos, diziam que o exército tinha capturado a criatura, que caminhões saíram de lá com ela escondida."
+  },
+  "s06": {
+    "nota": 0.86,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O exército abriu um inquérito, 600 páginas."
+  },
+  "s07": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "E a conclusão foi outra, elas teriam visto um homem agachado no meio da chuva e não havia sinal de captura nenhuma."
+  },
+  "s08": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Caso encerrado, não para todo mundo. Um pesquisador do caso diz que elas conheciam aquele homem."
+  },
+  "s09": {
+    "nota": 0.57,
+    "fim_ok": false,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "31 anos depois, Varginia tem até um memorial duet."
+  },
+  "s10": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "E você acredita nelas ou no inquérito?"
+  },
+  "s11": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "E nos siga para mais histórias."
+  }
+}
