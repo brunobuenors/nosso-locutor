@@ -1,0 +1,93 @@
+{
+  "s01": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O Brasil viu pelo celular um avião cair girando, mas os avisos tinham começado bem antes."
+  },
+  "s02": {
+    "nota": 0.62,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "9 de agosto de 2024, voo da Voipás, de Cascavel para Guarulhos."
+  },
+  "s03": {
+    "nota": 0.6,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "62 pessoas a bordo."
+  },
+  "s04": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Lá em cima, o frio é intenso, o gelo começa a grudar nas asas."
+  },
+  "s05": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O sistema que tira o gelo falha logo no começo do voo, mesmo assim, o avião mantém a rota."
+  },
+  "s06": {
+    "nota": 0.91,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Congelo, a asa perde a força que segura o avião no ar e a velocidade vai caindo."
+  },
+  "s07": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Na cabine Oito Alertas, segundo o relatório, foram ignorados."
+  },
+  "s08": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O avião perde sustentação e cai em vinhedo, no interior de São Paulo. Ninguém sobreviveu."
+  },
+  "s09": {
+    "nota": 0.77,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Em 2026 saiu o relatório final e ele não aponta um culpado só."
+  },
+  "s10": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "falhas dos pilotos, falhas de manutenção, uma empresa com segurança frágil e uma fiscalização que não foi suficiente."
+  },
+  "s11": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Naquele dia, o avião decolou com dez itens sem funcionar."
+  },
+  "s12": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "E você tem medo de voar o que faria se soubesse disso antes?"
+  },
+  "s13": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Deixe aqui o seu comentário e nos siga para mais vídeos."
+  }
+}
