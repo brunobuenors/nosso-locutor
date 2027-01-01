@@ -28,11 +28,11 @@
     "ouvido": "Ai, pizza, não!"
   },
   "q05": {
-    "nota": 0.0,
-    "fim_ok": false,
+    "nota": 0.67,
+    "fim_ok": true,
     "ok": false,
     "som_errado": [],
-    "ouvido": "Eu sou o Borguer, Patser!"
+    "ouvido": "Hamborguer, pode ser!"
   },
   "q06": {
     "nota": 1.0,
