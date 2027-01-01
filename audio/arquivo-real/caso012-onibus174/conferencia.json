@@ -7,18 +7,18 @@
     "ouvido": "O Brasil inteiro viu ao vivo e ninguém conseguiu impedir."
   },
   "s02": {
-    "nota": 0.55,
-    "fim_ok": false,
-    "ok": false,
+    "nota": 0.81,
+    "fim_ok": true,
+    "ok": true,
     "som_errado": [],
-    "ouvido": "12 de junho de 2000 Dias dos Namorados, Rio de Janeiro, nem tentaram ama, bente e citei."
+    "ouvido": "Era 12 de junho de 2000 dia dos namorados, no Rio de Janeiro."
   },
   "s03": {
-    "nota": 0.62,
-    "fim_ok": false,
-    "ok": false,
+    "nota": 0.82,
+    "fim_ok": true,
+    "ok": true,
     "som_errado": [],
-    "ouvido": "Um homem armado faz reféns no ônibus da linha 174."
+    "ouvido": "2 e 20 da tarde. Um homem armado faz reféns no ônibus da linha. Um sete-quadro."
   },
   "s04": {
     "nota": 0.92,
@@ -35,25 +35,25 @@
     "ouvido": "No vidro, uma refém é obrigada a escrever com batom, uma ameaça de morte, com hora marcada, 6 da tarde."
   },
   "s06": {
-    "nota": 0.86,
+    "nota": 1.0,
     "fim_ok": true,
     "ok": true,
     "som_errado": [],
-    "ouvido": "As horas passam."
+    "ouvido": "As horas passam e a noite chega."
   },
   "s07": {
-    "nota": 0.81,
+    "nota": 0.85,
     "fim_ok": true,
     "ok": true,
     "som_errado": [],
-    "ouvido": "Ele desce do ônibus. Na frente, como escudo, leva a Jeisa. Professora, 20 anos."
+    "ouvido": "Ele desce do ônibus, na frente, como escudo, leva Giza, professora, 20 anos."
   },
   "s08": {
     "nota": 0.89,
     "fim_ok": true,
     "ok": true,
     "som_errado": [],
-    "ouvido": "O policial atira e erra o alvo. Giza é atingida. O sequestrador também atira nela. Ela não resiste."
+    "ouvido": "O policial atira e erra o alvo. Geiza é atingida. O sequestrador também atira nela. Ela não resiste."
   },
   "s09": {
     "nota": 1.0,
