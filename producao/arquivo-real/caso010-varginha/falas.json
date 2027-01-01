@@ -1,0 +1,52 @@
+{
+ "saida": "audio/arquivo-real/caso010-varginha",
+ "exaggeration": 0.3,
+ "cfg": 0.3,
+ "temperature": 0.5,
+ "falas": [
+  {
+   "id": "s01",
+   "texto": "Três jovens voltam para casa. No meio do caminho, elas veem uma coisa agachada, perto do muro. E saem correndo."
+  },
+  {
+   "id": "s02",
+   "texto": "Vinte de janeiro de mil novecentos e noventa e seis. Varginha, Minas Gerais."
+  },
+  {
+   "id": "s03",
+   "texto": "Elas contaram que não era gente. Nem bicho."
+  },
+  {
+   "id": "s04",
+   "texto": "A história correu a cidade. Depois, o Brasil. Depois, o mundo."
+  },
+  {
+   "id": "s05",
+   "texto": "Aí vieram os boatos. Diziam que o Exército tinha capturado a criatura. Que caminhões saíram de lá com ela, escondida."
+  },
+  {
+   "id": "s06",
+   "texto": "O Exército abriu um inquérito. Seiscentas páginas."
+  },
+  {
+   "id": "s07",
+   "texto": "E a conclusão foi outra: elas teriam visto um homem agachado, no meio da chuva. E não havia sinal de captura nenhuma."
+  },
+  {
+   "id": "s08",
+   "texto": "Caso encerrado? Não para todo mundo. Um pesquisador do caso diz que elas conheciam aquele homem."
+  },
+  {
+   "id": "s09",
+   "texto": "Trinta e um anos depois, Varginha tem até um Memorial do ET."
+  },
+  {
+   "id": "s10",
+   "texto": "E você? Acredita nelas, ou no inquérito?"
+  },
+  {
+   "id": "s11",
+   "texto": "E nos siga para mais histórias."
+  }
+ ]
+}
