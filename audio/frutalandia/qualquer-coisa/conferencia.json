@@ -1,10 +1,10 @@
 {
   "q01": {
-    "nota": 0.8,
+    "nota": 1.0,
     "fim_ok": true,
-    "ok": false,
+    "ok": true,
     "som_errado": [],
-    "ouvido": "Amor, quero comer o quê?"
+    "ouvido": "Amor, quer comer o quê?"
   },
   "q02": {
     "nota": 1.0,
@@ -28,11 +28,11 @@
     "ouvido": "Ai, pizza, não!"
   },
   "q05": {
-    "nota": 0.5,
-    "fim_ok": true,
+    "nota": 0.0,
+    "fim_ok": false,
     "ok": false,
     "som_errado": [],
-    "ouvido": "Eu vou ver, pode ser?"
+    "ouvido": "Eu sou o Borguer, Patser!"
   },
   "q06": {
     "nota": 1.0,
