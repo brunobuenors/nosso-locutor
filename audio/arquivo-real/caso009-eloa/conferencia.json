@@ -84,11 +84,11 @@
     "ouvido": "Ficou uma pergunta, quem estava ali para salvar e quem estava ali para assistir?"
   },
   "s13": {
-    "nota": 0.71,
+    "nota": 0.69,
     "fim_ok": false,
     "ok": false,
     "som_errado": [],
-    "ouvido": "Se alguém não aceita o fim e ameaça você, ligue 180 em perigo 1-9-0."
+    "ouvido": "Se alguém não aceita o fim e ameaça você, ligue 180 em perigo 1-9-0. Buu!"
   },
   "s14": {
     "nota": 1.0,
