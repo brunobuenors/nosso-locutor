@@ -1,0 +1,95 @@
+{
+  "s01": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Dois aviões, a mesma altitude, em sentidos opostos, e o sistema que evitaria a batida não funcionou."
+  },
+  "s02": {
+    "nota": 0.56,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "29 de setembro de 2006, voo 1907, da Gol, saindo de Manaus."
+  },
+  "s03": {
+    "nota": 0.5,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "154 pessoas a bordo."
+  },
+  "s04": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "No sentido contrário, vem um jato executivo, o Legacy, a caminho dos Estados Unidos."
+  },
+  "s05": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O Jato leva um aparelho chamado Transponder, é ele que mostra a altitude ao controle e ajuda a evitar colisões. Naquele dia, ele parou de transmitir por quase uma hora."
+  },
+  "s06": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Em terra. O controle não corrige a altitude."
+  },
+  "s07": {
+    "nota": 0.92,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "sobre a Floresta Amazônica. A asa do jato corta a asa do boin."
+  },
+  "s08": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O jato consegue pousar. O avião da Gol, não. Ninguém sobreviveu."
+  },
+  "s09": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [
+      "investigação"
+    ],
+    "ouvido": "A investigação do Senado apontou sete falhas humanas, de pilotos e de controladores."
+  },
+  "s10": {
+    "nota": 0.95,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Os dois pilotos do jato foram condenados há três anos, em regime aberto. Dez anos depois, ainda não tinham cumprido a pena."
+  },
+  "s11": {
+    "nota": 0.67,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "154 vidas e uma corrente de erros."
+  },
+  "s12": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "E você, o que acha? Qual foi o erro mais grave?"
+  },
+  "s13": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Deixe aqui o seu comentário e nos siga para mais vídeos."
+  }
+}
