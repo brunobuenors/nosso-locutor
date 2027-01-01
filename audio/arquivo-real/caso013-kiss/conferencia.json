@@ -1,0 +1,93 @@
+{
+  "s01": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "eram jovens, numa festa de universidade, em poucos minutos, a saída sumiu na fumaça."
+  },
+  "s02": {
+    "nota": 0.6,
+    "fim_ok": false,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "27 de janeiro de 2013. Santa Maria, Rio Grande do Sul, Boatikis."
+  },
+  "s03": {
+    "nota": 0.95,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Por volta das 3 da manhã, a banda acende um artefato pirotécnico no palco. As faíscas chegam ao teto."
+  },
+  "s04": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O teto tinha espuma e a espuma, queimando, soltou uma fumaça tóxica."
+  },
+  "s05": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Só havia uma porta de saída. Muita gente não conseguiu chegar até ela."
+  },
+  "s06": {
+    "nota": 0.6,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "242 pessoas morreram, mais de 600 ficaram feridas."
+  },
+  "s07": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Do lado de fora, famílias ligavam sem parar para os filhos."
+  },
+  "s08": {
+    "nota": 0.74,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Quatro pessoas foram condenadas. Em 2025, o Supremo manteve as condenações."
+  },
+  "s09": {
+    "nota": 0.94,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Depois da quiz, o Brasil criou uma lei mais dura contra incêndio em casas de festa."
+  },
+  "s10": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Quando entrar em um lugar fechado, olhe onde fica a saída. Esse gesto pode salvar a sua vida."
+  },
+  "s11": {
+    "nota": 0.25,
+    "fim_ok": false,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "pelos 242."
+  },
+  "s12": {
+    "nota": 0.88,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "E você, costum olhar onde fica a saída?"
+  },
+  "s13": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Deixe aqui o seu comentário e nos siga para mais vídeos."
+  }
+}
