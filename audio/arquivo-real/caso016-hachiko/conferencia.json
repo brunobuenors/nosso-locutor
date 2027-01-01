@@ -11,14 +11,14 @@
     "fim_ok": true,
     "ok": true,
     "som_errado": [],
-    "ouvido": "O nome dele era Hattco. Todo dia, ele levava o dono até a estação de trem, e no fim da tarde, voltava para buscar."
+    "ouvido": "O nome dele era Hattco. Todo dia, ele levava o dono até a estação de trem e no fim da tarde, voltava para buscar."
   },
   "s03": {
     "nota": 0.93,
     "fim_ok": true,
     "ok": true,
     "som_errado": [],
-    "ouvido": "O dono era o professor Ugenon. Eles ficaram juntos por pouco mais de um ano."
+    "ouvido": "O dono era o professor Ukenu. Eles ficaram juntos por pouco mais de um ano."
   },
   "s04": {
     "nota": 0.67,
@@ -35,11 +35,11 @@
     "ouvido": "Naquela tarde, o trem chegou, as pessoas saíram, ele não."
   },
   "s06": {
-    "nota": 0.91,
+    "nota": 0.83,
     "fim_ok": true,
-    "ok": true,
+    "ok": false,
     "som_errado": [],
-    "ouvido": "Haticou voltou no dia seguinte, e no outro, e no outro."
+    "ouvido": "Raticou voltou no dia seguinte, e no outro, e no outro, e no..."
   },
   "s07": {
     "nota": 1.0,
@@ -67,7 +67,7 @@
     "fim_ok": true,
     "ok": true,
     "som_errado": [],
-    "ouvido": "No ano seguinte, Ratco foi encontrado sem vida, numa rua perto da estação. Ele esperou até o fim."
+    "ouvido": "No ano seguinte, Hattco foi encontrado sem vida, numa rua perto da estação. Ele esperou até o fim."
   },
   "s11": {
     "nota": 1.0,
