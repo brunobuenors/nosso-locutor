@@ -35,11 +35,11 @@
     "ouvido": "Naquela tarde, o trem chegou, as pessoas saíram, ele não."
   },
   "s06": {
-    "nota": 0.8,
+    "nota": 1.0,
     "fim_ok": true,
-    "ok": false,
+    "ok": true,
     "som_errado": [],
-    "ouvido": "Raticou voltou no dia seguinte, e no outro, e no outro, e no..."
+    "ouvido": "e ele voltou no dia seguinte, e no outro, e no outro."
   },
   "s07": {
     "nota": 1.0,
