@@ -1,0 +1,68 @@
+{
+  "saida": "audio/arquivo-real/caso008-titan",
+  "exaggeration": 0.3,
+  "cfg": 0.3,
+  "temperature": 0.5,
+  "falas": [
+    {
+      "id": "s01",
+      "texto": "Cinco pessoas entraram em um submarino para ver o Titanic. Ele nunca chegou lá."
+    },
+    {
+      "id": "s02",
+      "texto": "Dezoito de junho de dois mil e vinte e três. No meio do oceano Atlântico, o Titan começa a descer."
+    },
+    {
+      "id": "s03",
+      "texto": "O destino fica a três mil e oitocentos metros de profundidade. Lá embaixo, a luz do sol não chega."
+    },
+    {
+      "id": "s04",
+      "texto": "E a água aperta com quase quatrocentos quilos em cada centímetro quadrado."
+    },
+    {
+      "id": "s05",
+      "texto": "Submarino que vai tão fundo costuma ser de aço ou titânio. O Titan era diferente: o meio do casco era de fibra de carbono."
+    },
+    {
+      "id": "s06",
+      "texto": "Um diretor da empresa avisou que aquilo era perigoso. Ele foi demitido."
+    },
+    {
+      "id": "s07",
+      "texto": "Um ano antes, na descida número oitenta, o casco deu um estalo forte. Por dentro, as camadas estavam se soltando."
+    },
+    {
+      "id": "s08",
+      "texto": "Os sensores do próprio submarino mostraram a mudança. Mesmo assim, ele continuou mergulhando."
+    },
+    {
+      "id": "s09",
+      "texto": "Na descida número oitenta e oito, depois de uma hora e quarenta e cinco minutos, o contato some."
+    },
+    {
+      "id": "s10",
+      "texto": "A mais de três mil metros, o casco não aguentou. Tudo acabou em um instante."
+    },
+    {
+      "id": "s11",
+      "texto": "Lá em cima, ninguém sabia. Durante quatro dias, navios e aviões procuraram sem parar."
+    },
+    {
+      "id": "s12",
+      "texto": "Até que um robô achou os pedaços no fundo do mar, a uns quinhentos metros da proa do Titanic."
+    },
+    {
+      "id": "s13",
+      "texto": "Dois anos depois, o relatório da Guarda Costeira dos Estados Unidos foi direto: a tragédia podia ter sido evitada."
+    },
+    {
+      "id": "s14",
+      "texto": "Cento e onze anos separam os dois casos. E, nos dois, os avisos vieram antes."
+    },
+    {
+      "id": "s15",
+      "texto": "E nos siga para mais histórias."
+    }
+  ]
+}
