@@ -70,7 +70,7 @@ def pose(n,u,d):
         U=O['SUB'];U.location=(0,0,-60);U.rotation_euler=(-.16,.05,math.radians(180));a=lp(.95,.45,e);olha(Vector((6.4*math.sin(a),-6.6*math.cos(a),-60+lp(-1.3,.7,k)))+mao(u,.10),(0,-1.0,-60.05),.02*math.sin(u*.7),foco=6.0,f=1.1,lens=27)
         for i in(0,1):O['HEL%d'%i].rotation_euler=(0,u*15*(1 if i else -1),0)
     if n=='expl':
-        q=ss(1.2,4.4,u);O['EX_A'].location=(0,1.25+1.05*q,0);O['EX_B'].location=(0,-1.25-1.05*q,0);a=lp(1.02,.78,e);olha((lp(8.6,8.9,k)*math.sin(a)*1.25,lp(8.4,8.6,k)*math.cos(a)*1.25,lp(3.6,3.3,k)),(0,lp(0,-.05,k),.0),0,foco=10.6,f=2.6,lens=24)
+        q=ss(1.2,4.4,u);O['EX_A'].location=(0,1.25+1.05*q,0);O['EX_B'].location=(0,-1.25-1.05*q,0);a=lp(1.05,.62,e);D=lp(6.0,7.4,ss(.6,4.8,u))-.25*k;olha((D*math.sin(a+.25)*.95,D*math.cos(a+.25)*.95,lp(1.5,2.0,k)),(0,0,0),lp(.80,.95,k),foco=D*.93,f=3.2,lens=25)
     if n in('mesa1','mesa2'):
         for p in('PP1','PP2','PP3'):O[p].location=(5,5,0)
         if n=='mesa1':
@@ -107,7 +107,10 @@ def ambiente(n,u,d):
     if n=='press':
         agua(.030,.016);S.view_settings.exposure=.45;farol(.09);L=O['SUB'].location;por(LZ['k1'],L+Vector((5,2.5,4)),L,900,(.35,.72,1));por(LZ['k2'],L+Vector((-5,-3,1)),L,260,(.25,.60,1));por(LZ['k3'],L+Vector((3.4,-5,-2.5)),L,120,(1,.62,.30));neve(CAM.location,u,r=12,sm=.008,perto=1.6)
     if n=='expl':
-        S.view_settings.exposure=1.0;por(LZ['k1'],(3.5,1,4.2),(0,0,0),620,(.80,.90,1));por(LZ['k2'],(-4.5,-2,2.0),(0,0,0),520,(.28,.55,1));por(LZ['k3'],(2.5,5,.8),(0,1,0),260,(1,.60,.28));ceu(0,0,1,(.004,.006,.010))
+        S.view_settings.exposure=-.1
+        for o in GR['explodido']:
+            if o.type=='MESH' and o.dimensions.x>30:o.hide_render=True
+        por(LZ['k1'],(5,-1,5.5),(0,0,0),1050,(.80,.90,1));por(LZ['k2'],(-5,-3,2.0),(0,0,0),1300,(.25,.55,1));por(LZ['k3'],(3.5,6,-3),(0,1,0),420,(1,.60,.28));ceu(0,0,1,(.004,.008,.014))
     if n in('mesa1','mesa2'):S.view_settings.exposure=.10
     if n=='lam':
         S.view_settings.exposure=.75;por(LZ['k1'],(2.2,-1.2,2.0),(0,-1,0),85,(.70,.85,1));por(LZ['k2'],(-2.2,-2.8,1.0),(0,-1.4,0),60,(.25,.52,1));por(LZ['k3'],(1.4,-3.4,-.6),(0,-1.4,0),24,(1,.66,.36))
