@@ -1,0 +1,100 @@
+{
+  "s01": {
+    "nota": 0.95,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Uma menina de 15 anos fazia um trabalho de escola em casa. Cinco dias depois, o Brasil inteiro sabia o nome dela."
+  },
+  "s02": {
+    "nota": 0.67,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "13 de outubro de 2008, Santo André, São Paulo."
+  },
+  "s03": {
+    "nota": 0.97,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Eloa estava com três amigos, quando o ex-namorado entrou armado e ele não aceitava o fim."
+  },
+  "s04": {
+    "nota": 0.86,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Na primeira noite, ele soltou os dois meninos. Ficaram Eloá e Amiga na Yara."
+  },
+  "s05": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Lá fora, chegaram a polícia e as câmeras."
+  },
+  "s06": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "No terceiro dia, um programa de TV ligou para o apartamento, ao vivo."
+  },
+  "s07": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O criminoso falou para o país enquanto a polícia tentava negociar."
+  },
+  "s08": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Nayara já tinha sido libertada, mas no quarto dia ela voltou para ajudar a amiga e ficou presa de novo."
+  },
+  "s09": {
+    "nota": 0.81,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Sesta-feira, 6 da tarde, 100 horas de sequestro, a polícia invade, ele atira nas duas."
+  },
+  "s10": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Nayara sobreviveu. Eloá, não."
+  },
+  "s11": {
+    "nota": 0.71,
+    "fim_ok": false,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "Ele foi condenado a 98 anos. Depois, a pena caiu para 39."
+  },
+  "s12": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Ficou uma pergunta, quem estava ali para salvar e quem estava ali para assistir?"
+  },
+  "s13": {
+    "nota": 0.71,
+    "fim_ok": false,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "Se alguém não aceita o fim e ameaça você, ligue 180 em perigo 1-9-0."
+  },
+  "s14": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "E nos siga para mais histórias."
+  }
+}
