@@ -7,18 +7,18 @@
     "ouvido": "O Brasil inteiro viu ao vivo e ninguém conseguiu impedir."
   },
   "s02": {
-    "nota": 0.7,
-    "fim_ok": true,
-    "ok": false,
-    "som_errado": [],
-    "ouvido": "12 de junho de 2000 Dias dos Namorados, Rio de Janeiro."
-  },
-  "s03": {
-    "nota": 0.69,
+    "nota": 0.55,
     "fim_ok": false,
     "ok": false,
     "som_errado": [],
-    "ouvido": "12h20 da tarde. Um homem armado faz reféns no ônibus da linha 174."
+    "ouvido": "12 de junho de 2000 Dias dos Namorados, Rio de Janeiro, nem tentaram ama, bente e citei."
+  },
+  "s03": {
+    "nota": 0.62,
+    "fim_ok": false,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "Um homem armado faz reféns no ônibus da linha 174."
   },
   "s04": {
     "nota": 0.92,
