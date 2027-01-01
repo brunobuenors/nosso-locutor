@@ -7,11 +7,11 @@
     "ouvido": "eram jovens, numa festa de universidade, em poucos minutos, a saída sumiu na fumaça."
   },
   "s02": {
-    "nota": 0.6,
-    "fim_ok": false,
+    "nota": 0.65,
+    "fim_ok": true,
     "ok": false,
     "som_errado": [],
-    "ouvido": "27 de janeiro de 2013. Santa Maria, Rio Grande do Sul, Boatikis."
+    "ouvido": "27 de janeiro de 2013, Santa Maria, Rio Grande do Sul, Boate-Quiz."
   },
   "s03": {
     "nota": 0.95,
