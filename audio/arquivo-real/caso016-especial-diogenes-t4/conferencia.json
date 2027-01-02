@@ -21,11 +21,11 @@
     "ouvido": "A perícia também apura se havia excesso de peso ou algum problema no casco."
   },
   "q01": {
-    "nota": 0.69,
+    "nota": 0.8,
     "fim_ok": true,
-    "ok": false,
+    "ok": true,
     "som_errado": [],
-    "ouvido": "em uma delas estadiógenes Vinícius da Silva, de 25 anos, Goleiro dos Santos."
+    "ouvido": "Em uma delas, está diógenes Vinícius da Silva, de 25 anos, goleiro dos santos."
   },
   "q02": {
     "nota": 0.8,
