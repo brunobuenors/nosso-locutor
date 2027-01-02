@@ -126,11 +126,11 @@
     "ouvido": "O avião entra em giro e começa a se partir ainda no céu. Para o Instituto Médico Legal, tudo indica que eles perderam a consciência antes do fim."
   },
   "g10": {
-    "nota": 0.85,
+    "nota": 1.0,
     "fim_ok": true,
-    "ok": false,
+    "ok": true,
     "som_errado": [],
-    "ouvido": "O jato consegue pousar. O avião da Gudos aparece na floresta. Ninguém sobreviveu."
+    "ouvido": "O jato consegue pousar. O avião da Gol desaparece na floresta. Ninguém sobreviveu."
   },
   "g11": {
     "nota": 0.94,
