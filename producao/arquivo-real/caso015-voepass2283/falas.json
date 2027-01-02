@@ -13,14 +13,6 @@
    "texto": "Nove de agosto de dois mil e vinte e quatro. Voo da Voepass, de Cascavel para Guarulhos."
   },
   {
-   "id": "s03",
-   "texto": "Sessenta e duas pessoas a bordo."
-  },
-  {
-   "id": "s04",
-   "texto": "Lá em cima, o frio é intenso. O gelo começa a grudar nas asas."
-  },
-  {
    "id": "s05",
    "texto": "O sistema que tira o gelo falha, logo no começo do voo. Mesmo assim, o avião mantém a rota."
   },
@@ -31,10 +23,6 @@
   {
    "id": "s07",
    "texto": "Na cabine, oito alertas. Segundo o relatório, foram ignorados."
-  },
-  {
-   "id": "s08",
-   "texto": "O avião perde sustentação, e cai em Vinhedo, no interior de São Paulo. Ninguém sobreviveu."
   },
   {
    "id": "s09",
@@ -55,6 +43,38 @@
   {
    "id": "s13",
    "texto": "Deixe aqui o seu comentário, e nos siga para mais vídeos."
+  },
+  {
+   "id": "v03",
+   "texto": "Eram sessenta e duas pessoas a bordo. Médicos, que iam para um congresso sobre câncer. Professores. Duas crianças."
+  },
+  {
+   "id": "v04",
+   "texto": "Pelo menos dez passageiros perderam o voo. Estavam esperando no portão errado."
+  },
+  {
+   "id": "v05",
+   "texto": "Lá no alto, o frio é intenso. E o gelo começa a grudar nas asas."
+  },
+  {
+   "id": "v08",
+   "texto": "Uma e vinte da tarde. O avião perde a sustentação, e começa a girar."
+  },
+  {
+   "id": "v09",
+   "texto": "São cinco voltas, caindo quase na vertical. Mais de cinco mil metros, em pouco mais de um minuto."
+  },
+  {
+   "id": "v10",
+   "texto": "Embaixo, moradores param o que estão fazendo, e olham para o céu. Ninguém pode ajudar."
+  },
+  {
+   "id": "v11",
+   "texto": "Ele cai no jardim de uma casa, em Vinhedo. No chão, ninguém se feriu. A bordo, ninguém sobreviveu."
+  },
+  {
+   "id": "v12",
+   "texto": "Sessenta e duas histórias, que pararam à uma e vinte e dois da tarde."
   }
  ]
 }
