@@ -1,0 +1,156 @@
+{
+  "a01": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Dois aviões. A mesma altitude."
+  },
+  "a02": {
+    "nota": 0.95,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Eles vêm em sentidos contrários, a 11 mil metros sobre a floresta amazônica e o sistema que evita colisões não consegue avisar."
+  },
+  "a03": {
+    "nota": 0.4,
+    "fim_ok": false,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "29 de setembro de 2006."
+  },
+  "a04": {
+    "nota": 0.78,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O voo 1907 da Gol sai de Manaus para o Rio de Janeiro, comparada em Brasília."
+  },
+  "a05": {
+    "nota": 0.5,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "A bordo 154 pessoas."
+  },
+  "a06": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "No sentido contrário, vem um jato executivo, o legacy."
+  },
+  "a07": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Ele saiu de São José dos Campos, faria uma parada em Manaus e depois seguiria para os Estados Unidos."
+  },
+  "a08": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O jato leva um aparelho chamado transponder, que ajuda o controle aéreo a saber a altitude do avião."
+  },
+  "a09": {
+    "nota": 0.94,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Às 16 horas e dois minutos, ele para de transmitir e fica assim por quase uma hora."
+  },
+  "a10": {
+    "nota": 0.87,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Sem esse sinal, os sistemas anticorrisão dos dois aviões não conseguem enxergar um ou outro."
+  },
+  "a11": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Em terra, a situação não é corrigida a tempo."
+  },
+  "a12": {
+    "nota": 0.81,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "As 16 e 56. No horário de Brasília, os dois se tocam quase de frente."
+  },
+  "a13": {
+    "nota": 0.93,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "A ponta da asa do jato corta, cerca de metade da asa esquerda do boin."
+  },
+  "a14": {
+    "nota": 0.91,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O boi perde o controle e cai na mata fechada. Ninguém a bordo sobreviveu. O jato, denificado, consegue fazer um pouso de emergência."
+  },
+  "a15": {
+    "nota": 0.89,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "As 7 pessoas que estavam nele saem sem ferimentos."
+  },
+  "a16": {
+    "nota": 0.94,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "As buscas chegaram a reunir cerca de 200 pessoas, entre elas indígenas Kayapós, que conheciam a floresta."
+  },
+  "a17": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "A identificação das vítimas só terminou em novembro."
+  },
+  "a18": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Uma comissão do Senado apontou sete falhas humanas, de pilotos e de controladores."
+  },
+  "a19": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Brasil e Estados Unidos discordaram sobre o peso de cada uma. Os dois pilotos do jato foram condenados no Brasil."
+  },
+  "a20": {
+    "nota": 0.77,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Mas, em junho de 2024, a justiça encerrou o caso, porque ele prescreveu."
+  },
+  "a21": {
+    "nota": 0.82,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "154 vidas e uma sequência de falhas. Para você, o que mais pesou nessa história?"
+  },
+  "a22": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Deixe aqui o seu comentário e nos siga para mais vídeos."
+  }
+}
