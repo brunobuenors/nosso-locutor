@@ -1,0 +1,142 @@
+{
+  "a01": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Os sinais vieram antes da queda."
+  },
+  "a02": {
+    "nota": 0.4,
+    "fim_ok": false,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "9 de agosto de 2024."
+  },
+  "a03": {
+    "nota": 0.51,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "O voo 2283, Davoi Paz, sai de Cascavel, no Paraná, para Guarulhos. Abordo 62 pessoas."
+  },
+  "a04": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Entre elas, médicos a caminho de um congresso sobre câncer."
+  },
+  "a05": {
+    "nota": 0.93,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Pelo menos 10 passageiros com bilhete não embarcaram depois de esperar no portão errado."
+  },
+  "a06": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Segundo o relatório final do CENIPA, o avião já decolou com falha no sistema que tira o gelo das asas."
+  },
+  "a07": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O problema tinha aparecido em voos anteriores e não foi anotado no diário técnico."
+  },
+  "a08": {
+    "nota": 0.96,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Na subida, a cerca de 4 mil metros, o gelo é detectado. A tripulação liga o sistema e a falha aparece de novo."
+  },
+  "a09": {
+    "nota": 0.73,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O avião continua subindo, até cerca de 5.200 metros."
+  },
+  "a10": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Com o gelo, o avião vai perdendo desempenho. Na cabine, são oito avisos de velocidade baixa."
+  },
+  "a11": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Segundo o relatório, a gravidade não foi reconhecida a tempo."
+  },
+  "a12": {
+    "nota": 0.8,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Por volta das 13 e 21, durante uma curva, o avião perde a sustentação."
+  },
+  "a13": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "São cinco voltas girando quase na horizontal, em pouco mais de um minuto."
+  },
+  "a14": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Ele cai no jardim de uma casa em um condomínio de vinhedo. No chão, ninguém se feriu. A bordo, ninguém sobreviveu."
+  },
+  "a15": {
+    "nota": 0.62,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "O relatório final saiu em junho de 2026 e listou 19 fatores."
+  },
+  "a16": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Entre eles, o gelo severo, a falha do sistema, as decisões da tripulação, a cultura da empresa e a fiscalização."
+  },
+  "a17": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O documento não serve para apontar culpados."
+  },
+  "a18": {
+    "nota": 0.93,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Duas semanas depois, a Polícia Federal indiciou 16 pessoas, mas indiciar não é condenar."
+  },
+  "a19": {
+    "nota": 0.89,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "62 vidas e sinais que vieram antes, e você, depois de conhecer essa história, tem medo de voar?"
+  },
+  "a20": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Deixe aqui o seu comentário e nos siga para mais vídeos."
+  }
+}
