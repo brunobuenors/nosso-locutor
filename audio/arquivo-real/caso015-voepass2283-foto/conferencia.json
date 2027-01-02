@@ -14,11 +14,11 @@
     "ouvido": "9 de agosto de 2024."
   },
   "a03": {
-    "nota": 0.51,
+    "nota": 0.63,
     "fim_ok": true,
     "ok": false,
     "som_errado": [],
-    "ouvido": "O voo 2283, Davoi Paz, sai de Cascavel, no Paraná, para Guarulhos. Abordo 62 pessoas."
+    "ouvido": "O voo 2283 da Voe Paz sai de Cascavel, no Paraná, para Guarulhos, a bordo 62 pessoas."
   },
   "a04": {
     "nota": 1.0,
@@ -98,11 +98,11 @@
     "ouvido": "Ele cai no jardim de uma casa em um condomínio de vinhedo. No chão, ninguém se feriu. A bordo, ninguém sobreviveu."
   },
   "a15": {
-    "nota": 0.62,
+    "nota": 0.69,
     "fim_ok": true,
     "ok": false,
     "som_errado": [],
-    "ouvido": "O relatório final saiu em junho de 2026 e listou 19 fatores."
+    "ouvido": "O relatório final saiu em julho de 2026 e listou 19 fatores."
   },
   "a16": {
     "nota": 1.0,
