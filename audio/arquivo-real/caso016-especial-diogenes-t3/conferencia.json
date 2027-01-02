@@ -1,0 +1,16 @@
+{
+  "c01": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "No fim da tarde, segundo testemunhas, o vento estava forte e o mar agitado."
+  },
+  "c02": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "No fim da tarde, segundo testemunhas, o vento estava forte e o mar agitado."
+  }
+}
