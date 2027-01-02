@@ -1,0 +1,108 @@
+{
+ "saida": "audio/arquivo-real/caso016-especial-diogenes",
+ "exaggeration": 0.3,
+ "cfg": 0.3,
+ "temperature": 0.5,
+ "pronuncia": {
+  "Katia": "Kátia",
+  "Vinicius": "Vinícius"
+ },
+ "falas": [
+  {
+   "id": "a01",
+   "texto": "Caso especial. Uma investigação ainda em aberto."
+  },
+  {
+   "id": "a02",
+   "texto": "Vinte e nove de dezembro de dois mil e vinte e seis, em Armação dos Búzios, no Rio de Janeiro."
+  },
+  {
+   "id": "a03",
+   "texto": "Um grupo de familiares e amigos faz um passeio pelo mar, dividido em duas lanchas."
+  },
+  {
+   "id": "a04",
+   "texto": "Em uma delas está Diógenes Vinicius da Silva, de vinte e cinco anos, goleiro do Santos. Ele começou no futebol como zagueiro."
+  },
+  {
+   "id": "a05",
+   "texto": "Chegou ao clube em dois mil e vinte, foi destaque na Copinha de dois mil e vinte e dois, e conquistou um lugar no time principal."
+  },
+  {
+   "id": "a06",
+   "texto": "Era tarde. Segundo testemunhas, o vento estava forte e o mar, agitado."
+  },
+  {
+   "id": "a07",
+   "texto": "Perto da Praia dos Ossos, a lancha se inclina, e parte das pessoas cai na água."
+  },
+  {
+   "id": "a08",
+   "texto": "Começa o resgate, com bombeiros, Marinha e barcos da região."
+  },
+  {
+   "id": "a09",
+   "texto": "Três pessoas não resistiram: Vilma, mãe de Diógenes, o filho dele, de onze meses, e Katia, a babá do menino."
+  },
+  {
+   "id": "a10",
+   "texto": "O goleiro ficou desaparecido durante a noite. Na manhã do dia trinta, os bombeiros encontraram o corpo dele."
+  },
+  {
+   "id": "a11",
+   "texto": "Os exames apontaram afogamento, nas quatro mortes."
+  },
+  {
+   "id": "a12",
+   "texto": "Por que a lancha se inclinou? Isso ainda não foi confirmado. Para a Marinha, a principal hipótese é uma onda."
+  },
+  {
+   "id": "a13",
+   "texto": "A perícia também apura se havia excesso de peso, ou algum problema no casco."
+  },
+  {
+   "id": "a14",
+   "texto": "Os coletes são outro ponto sem conclusão. A viúva de Diógenes disse que só havia um."
+  },
+  {
+   "id": "a15",
+   "texto": "Já a Marinha e a defesa do piloto afirmam que os coletes estavam a bordo."
+  },
+  {
+   "id": "a16",
+   "texto": "O piloto foi preso no mesmo dia. Testemunhas dizem que ele não prestou o socorro necessário."
+  },
+  {
+   "id": "a17",
+   "texto": "A defesa nega, e afirma que ele entrou na água para ajudar. Em primeiro de janeiro, a Justiça decretou a prisão preventiva."
+  },
+  {
+   "id": "a18",
+   "texto": "Prisão preventiva não é condenação."
+  },
+  {
+   "id": "a19",
+   "texto": "A Polícia Civil e a Marinha investigam o caso."
+  },
+  {
+   "id": "a20",
+   "texto": "Até dois de janeiro, data desta gravação, não encontramos o resultado da perícia divulgado."
+  },
+  {
+   "id": "a21",
+   "texto": "Por isso, este vídeo não aponta culpados."
+  },
+  {
+   "id": "a22",
+   "texto": "Diógenes, a mãe e o filho foram sepultados em Santos, no primeiro dia do ano."
+  },
+  {
+   "id": "a23",
+   "texto": "Quatro vidas, e famílias que esperam por respostas. Que mensagem você deixa para elas?"
+  },
+  {
+   "id": "a24",
+   "texto": "Deixe aqui o seu comentário, e nos siga para mais vídeos."
+  }
+ ]
+}
