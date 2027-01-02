@@ -1,0 +1,94 @@
+{
+ "saida": "audio/arquivo-real/caso015-voepass2283-foto",
+ "exaggeration": 0.3,
+ "cfg": 0.3,
+ "temperature": 0.5,
+ "pronuncia": {
+  "Boeing": "Bôin",
+  "Legacy": "Légaci",
+  "Voepass": "Vôe Pass",
+  "comissão": "comição"
+ },
+ "falas": [
+  {
+   "id": "a01",
+   "texto": "Os sinais vieram antes da queda."
+  },
+  {
+   "id": "a02",
+   "texto": "Nove de agosto de dois mil e vinte e quatro."
+  },
+  {
+   "id": "a03",
+   "texto": "O voo dois mil duzentos e oitenta e três, da Voepass, sai de Cascavel, no Paraná, para Guarulhos. A bordo, sessenta e duas pessoas."
+  },
+  {
+   "id": "a04",
+   "texto": "Entre elas, médicos a caminho de um congresso sobre câncer."
+  },
+  {
+   "id": "a05",
+   "texto": "Pelo menos dez passageiros com bilhete não embarcaram, depois de esperar no portão errado."
+  },
+  {
+   "id": "a06",
+   "texto": "Segundo o relatório final do Cenipa, o avião já decolou com falha no sistema que tira o gelo das asas."
+  },
+  {
+   "id": "a07",
+   "texto": "O problema tinha aparecido em voos anteriores, e não foi anotado no diário técnico."
+  },
+  {
+   "id": "a08",
+   "texto": "Na subida, a cerca de quatro mil metros, o gelo é detectado. A tripulação liga o sistema, e a falha aparece de novo."
+  },
+  {
+   "id": "a09",
+   "texto": "O avião continua subindo, até cerca de cinco mil e duzentos metros."
+  },
+  {
+   "id": "a10",
+   "texto": "Com o gelo, o avião vai perdendo desempenho. Na cabine, são oito avisos de velocidade baixa."
+  },
+  {
+   "id": "a11",
+   "texto": "Segundo o relatório, a gravidade não foi reconhecida a tempo."
+  },
+  {
+   "id": "a12",
+   "texto": "Por volta das treze e vinte e um, durante uma curva, o avião perde a sustentação."
+  },
+  {
+   "id": "a13",
+   "texto": "São cinco voltas, girando quase na horizontal, em pouco mais de um minuto."
+  },
+  {
+   "id": "a14",
+   "texto": "Ele cai no jardim de uma casa, em um condomínio de Vinhedo. No chão, ninguém se feriu. A bordo, ninguém sobreviveu."
+  },
+  {
+   "id": "a15",
+   "texto": "O relatório final saiu em julho de dois mil e vinte e seis, e listou dezenove fatores."
+  },
+  {
+   "id": "a16",
+   "texto": "Entre eles, o gelo severo, a falha do sistema, as decisões da tripulação, a cultura da empresa e a fiscalização."
+  },
+  {
+   "id": "a17",
+   "texto": "O documento não serve para apontar culpados."
+  },
+  {
+   "id": "a18",
+   "texto": "Duas semanas depois, a Polícia Federal indiciou dezesseis pessoas. Mas indiciar não é condenar."
+  },
+  {
+   "id": "a19",
+   "texto": "Sessenta e duas vidas, e sinais que vieram antes. E você, depois de conhecer essa história, tem medo de voar?"
+  },
+  {
+   "id": "a20",
+   "texto": "Deixe aqui o seu comentário, e nos siga para mais vídeos."
+  }
+ ]
+}

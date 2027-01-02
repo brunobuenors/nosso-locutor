@@ -1,0 +1,102 @@
+{
+ "saida": "audio/arquivo-real/caso014-gol1907-foto",
+ "exaggeration": 0.3,
+ "cfg": 0.3,
+ "temperature": 0.5,
+ "pronuncia": {
+  "Boeing": "Bôin",
+  "Legacy": "Légaci",
+  "Voepass": "Vôe Pass",
+  "comissão": "comição"
+ },
+ "falas": [
+  {
+   "id": "a01",
+   "texto": "Dois aviões. A mesma altitude."
+  },
+  {
+   "id": "a02",
+   "texto": "Eles vêm em sentidos contrários, a onze mil metros, sobre a floresta amazônica. E o sistema que evita colisões não consegue avisar."
+  },
+  {
+   "id": "a03",
+   "texto": "Vinte e nove de setembro de dois mil e seis."
+  },
+  {
+   "id": "a04",
+   "texto": "O voo mil novecentos e sete, da Gol, sai de Manaus para o Rio de Janeiro, com parada em Brasília."
+  },
+  {
+   "id": "a05",
+   "texto": "A bordo, cento e cinquenta e quatro pessoas."
+  },
+  {
+   "id": "a06",
+   "texto": "No sentido contrário vem um jato executivo, o Legacy."
+  },
+  {
+   "id": "a07",
+   "texto": "Ele saiu de São José dos Campos, faria uma parada em Manaus e depois seguiria para os Estados Unidos."
+  },
+  {
+   "id": "a08",
+   "texto": "O jato leva um aparelho chamado transponder, que ajuda o controle aéreo a saber a altitude do avião."
+  },
+  {
+   "id": "a09",
+   "texto": "Às dezesseis horas e dois minutos, ele para de transmitir. E fica assim por quase uma hora."
+  },
+  {
+   "id": "a10",
+   "texto": "Sem esse sinal, os sistemas anticolisão dos dois aviões não conseguem enxergar um ao outro."
+  },
+  {
+   "id": "a11",
+   "texto": "Em terra, a situação não é corrigida a tempo."
+  },
+  {
+   "id": "a12",
+   "texto": "Às dezesseis e cinquenta e seis, no horário de Brasília, os dois se tocam, quase de frente."
+  },
+  {
+   "id": "a13",
+   "texto": "A ponta da asa do jato corta cerca de metade da asa esquerda do Boeing."
+  },
+  {
+   "id": "a14",
+   "texto": "O Boeing perde o controle e cai na mata fechada. Ninguém a bordo sobreviveu. O jato, danificado, consegue fazer um pouso de emergência."
+  },
+  {
+   "id": "a15",
+   "texto": "As sete pessoas que estavam nele saem sem ferimentos."
+  },
+  {
+   "id": "a16",
+   "texto": "As buscas chegaram a reunir cerca de duzentas pessoas, entre elas indígenas Kayapós, que conheciam a floresta."
+  },
+  {
+   "id": "a17",
+   "texto": "A identificação das vítimas só terminou em novembro."
+  },
+  {
+   "id": "a18",
+   "texto": "Uma comissão do Senado apontou sete falhas humanas, de pilotos e de controladores."
+  },
+  {
+   "id": "a19",
+   "texto": "Brasil e Estados Unidos discordaram sobre o peso de cada uma. Os dois pilotos do jato foram condenados no Brasil."
+  },
+  {
+   "id": "a20",
+   "texto": "Mas, em junho de dois mil e vinte e quatro, a Justiça encerrou o caso, porque ele prescreveu."
+  },
+  {
+   "id": "a21",
+   "texto": "Cento e cinquenta e quatro vidas, e uma sequência de falhas. Para você, o que mais pesou nessa história?"
+  },
+  {
+   "id": "a22",
+   "texto": "Deixe aqui o seu comentário, e nos siga para mais vídeos."
+  }
+ ]
+}
