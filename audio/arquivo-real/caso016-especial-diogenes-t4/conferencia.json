@@ -1,0 +1,44 @@
+{
+  "p01": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "A perícia também apura se havia excesso de peso ou algum problema no casco."
+  },
+  "p02": {
+    "nota": 0.93,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "A perícia também apura se havia excesso de peso ou algum problema no casco."
+  },
+  "p03": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "A perícia também apura se havia excesso de peso ou algum problema no casco."
+  },
+  "q01": {
+    "nota": 0.69,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "em uma delas estadiógenes Vinícius da Silva, de 25 anos, Goleiro dos Santos."
+  },
+  "q02": {
+    "nota": 0.8,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Em uma delas, está diógenes Vinícius da Silva, de 25 anos, goleiro dos santos."
+  },
+  "r01": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Ele começou no futebol como zagueiro."
+  }
+}
