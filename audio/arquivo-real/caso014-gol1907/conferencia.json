@@ -32,14 +32,14 @@
     "fim_ok": true,
     "ok": true,
     "som_errado": [],
-    "ouvido": "O Jato leva um aparelho chamado Transponder, é ele que mostra a altitude ao controle e ajuda a evitar colisões. Naquele dia, ele parou de transmitir por quase uma hora."
+    "ouvido": "O jato leva um aparelho chamado transponder, é ele que mostra a altitude ao controle e ajuda a evitar colisões. Naquele dia, ele parou de transmitir por quase uma hora."
   },
   "s06": {
     "nota": 1.0,
     "fim_ok": true,
     "ok": true,
     "som_errado": [],
-    "ouvido": "Em terra. O controle não corrige a altitude."
+    "ouvido": "Em terra, o controle não corrige a altitude."
   },
   "s07": {
     "nota": 0.92,
@@ -89,5 +89,61 @@
     "ok": true,
     "som_errado": [],
     "ouvido": "Deixe aqui o seu comentário e nos siga para mais vídeos."
+  },
+  "g01": {
+    "nota": 0.95,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "11 mil metros acima da Amazônia, dois aviões na mesma altitude, vindo um de encontro ao outro e ninguém percebeu."
+  },
+  "g04": {
+    "nota": 0.89,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "gente voltando para casa. Um estudante de medicina de 24 anos ia votar na cidade onde nasceu."
+  },
+  "g07": {
+    "nota": 0.91,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "A asa do jato corta quase metade da asa do boin."
+  },
+  "g08": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Naquela altura, o ar é fino demais, sem a pressão da cabine, uma pessoa desmaia em poucos segundos."
+  },
+  "g09": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O avião entra em giro e começa a se partir ainda no céu. Para o Instituto Médico Legal, tudo indica que eles perderam a consciência antes do fim."
+  },
+  "g10": {
+    "nota": 0.85,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "O jato consegue pousar. O avião da Gudos aparece na floresta. Ninguém sobreviveu."
+  },
+  "g11": {
+    "nota": 0.94,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Militares desceram de corda na mata fechada. Indígenas Kayapós ajudaram na busca e as famílias esperaram por semanas."
+  },
+  "g12": {
+    "nota": 0.73,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Os dois pilotos do jato foram condenados. Em 2020 quadro, o caso prescreveu."
   }
 }
