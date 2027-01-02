@@ -28,11 +28,11 @@
     "ouvido": "Em uma delas está Diógenes Vinícius da Silva, de 25 anos, goleiro dos Santos. Ele começou no futebol como zagueiro."
   },
   "a05": {
-    "nota": 0.68,
+    "nota": 0.73,
     "fim_ok": true,
-    "ok": false,
+    "ok": true,
     "som_errado": [],
-    "ouvido": "Chegou ao club em 2020, foi destaque na copinha de 2022 e conquistou um lugar no time principal."
+    "ouvido": "Chegou ao Clube em 2020, foi destaque na Copinha de 2022 e conquistou um lugar no time principal."
   },
   "a06": {
     "nota": 1.0,
@@ -91,11 +91,11 @@
     "ouvido": "A perícia também apura se havia excesso de piso ou algum problema no casco."
   },
   "a14": {
-    "nota": 0.71,
-    "fim_ok": false,
-    "ok": false,
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
     "som_errado": [],
-    "ouvido": "Os coletes são outros pontos sem conclusão. A viúva de diógenes disse que sou avião."
+    "ouvido": "Os coletes são outro ponto sem conclusão. A viúva de diógenes disse que só havia um."
   },
   "a15": {
     "nota": 1.0,
