@@ -1,0 +1,170 @@
+{
+  "b01": {
+    "nota": 0.93,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Sem esse sinal, os sistemas anticolizão dos dois aviões não conseguem enxergar um ao outro."
+  },
+  "c01": {
+    "nota": 0.93,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O boi perde o controle e cai na mata fechada. Ninguém a bordo sobreviveu."
+  },
+  "d01": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O jato danificado consegue fazer um pouso de emergência."
+  },
+  "e01": {
+    "nota": 0.93,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "A ponta da asa do jato corta cerca de metade da asa esquerda do boin."
+  },
+  "f01": {
+    "nota": 0.67,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "O voo 2283 da Voipás sai de Cascavel, no Paraná, para Guarulhos."
+  },
+  "g01": {
+    "nota": 0.22,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "Abordo! 62 Pessoas!"
+  },
+  "h01": {
+    "nota": 0.62,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "O relatório final saiu em junho de 2026 e listou 19 fatores."
+  },
+  "i01": {
+    "nota": 0.78,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O voo 1907, da Gol, sai de Manaus para o Rio de Janeiro, comparado em Brasília."
+  },
+  "b02": {
+    "nota": 0.93,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Sem esse sinal, os sistemas anticorrisão dos dois aviões não conseguem enxergar um ao outro."
+  },
+  "c02": {
+    "nota": 0.93,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O boin perde o controle e cai na mata fechada, ninguém a bordo sobreviveu."
+  },
+  "d02": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O jato danificado consegue fazer um pouso de emergência."
+  },
+  "e02": {
+    "nota": 0.93,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "A ponta da asa do jato corta cerca de metade da asa esquerda do boin."
+  },
+  "f02": {
+    "nota": 0.67,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "O voo 2283 da Voipás sai de Cascavel, no Paraná, para Guarulhos."
+  },
+  "g02": {
+    "nota": 0.22,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "Abordo. 62 pessoas."
+  },
+  "h02": {
+    "nota": 0.69,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "O relatório final saiu em julho de 2026 e listou 19 fatores."
+  },
+  "i02": {
+    "nota": 0.78,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O voo 1907, da Gol, sai de Manaus para o Rio de Janeiro, comparado em Brasília."
+  },
+  "b03": {
+    "nota": 0.9,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Sem esse sinal, os sistemas de anticolizão dos dois aviões não conseguem enxergar um ao outro."
+  },
+  "c03": {
+    "nota": 0.93,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O boin perde o controle e cai na mata fechada, ninguém a bordo sobreviveu."
+  },
+  "d03": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O jato, danificado, consegue fazer um pouso de emergência."
+  },
+  "e03": {
+    "nota": 0.9,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "A ponta da asa do jato corta cerca de metade da asa esquerda do boin. Oh!"
+  },
+  "f03": {
+    "nota": 0.67,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "O voo 2283 da Voipás sai de Cascavel, no Paraná, para Guarulhos."
+  },
+  "g03": {
+    "nota": 0.22,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "Abordo 62 Pessoas."
+  },
+  "h03": {
+    "nota": 0.69,
+    "fim_ok": true,
+    "ok": false,
+    "som_errado": [],
+    "ouvido": "O relatório final saiu em julho de 2026 e listou 19 fatores."
+  },
+  "i03": {
+    "nota": 0.78,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "O voo 1907, da Gol, sai de Manaus para o Rio de Janeiro, comparada em Brasília."
+  }
+}
