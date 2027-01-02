@@ -32,14 +32,14 @@
     "fim_ok": true,
     "ok": true,
     "som_errado": [],
-    "ouvido": "O sistema que tira o gelo falha logo no começo do voo, mesmo assim, o avião mantém a rota."
+    "ouvido": "O sistema que tira o gelo falha logo no começo do voo. Mesmo assim, o avião mantém a rota."
   },
   "s06": {
     "nota": 0.91,
     "fim_ok": true,
     "ok": true,
     "som_errado": [],
-    "ouvido": "Congelo, a asa perde a força que segura o avião no ar e a velocidade vai caindo."
+    "ouvido": "Congelo, a asa perde a força, que segura o avião no ar e a velocidade vai caindo."
   },
   "s07": {
     "nota": 1.0,
@@ -89,5 +89,61 @@
     "ok": true,
     "som_errado": [],
     "ouvido": "Deixe aqui o seu comentário e nos siga para mais vídeos."
+  },
+  "v03": {
+    "nota": 0.88,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Eram 62 pessoas a bordo. Médicos que iam para um congresso sobre câncer professores, duas crianças."
+  },
+  "v04": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Pelo menos dez passageiros perderam o voo. Estavam esperando no portão errado."
+  },
+  "v05": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Lá no alto, o frio é intenso e o gelo começa a grudar nas asas."
+  },
+  "v08": {
+    "nota": 1.0,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Uma e vinte da tarde. O avião perde a sustentação e começa a girar."
+  },
+  "v09": {
+    "nota": 0.83,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "São 5 voltas, caindo quase na vertical, mais de 5 mil metros, em pouco mais de 1 minuto."
+  },
+  "v10": {
+    "nota": 0.93,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Embaixo, moradores param o que estão fazendo, e olhem para o céu, ninguém pode ajudar."
+  },
+  "v11": {
+    "nota": 0.94,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "Ele cai no jardim de uma casa em Vinedo. No chão, ninguém se feriu. A bordo, ninguém sobreviveu."
+  },
+  "v12": {
+    "nota": 0.85,
+    "fim_ok": true,
+    "ok": true,
+    "som_errado": [],
+    "ouvido": "62 histórias, que pararam a uma e vinte e dois da tarde."
   }
 }
