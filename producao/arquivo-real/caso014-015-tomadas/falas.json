@@ -1,0 +1,134 @@
+{
+ "saida": "audio/arquivo-real/caso014-015-tomadas",
+ "exaggeration": 0.3,
+ "cfg": 0.3,
+ "temperature": 0.5,
+ "pronuncia": {
+  "Boeing": "Bôin",
+  "Legacy": "Légaci",
+  "Voepass": "Vôe Pass",
+  "comissão": "comição"
+ },
+ "falas": [
+  {
+   "id": "b01",
+   "texto": "Sem esse sinal, os sistemas anticolisão dos dois aviões não conseguem enxergar um ao outro.",
+   "temperature": 0.5
+  },
+  {
+   "id": "c01",
+   "texto": "O Boeing perde o controle e cai na mata fechada. Ninguém a bordo sobreviveu.",
+   "temperature": 0.5
+  },
+  {
+   "id": "d01",
+   "texto": "O jato, danificado, consegue fazer um pouso de emergência.",
+   "temperature": 0.5
+  },
+  {
+   "id": "e01",
+   "texto": "A ponta da asa do jato corta cerca de metade da asa esquerda do Boeing.",
+   "temperature": 0.5
+  },
+  {
+   "id": "f01",
+   "texto": "O voo dois mil duzentos e oitenta e três, da Voepass, sai de Cascavel, no Paraná, para Guarulhos.",
+   "temperature": 0.5
+  },
+  {
+   "id": "g01",
+   "texto": "A bordo, sessenta e duas pessoas.",
+   "temperature": 0.5
+  },
+  {
+   "id": "h01",
+   "texto": "O relatório final saiu em julho de dois mil e vinte e seis, e listou dezenove fatores.",
+   "temperature": 0.5
+  },
+  {
+   "id": "i01",
+   "texto": "O voo mil novecentos e sete, da Gol, sai de Manaus para o Rio de Janeiro, com parada em Brasília.",
+   "temperature": 0.5
+  },
+  {
+   "id": "b02",
+   "texto": "Sem esse sinal, os sistemas anticolisão dos dois aviões não conseguem enxergar um ao outro.",
+   "temperature": 0.4
+  },
+  {
+   "id": "c02",
+   "texto": "O Boeing perde o controle e cai na mata fechada. Ninguém a bordo sobreviveu.",
+   "temperature": 0.4
+  },
+  {
+   "id": "d02",
+   "texto": "O jato, danificado, consegue fazer um pouso de emergência.",
+   "temperature": 0.4
+  },
+  {
+   "id": "e02",
+   "texto": "A ponta da asa do jato corta cerca de metade da asa esquerda do Boeing.",
+   "temperature": 0.4
+  },
+  {
+   "id": "f02",
+   "texto": "O voo dois mil duzentos e oitenta e três, da Voepass, sai de Cascavel, no Paraná, para Guarulhos.",
+   "temperature": 0.4
+  },
+  {
+   "id": "g02",
+   "texto": "A bordo, sessenta e duas pessoas.",
+   "temperature": 0.4
+  },
+  {
+   "id": "h02",
+   "texto": "O relatório final saiu em julho de dois mil e vinte e seis, e listou dezenove fatores.",
+   "temperature": 0.4
+  },
+  {
+   "id": "i02",
+   "texto": "O voo mil novecentos e sete, da Gol, sai de Manaus para o Rio de Janeiro, com parada em Brasília.",
+   "temperature": 0.4
+  },
+  {
+   "id": "b03",
+   "texto": "Sem esse sinal, os sistemas anticolisão dos dois aviões não conseguem enxergar um ao outro.",
+   "temperature": 0.6
+  },
+  {
+   "id": "c03",
+   "texto": "O Boeing perde o controle e cai na mata fechada. Ninguém a bordo sobreviveu.",
+   "temperature": 0.6
+  },
+  {
+   "id": "d03",
+   "texto": "O jato, danificado, consegue fazer um pouso de emergência.",
+   "temperature": 0.6
+  },
+  {
+   "id": "e03",
+   "texto": "A ponta da asa do jato corta cerca de metade da asa esquerda do Boeing.",
+   "temperature": 0.6
+  },
+  {
+   "id": "f03",
+   "texto": "O voo dois mil duzentos e oitenta e três, da Voepass, sai de Cascavel, no Paraná, para Guarulhos.",
+   "temperature": 0.6
+  },
+  {
+   "id": "g03",
+   "texto": "A bordo, sessenta e duas pessoas.",
+   "temperature": 0.6
+  },
+  {
+   "id": "h03",
+   "texto": "O relatório final saiu em julho de dois mil e vinte e seis, e listou dezenove fatores.",
+   "temperature": 0.6
+  },
+  {
+   "id": "i03",
+   "texto": "O voo mil novecentos e sete, da Gol, sai de Manaus para o Rio de Janeiro, com parada em Brasília.",
+   "temperature": 0.6
+  }
+ ]
+}
